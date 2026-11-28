@@ -54,6 +54,13 @@
   --dc-shadow-stroke-soft: rgba(6, 6, 7, 0.05);
   --dc-shadow-stroke-faint: rgba(4, 4, 5, 0.05);
 
+  /* Channel banners (the "+ Banners" themes): veil over the art and its outline */
+  --dc-banner-veil-96: rgba(9, 9, 11, 0.96);
+  --dc-banner-veil-72: rgba(9, 9, 11, 0.72);
+  --dc-banner-veil-42: rgba(9, 9, 11, 0.42);
+  --dc-banner-outline: rgba(255, 255, 255, 0.18);
+  --dc-banner-outline-active: rgba(255, 255, 255, 0.3);
+
   /* Text and icons, from the brightest to the dimmest */
   --dc-header-primary: #e4e6e9;
   --dc-text-normal: #b6b9be;

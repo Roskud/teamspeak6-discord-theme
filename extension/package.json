@@ -1,7 +1,7 @@
 {
   "name": "Discord Classic Dark",
-  "description": "1:1 Discord Desktop replica for TeamSpeak 6 in Dark and Black palettes: bottom user dock, mic/deafen controls, 72px guild rail, flat chat, Discord icons.",
-  "version": "3.0.1",
+  "description": "1:1 Discord Desktop replica for TeamSpeak 6 in Dark and Black palettes, with or without channel banners: user dock, 72px guild rail, flat chat, Discord icons.",
+  "version": "3.1.0",
   "identifier": "dev.custom.discord",
   "engines": {
     "teamspeak": 1
@@ -29,8 +29,20 @@
         "image": "preview.svg"
       },
       {
+        "name": "Discord Dark + Banners",
+        "source": "discord-banners.css",
+        "apiVersion": 1,
+        "image": "preview.svg"
+      },
+      {
         "name": "Discord Black",
         "source": "discord-black.css",
+        "apiVersion": 1,
+        "image": "preview-black.svg"
+      },
+      {
+        "name": "Discord Black + Banners",
+        "source": "discord-black-banners.css",
         "apiVersion": 1,
         "image": "preview-black.svg"
       }

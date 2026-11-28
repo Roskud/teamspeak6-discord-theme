@@ -111,6 +111,18 @@ function bannerScene() {
   return { file: "banner.jpg", selector: ".banner", width: 1280, height: 640, html: page(body, css) };
 }
 
+/* The channel column of the "+ Banners" themes, both palettes side by side. */
+function bannersScene() {
+  const css = `
+    .pair { display: flex; gap: 28px; padding: 4px; font-family: ${FONT}; }
+    .col { width: 328px; }
+    .col h2 { margin: 0 0 12px 2px; color: #949ba4; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .crop { width: 328px; height: 800px; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.25); }
+  `;
+  const column = (theme) => `<div class="col"><h2>${theme.name} + Banners</h2><div class="crop theme-${theme.key} banners">${windowHtml}</div></div>`;
+  return { file: "banners.png", selector: ".pair", width: 720, height: 860, html: page(`<div class="pair">${THEMES.map(column).join("")}</div>`, css) };
+}
+
 function iconsScene() {
   const css = `
     .sheet { width: 1120px; padding: 28px 28px 20px; border-radius: 12px; background: var(--dc-bg-secondary); font-family: ${FONT};
@@ -159,7 +171,7 @@ function palettesScene() {
 /* ── rendering ───────────────────────────────────────────────────────────── */
 
 (async () => {
-  const scenes = [bannerScene(), ...THEMES.map(windowScene), iconsScene(), palettesScene()];
+  const scenes = [bannerScene(), ...THEMES.map(windowScene), bannersScene(), iconsScene(), palettesScene()];
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   try {

@@ -1,0 +1,5 @@
+/* Channel tree: flat Discord rows without photo banners */
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image,
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image-full {
+  display: none !important;
+}

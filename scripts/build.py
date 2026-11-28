@@ -6,12 +6,13 @@
 
 Sources
     src/manifest.json    extension metadata and the list of themes
-    src/palettes/*.css   one colour palette per theme (--dc-* tokens)
-    src/css/*.css        style partials, concatenated in file-name order
+    src/palettes/*.css   colour palettes (--dc-* tokens)
+    src/css/*.css        style partials shared by every theme, concatenated in file-name order
+    src/css/variants/    partials a theme opts into (its "variants" in the manifest)
     src/icons/*.svg      icons, inlined into the stylesheets as data URIs
     src/preview.svg      thumbnail shown in the TeamSpeak theme picker (template)
 
-Every theme is the same set of partials rendered with a different palette.
+Every theme is the shared partials plus its variants, rendered with one palette.
 Partials never contain colour literals: they reference palette tokens as
 var(--dc-<name>), and the build substitutes the literal values, so the
 generated stylesheets do not depend on custom properties at runtime.
@@ -29,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "src"
 CSS_DIR = SRC_DIR / "css"
+VARIANT_DIR = CSS_DIR / "variants"
 ICON_DIR = SRC_DIR / "icons"
 PALETTE_DIR = SRC_DIR / "palettes"
 PREVIEW_TEMPLATE = SRC_DIR / "preview.svg"
@@ -83,6 +85,7 @@ def load_manifest() -> dict:
         missing = [key for key in ("name", "source", "palette", "image") if key not in theme]
         if missing:
             raise BuildError(f"{relative(MANIFEST)}: a theme entry lacks {', '.join(missing)}")
+        theme.setdefault("variants", [])
     for key in ("name", "source"):
         values = [theme[key] for theme in themes]
         if len(set(values)) != len(values):
@@ -110,10 +113,23 @@ def load_palette(name: str) -> dict[str, str]:
 
 
 def partial_paths() -> list[Path]:
+    """The partials every theme is built from, in cascade order."""
     paths = sorted(CSS_DIR.glob("*.css"))
     if not paths:
         raise BuildError(f"no partials found in {relative(CSS_DIR)}")
     return paths
+
+
+def variant_path(name: str) -> Path:
+    path = VARIANT_DIR / f"{name}.css"
+    if not path.is_file():
+        raise BuildError(f"variant not found: {relative(path)}")
+    return path
+
+
+def theme_paths(theme: dict) -> list[Path]:
+    """Shared partials first, then the theme's variants: later rules win the cascade."""
+    return partial_paths() + [variant_path(name) for name in theme["variants"]]
 
 
 # --------------------------------------------------------------------------- transforms
@@ -178,7 +194,7 @@ def check_balanced(css: str, where: str) -> None:
             raise BuildError(f"{where}: unbalanced '{opening}{closing}' ({opened} opened, {closed} closed)")
 
 
-def lint_sources(palettes: dict[str, dict[str, str]]) -> None:
+def lint_sources(manifest: dict, palettes: dict[str, dict[str, str]]) -> None:
     """Checks that keep every theme complete and the sources tidy."""
     reference_name, *other_names = sorted(palettes)
     reference = palettes[reference_name]
@@ -194,7 +210,12 @@ def lint_sources(palettes: dict[str, dict[str, str]]) -> None:
 
     used_tokens = set(TOKEN_REF.findall(read_text(PREVIEW_TEMPLATE)))
     used_icons: set[str] = set()
-    for path in partial_paths():
+    used_variants = {name for theme in manifest["themes"] for name in theme["variants"]}
+    unused_variants = sorted({path.stem for path in VARIANT_DIR.glob("*.css")} - used_variants)
+    if unused_variants:
+        raise BuildError(f"variants that no theme uses: {', '.join(unused_variants)}")
+
+    for path in partial_paths() + [variant_path(name) for name in sorted(used_variants)]:
         text = read_text(path)
         check_balanced(text, relative(path))
         used_tokens.update(TOKEN_REF.findall(text))
@@ -236,7 +257,7 @@ def installer_problems(manifest: dict) -> list[str]:
 
 
 def render_theme(manifest: dict, theme: dict, palette: dict[str, str]) -> str:
-    body = "\n".join(read_text(path) for path in partial_paths())
+    body = "\n".join(read_text(path) for path in theme_paths(theme))
     css = banner(manifest, theme) + "\n" + body
     css = inline_icons(resolve_tokens(css, palette, theme["source"]))
     check_balanced(css, theme["source"])
@@ -257,7 +278,7 @@ def render_package(manifest: dict) -> str:
 def render_all(manifest: dict) -> dict[str, str]:
     """Return every generated file as {file name inside extension/: content}."""
     palettes = {theme["palette"]: load_palette(theme["palette"]) for theme in manifest["themes"]}
-    lint_sources(palettes)
+    lint_sources(manifest, palettes)
 
     preview = read_text(PREVIEW_TEMPLATE)
     outputs: dict[str, str] = {}

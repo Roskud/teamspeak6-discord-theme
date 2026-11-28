@@ -1,0 +1,63 @@
+/* Channel tree: preserve server channel background art cleanly inside Discord rows! */
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image-full {
+  display: none !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image {
+  display: flex !important;
+  border-radius: 4px !important;
+  top: 1px !important;
+  bottom: 1px !important;
+  left: calc(6px + var(--margin-left, 0px)) !important;
+  right: 6px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+  opacity: 0.78 !important;
+  overflow: hidden !important;
+  z-index: 0 !important;
+  background: var(--dc-bg-secondary) !important;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer).has-password .ts-server-tree-item-background-image {
+  box-shadow: inset 3px 0 0 var(--dc-yellow) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer).is-full .ts-server-tree-item-background-image {
+  box-shadow: inset 3px 0 0 var(--dc-red) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .ts-server-tree-item-background-image {
+  opacity: 0.96 !important;
+  box-shadow: inset 0 0 0 1px var(--dc-banner-outline) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .ts-server-tree-item-background-image,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .ts-server-tree-item-background-image {
+  opacity: 1 !important;
+  box-shadow: inset 0 0 0 1px var(--dc-banner-outline-active), inset 3px 0 0 var(--dc-header-primary) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  margin-left: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image-blur {
+  background: linear-gradient(90deg, var(--dc-banner-veil-96) 0%, var(--dc-banner-veil-72) 45%, var(--dc-banner-veil-42) 100%) !important;
+  width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-node {
+  position: relative !important;
+  z-index: 2 !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+}
+/* Keep the row's accessory icons readable on top of the art */
+.ts-server-tree-item-has-banner .tsv-item-accessory {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)) !important;
+}

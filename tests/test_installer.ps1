@@ -35,9 +35,12 @@ foreach ($definition in $ast.FindAll({ param($node) $node -is [System.Management
 
 # The script-level values the functions rely on.
 $ExtId = "dev.custom.discord"
+$Palettes = @("Dark", "Black")
 $Themes = [ordered]@{
-    "Dark"  = @{ Name = "Discord Dark";  File = "discord.css" }
-    "Black" = @{ Name = "Discord Black"; File = "discord-black.css" }
+    "Dark"         = @{ Name = "Discord Dark";            File = "discord.css" }
+    "DarkBanners"  = @{ Name = "Discord Dark + Banners";  File = "discord-banners.css" }
+    "Black"        = @{ Name = "Discord Black";           File = "discord-black.css" }
+    "BlackBanners" = @{ Name = "Discord Black + Banners"; File = "discord-black-banners.css" }
 }
 function Write-Color { param($Text, $Color, [switch]$NoNewline) $script:log += $Text }
 
@@ -55,9 +58,9 @@ function Check {
 
 # --- Which action do the arguments ask for? ------------------------------------------------
 function Get-ActionFor {
-    param([int]$P = 0, [string]$T = "", [bool]$F = $false, [bool]$U = $false)
+    param([int]$P = 0, [string]$T = "", [bool]$F = $false, [bool]$U = $false, [bool]$B = $false)
     $script:log = ""
-    $Preset = $P; $Theme = $T; $FilesOnly = $F; $Uninstall = $U
+    $Preset = $P; $Theme = $T; $FilesOnly = $F; $Uninstall = $U; $Banners = $B
     try {
         $result = Get-RequestedAction
         return "$($result.Action)/$($result.ThemeKey)"
@@ -72,11 +75,17 @@ Check "no arguments open the menu"       (Get-ActionFor)                    "Men
 Check "-Theme Dark"                      (Get-ActionFor -T Dark)            "Install/Dark"
 Check "-Theme Black"                     (Get-ActionFor -T Black)           "Install/Black"
 Check "-Theme is case-insensitive"       (Get-ActionFor -T black)           "Install/Black"
-Check "unknown -Theme is rejected"       (Get-ActionFor -T Neon)            "THROW: Unknown theme 'Neon'. Use -Theme Dark or -Theme Black."
+Check "-Theme Dark -Banners"             (Get-ActionFor -T Dark -B $true)   "Install/DarkBanners"
+Check "-Theme Black -Banners"            (Get-ActionFor -T Black -B $true)  "Install/BlackBanners"
+Check "-Banners needs -Theme"            (Get-ActionFor -B $true)           "THROW: -Banners goes together with -Theme, for example: -Theme Black -Banners."
+Check "unknown -Theme is rejected"       (Get-ActionFor -T Neon)            "THROW: Unknown theme 'Neon'. Use -Theme Dark or -Theme Black (add -Banners for channel pictures)."
 Check "-FilesOnly"                       (Get-ActionFor -F $true)           "FilesOnly/"
 Check "-Uninstall"                       (Get-ActionFor -U $true)           "Uninstall/"
-foreach ($number in 1..6) {
+foreach ($number in 1, 3, 5) {
     Check "v2.0 -Preset $number installs Discord Dark" (Get-ActionFor -P $number) "Install/Dark"
+}
+foreach ($number in 2, 4, 6) {
+    Check "v2.0 -Preset $number installs Discord Dark + Banners" (Get-ActionFor -P $number) "Install/DarkBanners"
 }
 Check "v2.0 -Preset 7 copies files only" (Get-ActionFor -P 7)               "FilesOnly/"
 Check "v2.0 -Preset 8 uninstalls"        (Get-ActionFor -P 8)               "Uninstall/"
@@ -85,7 +94,9 @@ Check "-Theme wins over -Preset"         (Get-ActionFor -P 8 -T Black)      "Ins
 Check "-Theme with -Uninstall"           (Get-ActionFor -T Dark -U $true)   $conflict
 Check "-FilesOnly with -Uninstall"       (Get-ActionFor -F $true -U $true)  $conflict
 $null = Get-ActionFor -P 4
-Check "old preset numbers are explained" ($script:log -match "-Preset 4: the layout variants") "True"
+Check "old layout presets are explained" ($script:log -match "-Preset 4: the Rail and Wide layouts") "True"
+$null = Get-ActionFor -P 2
+Check "-Preset 2 needs no explanation"   $script:log ""
 $null = Get-ActionFor -P 1
 Check "-Preset 1 needs no explanation"   $script:log ""
 
@@ -115,10 +126,13 @@ foreach ($implementation in "Get-UpdatedSettingsJson", "Get-UpdatedSettingsJsonL
     Check "$implementation switches the theme" $json '{"appearance":{"user_style":"dev.custom.discord//Discord Black","show_servertree_channel_banners":true,"zoom":1.25},"workflow":{"keepActiveItemsInList":false,"x":[1,2]},"other":{"name":"Tom & Jerry"}}'
 
     $json = & $implementation -StyleId $black -Json '{"other":1}'
-    Check "$implementation creates missing sections" $json '{"other":1,"appearance":{"user_style":"dev.custom.discord//Discord Black"},"workflow":{"keepActiveItemsInList":false}}'
+    Check "$implementation creates missing sections" $json '{"other":1,"appearance":{"user_style":"dev.custom.discord//Discord Black","show_servertree_channel_banners":true},"workflow":{"keepActiveItemsInList":false}}'
+
+    $json = & $implementation -StyleId $black -Json '{"appearance":{"show_servertree_channel_banners":false},"workflow":{}}'
+    Check "$implementation turns channel banners on" $json '{"appearance":{"show_servertree_channel_banners":true,"user_style":"dev.custom.discord//Discord Black"},"workflow":{"keepActiveItemsInList":false}}'
 
     $json = & $implementation -StyleId "" -Json '{"appearance":{"user_style":"dev.custom.discord//Discord Dark","show_servertree_channel_banners":true},"workflow":{"keepActiveItemsInList":false}}'
-    Check "$implementation uninstall resets the theme" $json '{"appearance":{"show_servertree_channel_banners":true},"workflow":{"keepActiveItemsInList":true}}'
+    Check "$implementation uninstall resets the theme" $json '{"appearance":{},"workflow":{"keepActiveItemsInList":true}}'
 
     $json = & $implementation -StyleId "" -Json '{"appearance":{"user_style":"com.other.theme//Neon"},"workflow":{"keepActiveItemsInList":false}}'
     Check "$implementation uninstall keeps another extension's theme" $json '{"appearance":{"user_style":"com.other.theme//Neon"},"workflow":{"keepActiveItemsInList":true}}'
@@ -136,7 +150,7 @@ foreach ($implementation in "Get-UpdatedSettingsJson", "Get-UpdatedSettingsJsonL
 if ("System.Text.Json.Nodes.JsonNode" -as [type]) {
     $tricky = '{"t":"2025-11-28T13:59:00+02:00","big":12345678901234567890,"e":1e-7,"A":1,"a":2,"appearance":{},"workflow":{}}'
     $json = Get-UpdatedSettingsJson -StyleId "dev.custom.discord//Discord Dark" -Json $tricky
-    Check "unrelated values survive untouched (PowerShell 7)" $json '{"t":"2025-11-28T13:59:00+02:00","big":12345678901234567890,"e":1e-7,"A":1,"a":2,"appearance":{"user_style":"dev.custom.discord//Discord Dark"},"workflow":{"keepActiveItemsInList":false}}'
+    Check "unrelated values survive untouched (PowerShell 7)" $json '{"t":"2025-11-28T13:59:00+02:00","big":12345678901234567890,"e":1e-7,"A":1,"a":2,"appearance":{"user_style":"dev.custom.discord//Discord Dark","show_servertree_channel_banners":true},"workflow":{"keepActiveItemsInList":false}}'
 }
 
 # --- Profile selection ---------------------------------------------------------------------------

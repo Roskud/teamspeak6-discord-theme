@@ -1,22 +1,28 @@
 <#
 .SYNOPSIS
-    Discord Classic Dark theme installer for TeamSpeak 6 (v3.0).
+    Discord Classic Dark theme installer for TeamSpeak 6 (v3.1).
 
 .DESCRIPTION
     Installs the dev.custom.discord theme extension into TeamSpeak 6 and
-    optionally activates one of its two themes in settings.db:
+    optionally activates one of its themes in settings.db:
       Discord Dark   - classic Discord dark gray
       Discord Black  - the same layout on a pitch-black background
+    Each of them comes with flat channel rows or, as "+ Banners", with the
+    channel banner pictures of the server.
     Without -Theme, -FilesOnly, -Uninstall or -Preset an interactive menu is shown.
 
 .PARAMETER Preset
     Deprecated. Accepted so that commands written for v2.0 keep working:
-      1..6 = Discord Dark (the six v2.0 variants were merged into it)
-      7    = same as -FilesOnly
-      8    = same as -Uninstall
+      1, 3, 5 = Discord Dark             2, 4, 6 = Discord Dark + Banners
+      (the Rail and Wide layouts of v2.0 were merged into the standard one)
+      7       = same as -FilesOnly       8       = same as -Uninstall
 
 .PARAMETER Theme
     Theme to activate: Dark or Black.
+
+.PARAMETER Banners
+    Together with -Theme: activate the "+ Banners" variant, which shows the
+    channel banner pictures.
 
 .PARAMETER FilesOnly
     Copy the extension files only and keep the currently active theme.
@@ -42,6 +48,7 @@
 .EXAMPLE
     .\install.ps1
     .\install.ps1 -Theme Black -AutoRestart
+    .\install.ps1 -Theme Dark -Banners -AutoRestart
     .\install.ps1 -Uninstall -AutoRestart
 #>
 
@@ -50,6 +57,7 @@ param(
     [ValidateRange(0, 8)]
     [int]$Preset = 0,
     [string]$Theme = "",
+    [switch]$Banners,
     [switch]$FilesOnly,
     [switch]$Uninstall,
     [string]$ProfileName = "",
@@ -62,12 +70,15 @@ param(
 # GitHub repository used for remote installation (irm ... | iex):
 $DefaultRepoSlug = "Roskud/teamspeak6-discord-theme"
 $ExtId = "dev.custom.discord"
-$ThemeVersion = "3.0.1"
+$ThemeVersion = "3.1.0"
 
 # Keep in sync with src/manifest.json ("python scripts/build.py --check" verifies it).
+$Palettes = @("Dark", "Black")
 $Themes = [ordered]@{
-    "Dark"  = @{ Name = "Discord Dark";  File = "discord.css";       Tag = "Classic Discord dark gray" }
-    "Black" = @{ Name = "Discord Black"; File = "discord-black.css"; Tag = "Pitch black and low glare, like in a cave" }
+    "Dark"         = @{ Name = "Discord Dark";            File = "discord.css";               Tag = "Classic Discord dark gray, flat channel rows" }
+    "DarkBanners"  = @{ Name = "Discord Dark + Banners";  File = "discord-banners.css";       Tag = "Classic dark gray, channels with banner pictures" }
+    "Black"        = @{ Name = "Discord Black";           File = "discord-black.css";         Tag = "Pitch black like in a cave, flat channel rows" }
+    "BlackBanners" = @{ Name = "Discord Black + Banners"; File = "discord-black-banners.css"; Tag = "Pitch black, channels with banner pictures" }
 }
 
 function Write-Color {
@@ -101,11 +112,15 @@ function Get-RequestedAction {
     if (-not [string]::IsNullOrEmpty($Theme)) {
         # -Theme carries no [ValidateSet]: an attribute on a parameter that was not passed makes
         # "irm ... | iex" fail before the script starts. Check the value here instead.
-        $themeKey = @($Themes.Keys) | Where-Object { $_ -ieq $Theme.Trim() } | Select-Object -First 1
-        if (-not $themeKey) {
-            throw "Unknown theme '$Theme'. Use -Theme $(@($Themes.Keys) -join ' or -Theme ')."
+        $palette = @($Palettes) | Where-Object { $_ -ieq $Theme.Trim() } | Select-Object -First 1
+        if (-not $palette) {
+            throw "Unknown theme '$Theme'. Use -Theme $($Palettes -join ' or -Theme ') (add -Banners for channel pictures)."
         }
+        $themeKey = $palette
+        if ($Banners) { $themeKey = $palette + "Banners" }
         $requested += "Install"
+    } elseif ($Banners -and $Preset -eq 0 -and $requested.Count -eq 0) {
+        throw "-Banners goes together with -Theme, for example: -Theme Black -Banners."
     }
     if ($requested.Count -gt 1) {
         throw "Use only one of -Theme, -FilesOnly and -Uninstall."
@@ -117,14 +132,17 @@ function Get-RequestedAction {
         return @{ Action = $requested[0]; ThemeKey = $themeKey }
     }
 
-    # Numbering of the v2.0 installer.
+    # Numbering of the v2.0 installer:
+    # 1 Dark, 2 Dark + Banners, 3 Rail, 4 Rail + Banners, 5 Wide, 6 Wide + Banners, 7 files only, 8 uninstall.
     if ($Preset -eq 0) { return @{ Action = "Menu"; ThemeKey = "" } }
     if ($Preset -eq 7) { return @{ Action = "FilesOnly"; ThemeKey = "" } }
     if ($Preset -eq 8) { return @{ Action = "Uninstall"; ThemeKey = "" } }
-    if ($Preset -ne 1) {
-        Write-Color "[i] -Preset ${Preset}: the layout variants of v2.0 were merged into 'Discord Dark'. Use -Theme Dark or -Theme Black.`n" "Yellow"
+    $legacyKey = "Dark"
+    if ($Preset -in @(2, 4, 6)) { $legacyKey = "DarkBanners" }
+    if ($Preset -ge 3) {
+        Write-Color "[i] -Preset ${Preset}: the Rail and Wide layouts of v2.0 were merged into the standard one; installing '$($Themes[$legacyKey].Name)'.`n" "Yellow"
     }
-    return @{ Action = "Install"; ThemeKey = "Dark" }
+    return @{ Action = "Install"; ThemeKey = $legacyKey }
 }
 
 function Read-MenuChoice {
@@ -140,14 +158,14 @@ function Read-MenuChoice {
         $entry = $Themes[$keys[$i]]
         $numColor = if ($i -eq 0) { "Green" } else { "Cyan" }
         Write-Color ("  [{0}] " -f ($i + 1)) $numColor -NoNewline
-        Write-Color ("{0,-14}" -f $entry.Name) "White" -NoNewline
+        Write-Color ("{0,-24}" -f $entry.Name) "White" -NoNewline
         Write-Color " - $($entry.Tag)`n" "DarkGray"
     }
     Write-Color "  [F] " "Cyan" -NoNewline
-    Write-Color ("{0,-14}" -f "Files only") "White" -NoNewline
+    Write-Color ("{0,-24}" -f "Files only") "White" -NoNewline
     Write-Color " - Copy the extension without changing the active theme`n" "DarkGray"
     Write-Color "  [U] " "Red" -NoNewline
-    Write-Color ("{0,-14}" -f "Uninstall") "White" -NoNewline
+    Write-Color ("{0,-24}" -f "Uninstall") "White" -NoNewline
     Write-Color " - Remove $ExtId and restore the default style`n" "DarkGray"
     Write-Color "`n  [Q] " "DarkGray" -NoNewline
     Write-Color "Quit`n`n" "DarkGray"
@@ -493,9 +511,13 @@ function Get-UpdatedSettingsJson {
             if ($null -ne $current -and "$current".StartsWith($ownStylePrefix)) {
                 [void]$node["appearance"].Remove("user_style")
             }
+            [void]$node["appearance"].Remove("show_servertree_channel_banners")
             $node["workflow"]["keepActiveItemsInList"] = $true
         } else {
             $node["appearance"]["user_style"] = $StyleId
+            # Let the client hand out channel banners: the "+ Banners" themes show them, the
+            # flat themes hide them, so switching between the themes needs no reinstall.
+            $node["appearance"]["show_servertree_channel_banners"] = $true
             # Keep the connected server from showing up twice (rail + bookmarks).
             $node["workflow"]["keepActiveItemsInList"] = $false
         }
@@ -516,9 +538,15 @@ function Get-UpdatedSettingsJson {
         if ($style -and ($style.Value -is [string]) -and $style.Value.StartsWith($ownStylePrefix)) {
             $appearance.PSObject.Properties.Remove('user_style')
         }
+        if ($appearance.PSObject.Properties['show_servertree_channel_banners']) {
+            $appearance.PSObject.Properties.Remove('show_servertree_channel_banners')
+        }
         Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $true
     } else {
         Set-JsonProp -Target $appearance -Name "user_style" -Value $StyleId
+        # Let the client hand out channel banners: the "+ Banners" themes show them, the
+        # flat themes hide them, so switching between the themes needs no reinstall.
+        Set-JsonProp -Target $appearance -Name "show_servertree_channel_banners" -Value $true
         # Keep the connected server from showing up twice (rail + bookmarks).
         Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $false
     }
@@ -768,8 +796,7 @@ function Invoke-InstallerMain {
         if ($action -eq "Uninstall") {
             Write-Color "Discord Classic Dark theme has been uninstalled.`n" "Gray"
         } else {
-            $names = ($Themes.Values | ForEach-Object { $_.Name }) -join " and "
-            Write-Color "Switch between $names anytime in TeamSpeak 6: Settings -> Appearance -> Theme.`n" "Gray"
+            Write-Color "Switch between the $($Themes.Count) themes anytime in TeamSpeak 6: Settings -> Appearance -> Theme.`n" "Gray"
         }
     } finally {
         if (Test-Path $tempRoot) {

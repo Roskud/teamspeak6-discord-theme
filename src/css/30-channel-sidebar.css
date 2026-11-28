@@ -240,9 +240,7 @@
   min-width: 0 !important;
 }
 
-/* No photo banners: rows stay flat even when the server has channel art and the client shows it */
-.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image,
-.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image-full,
+/* Channel art itself is handled by src/css/variants (channel-flat / channel-banners) */
 .ts-server-tree-item-has-banner .tsv-item-accessory::before {
   display: none !important;
 }

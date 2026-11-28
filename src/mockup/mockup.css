@@ -305,6 +305,45 @@
 .tree .row.selected > .icon {
   color: var(--dc-header-primary);
 }
+/* Channel banners: only drawn inside .banners, like the "+ Banners" themes
+   (src/css/variants/channel-banners.css) */
+.tree .row .art {
+  display: none;
+}
+.banners .tree .row .art {
+  display: block;
+  position: absolute;
+  inset: 1px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--dc-bg-secondary);
+  opacity: 0.78;
+}
+.banners .tree .row .art::before,
+.banners .tree .row .art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.banners .tree .row .art::before {
+  background: var(--art);
+}
+.banners .tree .row .art::after {
+  background: linear-gradient(90deg, var(--dc-banner-veil-96) 0%, var(--dc-banner-veil-72) 45%, var(--dc-banner-veil-42) 100%);
+}
+.banners .tree .row.locked .art {
+  box-shadow: inset 3px 0 0 var(--dc-yellow);
+}
+.banners .tree .row.selected .art {
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--dc-banner-outline-active), inset 3px 0 0 var(--dc-header-primary);
+}
+.banners .tree .row > :not(.art) {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
 .tree .client {
   height: 32px;
   padding-left: 38px;
