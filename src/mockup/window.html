@@ -1,0 +1,142 @@
+<!-- Mock-up of the themed TeamSpeak 6 window; see mockup.css and scripts/render_assets.js. -->
+<div class="win">
+  <div class="titlebar">
+    <div class="brand"><span class="wordmark">DISCORD</span><i class="icon i-bell"></i></div>
+    <div class="tools"><i class="icon i-away"></i></div>
+    <div class="controls"><span class="min"></span><span class="max"></span><span class="close"></span></div>
+  </div>
+
+  <div class="body">
+    <!-- 72px server rail -->
+    <nav class="rail">
+      <div class="item home"><i class="icon i-logo"></i></div>
+      <div class="divider"></div>
+      <div class="item active">NS</div>
+      <div class="item avatar unread" style="background:#eb459e">RB<span class="badge">3</span></div>
+      <div class="item">TS</div>
+      <div class="item avatar" style="background:#faa61a"><i class="icon i-logo"></i></div>
+      <div class="divider"></div>
+      <div class="item action"><i class="icon i-compass"></i></div>
+      <div class="item action"><i class="icon i-plus"></i></div>
+    </nav>
+
+    <!-- Channel column: server header, channel tree, voice bar, user dock -->
+    <aside class="sidebar">
+      <div class="server-header">Night Shift<i class="icon i-chevron"></i></div>
+
+      <div class="tree">
+        <div class="spacer">Information</div>
+        <div class="row"><i class="icon i-voice"></i><span class="name">Welcome</span></div>
+        <div class="row"><i class="icon i-voice"></i><span class="name">Announcements</span></div>
+
+        <div class="spacer">Voice rooms</div>
+        <div class="row selected"><i class="icon i-voice"></i><span class="name">Lobby</span><span class="meta"><i class="icon i-chevron"></i></span></div>
+        <div class="row client talking"><span class="avatar" style="background:#5865f2"><i class="icon i-logo"></i></span><span class="name">Roskud</span><span class="meta"><span class="tag">ADMIN</span></span></div>
+        <div class="row client"><span class="avatar" style="background:#3ba55c"><i class="icon i-logo"></i></span><span class="name">Mira</span><span class="meta"><i class="icon i-mic-muted muted"></i></span></div>
+        <div class="row client hover"><span class="avatar" style="background:#eb459e"><i class="icon i-logo"></i></span><span class="name">Kestrel</span></div>
+        <div class="row"><i class="icon i-voice"></i><span class="name">Gaming #1</span><span class="meta"><i class="icon i-chevron"></i></span></div>
+        <div class="row client"><span class="avatar" style="background:#faa61a"><i class="icon i-logo"></i></span><span class="name">Nova</span><span class="meta"><i class="icon i-deafen-muted"></i></span></div>
+        <div class="row client"><span class="avatar" style="background:#747f8d"><i class="icon i-logo"></i></span><span class="name">Bit</span></div>
+        <div class="row"><i class="icon i-voice"></i><span class="name">Gaming #2</span></div>
+        <div class="row"><i class="icon i-voice-locked"></i><span class="name">Staff only</span></div>
+
+        <div class="spacer">AFK</div>
+        <div class="row"><i class="icon i-voice"></i><span class="name">Away from keyboard</span><span class="meta"><i class="icon i-chevron"></i></span></div>
+        <div class="row client"><span class="avatar" style="background:#ed4245"><i class="icon i-logo"></i></span><span class="name">Pixel</span><span class="meta"><i class="icon i-away away"></i></span></div>
+      </div>
+
+      <div class="voicebar">
+        <span class="btn"><i class="icon i-plus"></i></span>
+        <span class="btn go"><i class="icon i-screen"></i></span>
+        <span class="grow"></span>
+        <span class="btn signal"><i class="icon i-signal"></i></span>
+        <span class="btn"><i class="icon i-events"></i></span>
+      </div>
+
+      <div class="dock">
+        <span class="avatar" style="background:#5865f2"><i class="icon i-logo"></i></span>
+        <span class="who"><b>Roskud</b><span>Online</span></span>
+        <span class="btn"><i class="icon i-mic"></i></span>
+        <span class="btn"><i class="icon i-deafen"></i></span>
+        <span class="btn"><i class="icon i-settings"></i></span>
+      </div>
+    </aside>
+
+    <!-- Chat column -->
+    <main class="main">
+      <div class="chat-header">
+        <i class="icon i-hash"></i>
+        <h1>Lobby</h1>
+        <span class="topic">Hang out, find a squad, be nice</span>
+        <div class="segmented">
+          <span><i class="icon i-info"></i></span>
+          <span class="active"><i class="icon i-chat"></i></span>
+          <span><i class="icon i-folder"></i></span>
+        </div>
+      </div>
+
+      <div class="messages">
+        <div class="day">November 28, 2026</div>
+
+        <div class="msg">
+          <span class="avatar" style="background:#3ba55c"><i class="icon i-logo"></i></span>
+          <div class="content">
+            <div class="head"><b>Mira</b><time>Today at 21:04</time></div>
+            <p>Anyone up for a few rounds tonight? The server restarts at 23:00.</p>
+          </div>
+        </div>
+
+        <div class="msg">
+          <span class="avatar" style="background:#eb459e"><i class="icon i-logo"></i></span>
+          <div class="content">
+            <div class="head"><b>Kestrel</b><time>Today at 21:05</time></div>
+            <p>Restart moved to <code>23:30</code>, details are in <a>#announcements</a>.</p>
+            <pre>!restart --at 23:30 --notify all</pre>
+          </div>
+        </div>
+
+        <div class="system"><time>21:06</time><span><b>Nova</b> joined the channel</span></div>
+
+        <div class="day unread">NEW</div>
+
+        <div class="msg mentioned">
+          <span class="avatar" style="background:#3ba55c"><i class="icon i-logo"></i></span>
+          <div class="content">
+            <div class="head"><b>Mira</b><time>Today at 21:07</time></div>
+            <p><span class="mention">@Roskud</span> bring the squad, Gaming #1 is free.</p>
+            <div class="reactions">
+              <span class="reaction self">👍 3</span>
+              <span class="reaction">🎉 1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg hover">
+          <span class="avatar" style="background:#5865f2"><i class="icon i-logo"></i></span>
+          <div class="content">
+            <div class="head"><b>Roskud</b><time>Today at 21:08</time></div>
+            <p>On my way. Screen share is on if you want to watch.</p>
+          </div>
+          <div class="quick-actions"><i class="icon i-emoji"></i><i class="icon i-chat"></i><i class="icon i-bookmark"></i></div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <span class="placeholder">Message #Lobby</span>
+        <i class="icon i-emoji"></i>
+        <i class="icon i-attach"></i>
+        <i class="icon i-send"></i>
+      </div>
+    </main>
+  </div>
+
+  <!-- Context menu of the hovered message -->
+  <div class="menu" style="right: 16px; bottom: 148px">
+    <div class="hover">Reply<i class="icon i-chat"></i></div>
+    <div>Add reaction<i class="icon i-emoji"></i></div>
+    <div>Pin message<i class="icon i-bookmark"></i></div>
+    <div>Copy text</div>
+    <hr>
+    <div class="danger">Delete message</div>
+  </div>
+</div>

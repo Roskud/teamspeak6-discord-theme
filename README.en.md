@@ -1,19 +1,17 @@
 <div align="center">
 
+<img src="assets/banner.jpg" alt="Discord Classic Dark — a theme for TeamSpeak 6" width="920"/>
+
 # Discord Classic Dark — TeamSpeak 6
 
 **A faithful visual & layout adaptation of TeamSpeak 6 in Discord Desktop style**  
-2 themes — classic dark and pitch black · Custom vector icons · One-command installer
+2 themes — classic dark and pitch black · 32 vector icons · One-command installer
 
 [![Русский](https://img.shields.io/badge/Язык-Русский-2f3136?style=flat-square)](README.md)
 [![English](https://img.shields.io/badge/Language-English-5865F2?style=flat-square)](README.en.md)
 ![TeamSpeak 6](https://img.shields.io/badge/TeamSpeak-6-1f6feb?style=flat-square)
 ![Version](https://img.shields.io/badge/version-3.0.0-43b581?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f545c?style=flat-square)](LICENSE)
-
-<br/>
-
-<img src="assets/preview-dark.png" alt="Discord Dark in TeamSpeak 6" width="920"/>
 
 </div>
 
@@ -38,26 +36,32 @@ irm https://raw.githubusercontent.com/Roskud/teamspeak6-discord-theme/main/insta
 
 ## Two Themes (Both Are Installed)
 
-Switch at any time directly inside TeamSpeak 6: **Settings → Appearance → Theme**.
+Switch at any time directly inside TeamSpeak 6: **Settings → Appearance → Theme**. Both themes are built from the same styles and differ only in palette, so layout, icons and behaviour are exactly the same.
 
-| Theme | Palette | Best for |
-|---|---|---|
-| **Discord Dark** | Classic Discord dark gray: `#202225` / `#2f3136` / `#36393f` | The familiar Discord look, one to one |
-| **Discord Black** | Pitch black, "like in a cave": backgrounds from `#000000` to `#0d0d0f`, dimmed text | Dark rooms and OLED screens — as little light from the UI as possible |
+### Discord Dark
 
-| Discord Dark | Discord Black |
-|---|---|
-| <img src="extension/preview.svg" alt="Discord Dark palette" width="440"/> | <img src="extension/preview-black.svg" alt="Discord Black palette" width="440"/> |
+The classic Discord dark gray: `#202225` / `#2f3136` / `#36393f` — the familiar look, one to one.
 
-<sub>The pictures above are schematic palette previews (the same ones TeamSpeak shows in its theme list). Real client screenshots are in the "Screenshots" section.</sub>
+<img src="assets/preview-dark.png" alt="Discord Dark" width="920"/>
 
-Both themes are built from the same styles and differ only in palette, so layout, icons and behaviour are exactly the same.
+### Discord Black
+
+Pitch black, "like in a cave": backgrounds from `#000000` to `#0d0d0f`, dimmed text, hairlines between the panels. For dark rooms and OLED screens — as little light from the UI as possible.
+
+<img src="assets/preview-black.png" alt="Discord Black" width="920"/>
+
+### Palettes
+
+<img src="assets/palettes.png" alt="Discord Dark and Discord Black palettes" width="920"/>
+
+> [!NOTE]
+> The pictures in this README are mock-ups of the window, drawn from the theme's own palettes and icons (`src/mockup`), not client screenshots: some details may differ in the live TeamSpeak 6 client.
 
 ---
 
 ## Features & UI Overhaul
 
-- **Discord Desktop colour scheme** — in Discord Dark: `#202225` guild rail, `#2f3136` channel tree, `#36393f` main view & chat, `#292b2f` user dock, `#40444b` message box. In Discord Black the same roles are `#000000`, `#09090b`, `#0d0d0f`, `#050506` and `#1a1a1e`, with hairlines separating the panels.
+- **Discord Desktop colour scheme** — in Discord Dark: `#202225` guild rail, `#2f3136` channel tree, `#36393f` main view & chat, `#292b2f` user dock, `#40444b` message box. In Discord Black the same roles are `#000000`, `#09090b`, `#0d0d0f`, `#050506` and `#1a1a1e`.
 - **Discord-style `72px` guild rail**:
   - **Discord logo Home / Quick Switcher button** (turns `#5865F2` on hover and when active).
   - Circular `48×48` server avatars (smooth `16px` squircle on hover/selection and the classic white left **pill indicator**).
@@ -77,19 +81,7 @@ Both themes are built from the same styles and differ only in palette, so layout
   - TeamSpeak's 3D icons are replaced with monochrome Discord-style ones (mic, headphones, cog, voice/locked channels, emoji, attach, send and more).
   - The icons are baked into the `.css` as `data:image/svg+xml` — the theme works offline, with no external CDN.
 
----
-
-## Screenshots
-
-The screenshots show the **Discord Dark** theme.
-
-| Server and channel tree | Home screen (server discovery) |
-|---|---|
-| ![Dark](assets/preview-dark.png) | ![Home](assets/preview-home.png) |
-
-| Voice channel chat and the bottom dock |
-|---|
-| ![Chat](assets/preview-chat.png) |
+<img src="assets/icons.png" alt="The theme's set of 32 icons" width="920"/>
 
 ---
 
@@ -174,10 +166,17 @@ pwsh tests/test_installer.ps1    # check the installer logic (no TeamSpeak neede
 | `src/icons/*.svg` | Icons, embedded into the CSS as `data:` URIs |
 | `src/preview.svg` | Template of the theme-list preview |
 | `src/manifest.json` | Extension metadata, version and the list of themes |
+| `src/mockup/` | Window mock-up behind the pictures in this README |
 
 The styles contain no bare colours, only `var(--dc-...)` tokens; the build substitutes the palette values, so the generated CSS does not depend on custom properties and has the same structure in both themes. The build also checks that the palettes define the same tokens, that no token or icon is unused, that braces are balanced and that the theme list in `install.ps1` matches `src/manifest.json`.
 
 To add a third palette, drop `src/palettes/<name>.css`, add the theme to `src/manifest.json` and to `install.ps1` (the `$Themes` table and the `-Theme` value list).
+
+The pictures in `assets/` are drawn from the same palettes and icons. After changing a palette, an icon or the mock-up, re-render them (needs Node.js, Playwright and the Inter font):
+
+```powershell
+node scripts/render_assets.js
+```
 
 ---
 

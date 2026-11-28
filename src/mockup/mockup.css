@@ -1,0 +1,727 @@
+/* Mock-up of the themed TeamSpeak 6 window, used only to render the README images
+   (scripts/render_assets.js). It is drawn with the same palette tokens and icons as the
+   theme itself, so the pictures follow the palettes in src/palettes automatically. */
+
+.win {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  display: grid;
+  grid-template-rows: 22px 1fr;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--dc-bg-tertiary);
+  color: var(--dc-text-normal);
+  font-family: Inter, "gg sans", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  cursor: default;
+  user-select: none;
+}
+.win *,
+.win *::before,
+.win *::after {
+  box-sizing: border-box;
+}
+
+/* Icons: the theme's own SVGs, tinted through a mask exactly like in the theme. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+
+/* ── Window bar ─────────────────────────────────────────────────────────── */
+.titlebar {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  background: var(--dc-bg-tertiary);
+}
+.titlebar .brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 72px;
+  padding: 0 6px 0 8px;
+}
+.titlebar .wordmark {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--dc-text-muted);
+}
+.titlebar .brand .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--dc-channels-default);
+}
+.titlebar .tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  color: var(--dc-interactive-normal);
+}
+.titlebar .tools .icon {
+  width: 14px;
+  height: 14px;
+}
+.titlebar .controls {
+  display: flex;
+  margin-left: auto;
+  height: 22px;
+  color: var(--dc-interactive-normal);
+}
+.titlebar .controls span {
+  position: relative;
+  width: 36px;
+  height: 22px;
+}
+.titlebar .controls span::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+}
+.titlebar .controls .min::before {
+  top: 11px;
+  height: 0;
+  border-top: 1.5px solid currentColor;
+}
+.titlebar .controls .max::before {
+  border: 1.5px solid currentColor;
+}
+.titlebar .controls .close::before,
+.titlebar .controls .close::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 10.5px;
+  width: 13px;
+  height: 0;
+  border: 0;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.titlebar .controls .close::after {
+  transform: rotate(-45deg);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 72px 256px 1fr;
+  min-height: 0;
+}
+
+/* ── 72px server rail ───────────────────────────────────────────────────── */
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  background: var(--dc-bg-tertiary);
+}
+.rail .item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--dc-raised-2);
+  color: var(--dc-text-normal);
+  font-size: 16px;
+  font-weight: 600;
+}
+.rail .item .icon {
+  width: 24px;
+  height: 24px;
+}
+.rail .home .icon {
+  width: 28px;
+  height: 28px;
+}
+.rail .divider {
+  width: 32px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--dc-raised-1);
+}
+.rail .item.active {
+  border-radius: 16px;
+  background: var(--dc-blurple);
+  color: var(--dc-white);
+}
+.rail .item.active::before,
+.rail .item.unread::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 4px;
+  width: 8px;
+  height: 40px;
+  border-radius: 0 4px 4px 0;
+  background: var(--dc-header-primary);
+}
+.rail .item.unread::before {
+  top: 20px;
+  height: 8px;
+}
+.rail .item.action {
+  color: var(--dc-green);
+}
+.rail .item .badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 3px solid var(--dc-bg-tertiary);
+  border-radius: 11px;
+  background: var(--dc-red);
+  color: var(--dc-white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  color: var(--dc-white);
+}
+.avatar .icon {
+  width: 62%;
+  height: 62%;
+}
+.rail .item.avatar {
+  color: var(--dc-white);
+}
+
+/* ── Channel column ─────────────────────────────────────────────────────── */
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--dc-bg-secondary);
+  border-right: 1px solid var(--dc-divider);
+}
+.server-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 48px;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid var(--dc-divider-soft);
+  box-shadow: 0 1px 0 var(--dc-shadow-stroke), 0 1.5px 0 var(--dc-shadow-stroke-soft), 0 2px 0 var(--dc-shadow-stroke-faint);
+  color: var(--dc-header-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+.server-header .icon {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--dc-text-normal);
+}
+.tree {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 0 0;
+}
+.tree .spacer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding-top: 8px;
+  color: var(--dc-channels-default);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tree .row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  margin: 0 6px;
+  padding: 0 10px;
+  border-radius: 4px;
+  color: var(--dc-channels-default);
+  font-weight: 500;
+}
+.tree .row > .icon {
+  color: var(--dc-channels-default);
+}
+.tree .row .name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tree .row .meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--dc-text-muted);
+  font-size: 12px;
+}
+.tree .row .meta .icon {
+  width: 16px;
+  height: 16px;
+}
+.tree .row.hover {
+  background: var(--dc-overlay-32);
+  color: var(--dc-text-normal);
+}
+.tree .row.hover > .icon {
+  color: var(--dc-text-normal);
+}
+.tree .row.selected {
+  background: var(--dc-overlay-60);
+  color: var(--dc-header-primary);
+  font-weight: 600;
+}
+.tree .row.selected > .icon {
+  color: var(--dc-header-primary);
+}
+.tree .client {
+  height: 32px;
+  padding-left: 38px;
+  font-size: 14px;
+}
+.tree .client .avatar {
+  width: 24px;
+  height: 24px;
+}
+.tree .client.talking {
+  color: var(--dc-header-primary);
+}
+.tree .client.talking .avatar {
+  box-shadow: 0 0 0 2px var(--dc-green-ring);
+}
+.tree .client .meta {
+  color: var(--dc-channels-default);
+}
+.tree .client .meta .muted {
+  color: var(--dc-red);
+}
+.tree .client .meta .away {
+  color: var(--dc-yellow);
+}
+.tree .tag {
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--dc-bg-tertiary);
+  color: var(--dc-interactive-normal);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.02em;
+}
+
+.voicebar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 3px;
+  height: 44px;
+  padding: 0 8px;
+  border-top: 1px solid var(--dc-border);
+  background: var(--dc-bg-secondary-alt);
+}
+.voicebar .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--dc-raised-2);
+  color: var(--dc-interactive-normal);
+}
+.voicebar .btn .icon {
+  width: 17px;
+  height: 17px;
+}
+.voicebar .btn.go {
+  color: var(--dc-green);
+}
+.voicebar .btn.signal {
+  color: var(--dc-green-ring);
+}
+.voicebar .grow {
+  flex: 1;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 52px;
+  padding: 0 8px;
+  border-top: 1px solid var(--dc-border);
+  background: var(--dc-bg-secondary-alt);
+}
+.dock .avatar {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+.dock .avatar::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--dc-bg-secondary-alt);
+  border-radius: 50%;
+  background: var(--dc-green);
+}
+.dock .who {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+}
+.dock .who b {
+  display: block;
+  color: var(--dc-header-primary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.dock .who span {
+  display: block;
+  color: var(--dc-interactive-normal);
+  font-size: 11px;
+  line-height: 13px;
+}
+.dock .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: var(--dc-interactive-normal);
+}
+.dock .btn.hover {
+  background: var(--dc-overlay-40);
+  color: var(--dc-text-normal);
+}
+.dock .btn.off {
+  color: var(--dc-red);
+}
+
+/* ── Chat column ────────────────────────────────────────────────────────── */
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--dc-bg-primary);
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--dc-divider-soft);
+  box-shadow: 0 1px 0 var(--dc-shadow-stroke), 0 1.5px 0 var(--dc-shadow-stroke-soft);
+}
+.chat-header > .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--dc-channels-default);
+}
+.chat-header h1 {
+  margin: 0;
+  color: var(--dc-header-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+.chat-header .topic {
+  margin-left: 8px;
+  padding-left: 16px;
+  border-left: 1px solid var(--dc-border-strong);
+  color: var(--dc-channels-default);
+  font-size: 14px;
+  font-weight: 500;
+}
+.segmented {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--dc-bg-secondary-alt);
+}
+.segmented span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  border-radius: 3px;
+  color: var(--dc-interactive-normal);
+}
+.segmented span .icon {
+  width: 16px;
+  height: 16px;
+}
+.segmented span.active {
+  background: var(--dc-raised-3);
+  color: var(--dc-header-primary);
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+.day {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 16px 8px;
+  color: var(--dc-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.day::before,
+.day::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--dc-border);
+}
+.day.unread {
+  color: var(--dc-red);
+  font-size: 11px;
+  font-weight: 700;
+}
+.day.unread::before,
+.day.unread::after {
+  background: var(--dc-red);
+}
+.msg {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 2px 48px 2px 16px;
+}
+.msg .avatar {
+  width: 40px;
+  height: 40px;
+  margin-top: 2px;
+}
+.msg .content {
+  flex: 1;
+  min-width: 0;
+}
+.msg .head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 22px;
+}
+.msg .head b {
+  color: var(--dc-header-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+.msg .head time {
+  color: var(--dc-text-muted);
+  font-size: 12px;
+}
+.msg p {
+  margin: 0;
+  color: var(--dc-text-normal);
+  font-size: 15px;
+  line-height: 22px;
+}
+.msg.hover {
+  background: var(--dc-message-hover);
+}
+.msg.mentioned {
+  background: var(--dc-yellow-10);
+  box-shadow: inset 2px 0 0 var(--dc-yellow);
+}
+.msg a {
+  color: var(--dc-text-link);
+}
+.mention {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--dc-blurple-30);
+  color: var(--dc-blurple-text);
+  font-weight: 500;
+}
+.msg code {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--dc-bg-secondary);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+}
+.msg pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  max-width: 560px;
+  border: 1px solid var(--dc-divider);
+  border-radius: 4px;
+  background: var(--dc-bg-secondary);
+  color: var(--dc-interactive-normal);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 18px;
+}
+.reactions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.reaction {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 2px 6px;
+  border: 1px solid var(--dc-border);
+  border-radius: 8px;
+  background: var(--dc-bg-secondary);
+  color: var(--dc-interactive-normal);
+  font-size: 13px;
+  font-weight: 500;
+}
+.reaction.self {
+  border-color: var(--dc-blurple);
+  background: var(--dc-blurple-18);
+  color: var(--dc-blurple-text);
+}
+.system {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 2px 16px 2px 72px;
+  color: var(--dc-channels-default);
+  font-size: 14px;
+}
+.system time {
+  color: var(--dc-text-muted);
+  font-size: 11px;
+}
+.system b {
+  color: var(--dc-header-primary);
+  font-weight: 500;
+}
+.quick-actions {
+  position: absolute;
+  right: 16px;
+  top: -14px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--dc-border);
+  border-radius: 4px;
+  background: var(--dc-bg-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  color: var(--dc-interactive-normal);
+}
+.quick-actions .icon {
+  width: 18px;
+  height: 18px;
+  margin: 4px;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 14px;
+  height: 44px;
+  margin: 0 16px 16px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--dc-bg-input);
+  color: var(--dc-interactive-normal);
+}
+.composer .placeholder {
+  flex: 1;
+  color: var(--dc-text-muted);
+  font-size: 15px;
+}
+.composer .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ── Floating surfaces ──────────────────────────────────────────────────── */
+.menu {
+  position: absolute;
+  z-index: 5;
+  width: 208px;
+  padding: 6px;
+  border: 1px solid var(--dc-border);
+  border-radius: 4px;
+  background: var(--dc-bg-floating);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
+  color: var(--dc-interactive-normal);
+  font-size: 14px;
+  font-weight: 500;
+}
+.menu div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 2px;
+}
+.menu div .icon {
+  width: 16px;
+  height: 16px;
+}
+.menu div.hover {
+  background: var(--dc-blurple);
+  color: var(--dc-white);
+}
+.menu div.danger {
+  color: var(--dc-red);
+}
+.menu hr {
+  height: 1px;
+  margin: 4px;
+  border: 0;
+  background: var(--dc-border);
+}
