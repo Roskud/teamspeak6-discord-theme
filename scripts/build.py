@@ -44,6 +44,10 @@ XML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 COLOR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)")
 # Plain black drop shadows look the same in every palette, so they may stay literal.
 SHADOW_LITERAL = re.compile(r"rgba\(0, 0, 0, [0-9.]+\)")
+# TeamSpeak validates package.json against a schema that is not published and silently skips
+# an extension that fails it. Stay within what manifests that are known to load use.
+MAX_DESCRIPTION_LENGTH = 160
+MAX_KEYWORDS = 5
 
 
 class BuildError(Exception):
@@ -83,6 +87,11 @@ def load_manifest() -> dict:
         values = [theme[key] for theme in themes]
         if len(set(values)) != len(values):
             raise BuildError(f"{relative(MANIFEST)}: theme '{key}' values must be unique")
+    package = manifest["package"]
+    if len(package.get("description", "")) > MAX_DESCRIPTION_LENGTH:
+        raise BuildError(f"{relative(MANIFEST)}: keep the description within {MAX_DESCRIPTION_LENGTH} characters")
+    if len(package.get("keywords", [])) > MAX_KEYWORDS:
+        raise BuildError(f"{relative(MANIFEST)}: keep the keywords to at most {MAX_KEYWORDS}")
     return manifest
 
 

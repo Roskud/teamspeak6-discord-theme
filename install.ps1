@@ -49,8 +49,7 @@
 param(
     [ValidateRange(0, 8)]
     [int]$Preset = 0,
-    [ValidateSet("Dark", "Black")]
-    [string]$Theme,
+    [string]$Theme = "",
     [switch]$FilesOnly,
     [switch]$Uninstall,
     [string]$ProfileName = "",
@@ -63,7 +62,7 @@ param(
 # GitHub repository used for remote installation (irm ... | iex):
 $DefaultRepoSlug = "Roskud/teamspeak6-discord-theme"
 $ExtId = "dev.custom.discord"
-$ThemeVersion = "3.0.0"
+$ThemeVersion = "3.0.1"
 
 # Keep in sync with src/manifest.json ("python scripts/build.py --check" verifies it).
 $Themes = [ordered]@{
@@ -98,7 +97,16 @@ function Get-RequestedAction {
     $requested = @()
     if ($Uninstall) { $requested += "Uninstall" }
     if ($FilesOnly) { $requested += "FilesOnly" }
-    if (-not [string]::IsNullOrEmpty($Theme)) { $requested += "Install" }
+    $themeKey = ""
+    if (-not [string]::IsNullOrEmpty($Theme)) {
+        # -Theme carries no [ValidateSet]: an attribute on a parameter that was not passed makes
+        # "irm ... | iex" fail before the script starts. Check the value here instead.
+        $themeKey = @($Themes.Keys) | Where-Object { $_ -ieq $Theme.Trim() } | Select-Object -First 1
+        if (-not $themeKey) {
+            throw "Unknown theme '$Theme'. Use -Theme $(@($Themes.Keys) -join ' or -Theme ')."
+        }
+        $requested += "Install"
+    }
     if ($requested.Count -gt 1) {
         throw "Use only one of -Theme, -FilesOnly and -Uninstall."
     }
@@ -106,7 +114,7 @@ function Get-RequestedAction {
         if ($Preset -ne 0) {
             Write-Color "[i] -Preset is deprecated and ignored when -Theme, -FilesOnly or -Uninstall is given.`n" "Yellow"
         }
-        return @{ Action = $requested[0]; ThemeKey = $Theme }
+        return @{ Action = $requested[0]; ThemeKey = $themeKey }
     }
 
     # Numbering of the v2.0 installer.

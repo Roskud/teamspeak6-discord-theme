@@ -13,6 +13,21 @@
 
 $ErrorActionPreference = "Stop"
 $installer = Join-Path (Split-Path $PSScriptRoot -Parent) "install.ps1"
+
+# --- "irm ... | iex" -----------------------------------------------------------------------
+# The documented one-liner pipes the script text into Invoke-Expression, where no parameter is
+# bound. Run it that way first: with APPDATA cleared the installer stops at its Windows check,
+# which proves that the param block and the script body were accepted.
+$savedAppDataForIex = $env:APPDATA
+$iexResult = "no error"
+try {
+    $env:APPDATA = ""
+    & { Invoke-Expression (Get-Content -Raw $installer) }
+} catch {
+    $iexResult = $_.Exception.Message
+} finally {
+    $env:APPDATA = $savedAppDataForIex
+}
 $ast = [System.Management.Automation.Language.Parser]::ParseFile($installer, [ref]$null, [ref]$null)
 foreach ($definition in $ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
     . ([scriptblock]::Create($definition.Extent.Text))
@@ -50,10 +65,14 @@ function Get-ActionFor {
         return "THROW: $($_.Exception.Message)"
     }
 }
+Check "the script runs through Invoke-Expression" ($iexResult -like "This installer supports Windows only*") "True"
+
 $conflict = "THROW: Use only one of -Theme, -FilesOnly and -Uninstall."
 Check "no arguments open the menu"       (Get-ActionFor)                    "Menu/"
 Check "-Theme Dark"                      (Get-ActionFor -T Dark)            "Install/Dark"
 Check "-Theme Black"                     (Get-ActionFor -T Black)           "Install/Black"
+Check "-Theme is case-insensitive"       (Get-ActionFor -T black)           "Install/Black"
+Check "unknown -Theme is rejected"       (Get-ActionFor -T Neon)            "THROW: Unknown theme 'Neon'. Use -Theme Dark or -Theme Black."
 Check "-FilesOnly"                       (Get-ActionFor -F $true)           "FilesOnly/"
 Check "-Uninstall"                       (Get-ActionFor -U $true)           "Uninstall/"
 foreach ($number in 1..6) {

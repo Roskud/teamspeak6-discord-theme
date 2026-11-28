@@ -10,7 +10,7 @@
 [![Русский](https://img.shields.io/badge/Язык-Русский-5865F2?style=flat-square)](README.md)
 [![English](https://img.shields.io/badge/Language-English-2f3136?style=flat-square)](README.en.md)
 ![TeamSpeak 6](https://img.shields.io/badge/TeamSpeak-6-1f6feb?style=flat-square)
-![Version](https://img.shields.io/badge/version-3.0.0-43b581?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.0.1-43b581?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f545c?style=flat-square)](LICENSE)
 
 </div>
