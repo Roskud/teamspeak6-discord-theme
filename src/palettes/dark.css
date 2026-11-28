@@ -1,0 +1,103 @@
+/* Discord Dark - the classic Discord desktop palette.
+   Every theme defines the same set of tokens; the partials in src/css only
+   refer to colours through them. */
+
+:root {
+  /* Surfaces, from the deepest to the lightest */
+  --dc-bg-tertiary: #202225;                  /* server rail, window bar, input wells */
+  --dc-bg-secondary-alt: #292b2f;             /* user dock, voice bar, inset cards */
+  --dc-bg-secondary: #2f3136;                 /* channel sidebar, panels, code blocks */
+  --dc-bg-primary: #36393f;                   /* chat and detail view */
+  --dc-bg-input: #40444b;                     /* message box */
+  --dc-bg-floating: #18191c;                  /* menus, tooltips, pop-outs */
+  --dc-bg-stage: #18191c;                     /* video tiles */
+  --dc-bg-toast: #202225;                     /* notification above the user dock */
+  --dc-bg-spoiler: #202225;                   /* hidden spoiler text */
+  --dc-bg-secondary-translucent: rgba(47, 49, 54, 0.92);
+  --dc-scrim: rgba(32, 34, 37, 0.72);         /* label plates on top of images */
+
+  /* Hover / active variants of the surfaces */
+  --dc-bg-primary-active: #393c43;
+  --dc-bg-secondary-hover: #34373c;
+  --dc-bg-card-hover: #32353b;
+  --dc-message-hover: rgba(4, 4, 5, 0.07);
+
+  /* Elements that must stand out from the surface they sit on:
+     rail circles, buttons in the voice bar, avatar placeholders, active tabs */
+  --dc-raised-1: #2f3136;
+  --dc-raised-2: #36393f;
+  --dc-raised-3: #40444b;
+
+  /* Neutral highlight fills (the number is the opacity in the classic palette) */
+  --dc-overlay-24: rgba(79, 84, 92, 0.24);
+  --dc-overlay-25: rgba(79, 84, 92, 0.25);
+  --dc-overlay-28: rgba(79, 84, 92, 0.28);
+  --dc-overlay-32: rgba(79, 84, 92, 0.32);
+  --dc-overlay-35: rgba(79, 84, 92, 0.35);
+  --dc-overlay-40: rgba(79, 84, 92, 0.4);
+  --dc-overlay-45: rgba(79, 84, 92, 0.45);
+  --dc-overlay-48: rgba(79, 84, 92, 0.48);
+  --dc-overlay-50: rgba(79, 84, 92, 0.5);
+  --dc-overlay-60: rgba(79, 84, 92, 0.6);
+
+  /* Lines */
+  --dc-divider: #202225;                      /* solid separators between and inside panels */
+  --dc-divider-soft: #26282c;                 /* hairline under the headers */
+  --dc-border-faint: rgba(255, 255, 255, 0.04);
+  --dc-border-subtle: rgba(255, 255, 255, 0.05);
+  --dc-border: rgba(255, 255, 255, 0.06);
+  --dc-border-strong: rgba(255, 255, 255, 0.08);
+  --dc-border-hover: rgba(255, 255, 255, 0.22);
+  --dc-modal-ring: rgba(32, 34, 37, 0.6);
+  --dc-shadow-stroke: rgba(4, 4, 5, 0.2);     /* Discord's stacked 1px header shadow */
+  --dc-shadow-stroke-soft: rgba(6, 6, 7, 0.05);
+  --dc-shadow-stroke-faint: rgba(4, 4, 5, 0.05);
+
+  /* Text and icons, from the brightest to the dimmest */
+  --dc-header-primary: #ffffff;
+  --dc-text-normal: #dcddde;
+  --dc-interactive-normal: #b9bbbe;
+  --dc-channels-default: #8e9297;
+  --dc-text-muted: #72767d;
+  --dc-text-disabled: #6d7179;
+  --dc-text-faint: #4f545c;
+  --dc-text-link: #00aff4;
+  --dc-white: #ffffff;                        /* on accent colours, toggle knobs */
+  --dc-ink-inverse: #202225;                  /* on light buttons */
+  --dc-ink-on-warning: #18191c;               /* on yellow */
+
+  /* Controls */
+  --dc-control: #4f545c;                      /* neutral buttons, slider track, quote bar */
+  --dc-control-hover: #5d6269;
+  --dc-control-border: #72767d;
+  --dc-toggle-off: #72767d;
+  --dc-keycap: #202225;
+  --dc-keycap-edge: #18191c;
+  --dc-scrollbar-track: #2e3338;
+  --dc-scrollbar-thumb: #202225;
+
+  /* Accent */
+  --dc-blurple: #5865f2;
+  --dc-blurple-hover: #4752c4;
+  --dc-blurple-legacy: #7289da;
+  --dc-blurple-text: #dee0fc;                 /* text on a blurple-tinted background */
+  --dc-greyple: #99aab5;
+  --dc-blurple-12: rgba(88, 101, 242, 0.12);
+  --dc-blurple-16: rgba(88, 101, 242, 0.16);
+  --dc-blurple-18: rgba(88, 101, 242, 0.18);
+  --dc-blurple-25: rgba(88, 101, 242, 0.25);
+  --dc-blurple-30: rgba(88, 101, 242, 0.3);
+  --dc-blurple-45: rgba(88, 101, 242, 0.45);
+  --dc-blurple-75: rgba(88, 101, 242, 0.75);
+
+  /* Status */
+  --dc-green: #3ba55c;
+  --dc-green-ring: #43b581;                   /* "speaking" ring */
+  --dc-green-dark: #2d7d46;
+  --dc-yellow: #faa61a;
+  --dc-yellow-10: rgba(250, 166, 26, 0.1);
+  --dc-red: #ed4245;
+  --dc-red-hover: #c03537;
+  --dc-red-light: #f37b7d;
+  --dc-red-10: rgba(237, 66, 69, 0.1);
+}

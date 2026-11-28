@@ -1,0 +1,250 @@
+/* ==========================================================================
+   TeamSpeak theme variables, mapped onto the palette tokens (src/palettes)
+   ========================================================================== */
+
+:root,
+::before,
+::after {
+  /* ── Header Geometry (Discord 22px titlebar + 48px channel header) ── */
+  --tsv-header-window-bar-height: 22px !important;
+  --tsv-header-content-header-height: 48px !important;
+
+  /* ── Typography ── */
+  --tsv-font-family: "gg sans", "Segoe UI", "Noto Sans", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important;
+  --tsv-font-family-monospace: Consolas, "gg mono", ui-monospace, monospace !important;
+  --tsv-font-color: var(--dc-text-normal) !important;
+  --tsv-preview-font-color: var(--dc-text-normal) !important;
+  --tsv-font-color-invert: var(--dc-ink-inverse) !important;
+  --tsv-contrast-font-color: var(--dc-white) !important;
+  --tsv-item-title-color: var(--dc-text-normal) !important;
+  --tsv-item-subtitle-color: var(--dc-channels-default) !important;
+  --tsv-font-subtitle-color: var(--dc-channels-default) !important;
+  --tsv-item-accessory-color: var(--dc-text-muted) !important;
+  --tsv-disabled-color: var(--dc-text-disabled) !important;
+  --tsv-connection-client-font-color: var(--dc-channels-default) !important;
+  --ts-contact-typing-color: var(--dc-text-normal) !important;
+  --ts-secondary-font-color: var(--dc-channels-default) !important;
+  --ts-third-font-color: var(--dc-header-primary) !important;
+  --font-color-button-white: var(--dc-ink-inverse) !important;
+
+  /* ── Accents ── */
+  --tsv-tint: var(--dc-blurple) !important;
+  --tsv-tint2: var(--dc-blurple-legacy) !important;
+  --tsv-tint-light: var(--dc-greyple) !important;
+  --tsv-on-tint: var(--dc-white) !important;
+  --default-tsv-tint: var(--dc-blurple) !important;
+  --tsv-highlight-color: var(--dc-blurple) !important;
+  --ts-menu-action-color: var(--dc-text-link) !important;
+  --ts-primary-accent-color: var(--dc-blurple) !important;
+  --card-outline: var(--dc-blurple) !important;
+  --highlight-outline-color: var(--dc-blurple-45) !important;
+
+  /* ── Surfaces ── */
+  --tsv-bg: var(--dc-bg-primary) !important;
+  --tsv-shaded-bg: var(--dc-bg-secondary) !important;
+  --tsv-contrast-bg: var(--dc-bg-tertiary) !important;
+  --tsv-contrast-strong-bg: var(--dc-bg-floating) !important;
+  --strong-bg: var(--dc-bg-tertiary) !important;
+  --tsv-deviant-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-window-color: var(--dc-bg-tertiary) !important;
+  --tsv-header-bg: var(--dc-bg-primary) !important;
+  --ts-new-header-bg: var(--dc-bg-tertiary) !important;
+  --tsv-header-toolbar-bg: var(--dc-bg-tertiary) !important;
+  --tsv-header-font-color: var(--dc-header-primary) !important;
+  --tsv-shaded-header-bg: var(--dc-bg-secondary) !important;
+  --tsv-shaded-header-font-color: var(--dc-header-primary) !important;
+  --tsv-footer-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-shaded-footer-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-bar-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-shaded-bar-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-settings-bg: var(--dc-bg-secondary) !important;
+  --tsv-preview-bg: var(--dc-bg-secondary) !important;
+  --tsv-homebase-bg: var(--dc-bg-secondary) !important;
+  --tsv-homebase-transparent-bg: var(--dc-bg-secondary-translucent) !important;
+  --tsv-dashboard-add-contact-bg: var(--dc-bg-secondary-alt) !important;
+  --card-background: var(--dc-bg-secondary) !important;
+  --card-hover-background: var(--dc-bg-secondary-hover) !important;
+  --card-background-inverted: var(--dc-bg-secondary-alt) !important;
+  --ts-select-bg: var(--dc-bg-tertiary) !important;
+  --ts-select-color: var(--dc-text-normal) !important;
+  --ts-select-disabled-bg: var(--dc-bg-secondary-alt) !important;
+  --ts-select-disabled-color: var(--dc-text-disabled) !important;
+  --ts-select-option-highlight-bg: var(--dc-overlay-45) !important;
+  --ts-select-option-highlight-color: var(--dc-header-primary) !important;
+  --ts-select-option-selected-bg: var(--dc-blurple-16) !important;
+  --ts-select-option-selected-color: var(--dc-header-primary) !important;
+  --ts-select-option-selected-secondary-color: var(--dc-interactive-normal) !important;
+  --ts-select-option-selected-highlight-bg: var(--dc-blurple) !important;
+  --ts-select-option-selected-highlight-color: var(--dc-white) !important;
+  --ts-select-tag-bg: var(--dc-blurple) !important;
+  --ts-select-tag-color: var(--dc-white) !important;
+  --ts-select-tag-icon-bg-hover: var(--dc-blurple-hover) !important;
+  --ts-select-tag-icon-color: var(--dc-text-normal) !important;
+  --ts-select-placeholder-color: var(--dc-text-muted) !important;
+  --ts-select-border-color: var(--dc-border-strong) !important;
+  --ts-select-arrow-color: var(--dc-interactive-normal) !important;
+  --ts-select-spinner-color: var(--dc-blurple) !important;
+  --settings-highlight-bg: var(--dc-overlay-32) !important;
+
+  /* ── Selections & Borders ── */
+  --tsv-item-selection: var(--dc-overlay-32) !important;
+  --tsv-shaded-item-selection: var(--dc-overlay-48) !important;
+  --tsv-shaded-bg-selection: var(--dc-blurple-25) !important;
+  --tsv-separation-border-color: var(--dc-border) !important;
+  --tsv-separation-border: 1px solid var(--dc-border) !important;
+  --tsv-separation-border-strong-color: var(--dc-divider) !important;
+  --tsv-separation-border-thick: 1px solid var(--dc-border) !important;
+  --horizontal-separator-color: var(--dc-border) !important;
+  --horizontal-separator-width: 1px !important;
+  --presence-separator-presence: var(--dc-bg-secondary-alt) !important;
+
+  /* ── Flattened Tree & Sidebar Variables (NO gradients) ── */
+  --tsv-side-bar-bg-gradient-bottom: var(--dc-bg-tertiary) !important;
+  --tsv-main-bg-gradient-start: var(--dc-bg-secondary) !important;
+  --tsv-main-bg-gradient-end: var(--dc-bg-secondary) !important;
+  --tsv-servertree-bg-gradient: var(--dc-bg-secondary) !important;
+  --tsv-servertree-blur-tint: transparent !important;
+  --ts-tree-channel-bg-start: transparent !important;
+  --ts-tree-channel-bg-end: transparent !important;
+  --ts-tree-badges-bg: var(--dc-bg-tertiary) !important;
+  --ts-tree-item-hover-bg-color: var(--dc-overlay-32) !important;
+  --tsv-server-header-gradient-start: var(--dc-bg-secondary) !important;
+  --tsv-server-header-gradient-end: var(--dc-bg-secondary) !important;
+  --tsv-view-header-gradient-start: var(--dc-bg-secondary) !important;
+  --tsv-view-header-gradient-end: var(--dc-bg-secondary) !important;
+  --tsv-view-header-bg: var(--dc-bg-secondary) !important;
+  --tsv-unrelated-activity-header-bg: var(--dc-bg-primary) !important;
+  --tsv-unrelated-activity-header-controls-bg: var(--dc-bg-secondary) !important;
+  --tsv-unrelated-activity-seperator-color: var(--dc-divider) !important;
+  --tsv-server-info-topic-bg: var(--dc-bg-secondary) !important;
+  --spacer-bg-gradient-from: transparent !important;
+  --spacer-bg-gradient-to: transparent !important;
+
+  /* ── Tabs & Branding ── */
+  --tsv-tab-content: var(--dc-bg-primary) !important;
+  --tsv-tab-item-active: var(--dc-bg-primary-active) !important;
+  --tsv-tab-item-single-font-color: var(--dc-channels-default) !important;
+  --tsv-highlight-header-bg: var(--dc-bg-tertiary) !important;
+  --tsv-highlight-header-honeycomb-bg: var(--dc-bg-tertiary) !important;
+  --tsv-highlight-header-font-color: var(--dc-header-primary) !important;
+  --tsv-content-branding-bg: var(--dc-bg-secondary) !important;
+  --tsv-content-branding-fancy-gradient-start: var(--dc-blurple) !important;
+  --tsv-content-branding-fancy-gradient-end: var(--dc-blurple-hover) !important;
+  --tsv-content-branding-fancy-bg: var(--dc-blurple) !important;
+  --tsv-content-branding-fancy-bg-linear: var(--dc-blurple) !important;
+  --tsv-content-branding-pinned-bg: var(--dc-blurple) !important;
+  --tsv-content-branding-servers-bg-gradient-stop-1: var(--dc-bg-tertiary) !important;
+  --tsv-content-branding-servers-bg-gradient-stop-2: var(--dc-bg-secondary) !important;
+  --tsv-content-branding-servers-bg-gradient-stop-3: var(--dc-blurple) !important;
+
+  /* ── Icons ── */
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+  --tsv-icon-tint: var(--dc-header-primary) !important;
+  --tsv-icon-tint2: var(--dc-blurple) !important;
+  --tsv-icon-base-contrast: var(--dc-white) !important;
+  --tsv-icon-folder: var(--dc-channels-default) !important;
+  --tsv-icon-shaded-bg: var(--dc-bg-secondary-alt) !important;
+  --tsv-icon-channel-bg: transparent !important;
+  --tsv-icon-channel-shade1: var(--dc-channels-default) !important;
+  --tsv-icon-channel-shade2: var(--dc-text-muted) !important;
+  --tsv-icon-channel-shade3: var(--dc-interactive-normal) !important;
+  --tsv-icon-online: var(--dc-green) !important;
+  --tsv-icon-away: var(--dc-yellow) !important;
+  --tsv-icon-error: var(--dc-red) !important;
+  --tsv-icon-subtitle: var(--dc-channels-default) !important;
+
+  /* ── Chat Colors ── */
+  --ts-chat-background-color: var(--dc-bg-primary) !important;
+  --tsv-chat-remote-bg: transparent !important;
+  --tsv-chat-self-bg: transparent !important;
+  --tsv-chat-self-bg-transparent: transparent !important;
+  --tsv-chat-self-bg-pending: transparent !important;
+  --tsv-chat-self-bg-pending-transparent: transparent !important;
+  --tsv-chat-remote-font-color: var(--dc-text-normal) !important;
+  --tsv-chat-self-font-color: var(--dc-text-normal) !important;
+  --tsv-chat-deleted-bg: var(--dc-red-10) !important;
+  --tsv-chat-deleted-font-color: var(--dc-red) !important;
+  --tsv-chat-link-color: var(--dc-text-link) !important;
+  --tsv-chat-mention-bg: var(--dc-yellow-10) !important;
+  --ts-chat-mention-bg-opacity: 0.1 !important;
+  --ts-chat-system-message-bg: transparent !important;
+  --ts-chat-system-message-text-color: var(--dc-channels-default) !important;
+  --ts-chat-system-highlight-text-color: var(--dc-header-primary) !important;
+  --ts-chat-system-secured-text-color: var(--dc-green) !important;
+  --tsv-chat-widget-bg: var(--dc-bg-secondary) !important;
+  --tsv-chat-placeholder-element-bg-1: var(--dc-bg-input) !important;
+  --tsv-chat-placeholder-element-bg-2: var(--dc-bg-primary) !important;
+  --tsv-chat-placeholder-element-bg-3: var(--dc-control) !important;
+  --tsv-spoiler-background-color: var(--dc-bg-spoiler) !important;
+
+  /* ── Controls & Buttons ── */
+  --tsv-button-bg: var(--dc-control) !important;
+  --tsv-button-hover-bg: var(--dc-control-hover) !important;
+  --tsv-button-filled-bg: var(--dc-blurple) !important;
+  --tsv-button-filled-destructive-bg: var(--dc-red) !important;
+  --tsv-button-filled-destructive-hover-bg: var(--dc-red-hover) !important;
+  --tsv-button-filled-disabled-bg: var(--dc-blurple-hover) !important;
+  --tsv-button-warning-bg: var(--dc-red) !important;
+  --tsv-button-warning-hover-bg: var(--dc-red-hover) !important;
+  --tsv-contrast-color: var(--dc-control) !important;
+  --hero-button-background: var(--dc-blurple) !important;
+  --hero-button-border: none !important;
+  --tsv-slider-track-bg: var(--dc-control) !important;
+  --ts-checkbox-bg-color: var(--dc-bg-tertiary) !important;
+  --tsv-toggle-bg: var(--dc-toggle-off) !important;
+  --ts-toggle-bg-color: var(--dc-toggle-off) !important;
+  --ts-toggle-checked-bg-color: var(--dc-green) !important;
+  --ts-toggle-pill-color: var(--dc-white) !important;
+  --ts-toggle-checked-pill-color: var(--dc-white) !important;
+  --tsv-control-handle-bg: var(--dc-white) !important;
+  --tsv-control-handle-active-bg: var(--dc-blurple) !important;
+  --tsv-slider-vad-color: var(--dc-green) !important;
+
+  /* ── Context Menu ── */
+  --ts-context-menu-background: var(--dc-bg-floating) !important;
+  --tsv-context-menu-border: 1px solid var(--dc-border-faint) !important;
+  --tsv-context-menu-item-selection: var(--dc-blurple) !important;
+  --ts-context-menu-font-color: var(--dc-interactive-normal) !important;
+  --ts-context-menu-icon-tint-color: var(--dc-interactive-normal) !important;
+  --tsv-context-menu-disabled-color: var(--dc-text-faint) !important;
+  --tsv-context-menu-error-color: var(--dc-red) !important;
+
+  /* ── Scrollbar ── */
+  --tsv-scrollbar-bg: var(--dc-scrollbar-thumb) !important;
+  --tsv-scrollbar-chunks--bg-1: var(--dc-blurple) !important;
+  --tsv-scrollbar-chunks--bg-2: var(--dc-control) !important;
+
+  /* ── Presence & Talking ── */
+  --tsv-online-color: var(--dc-green) !important;
+  --tsv-accept-color: var(--dc-green) !important;
+  --tsv-accept-dark-color: var(--dc-green-dark) !important;
+  --tsv-accept-light-color: var(--dc-green-ring) !important;
+  --tsv-away-color: var(--dc-yellow) !important;
+  --tsv-error-color: var(--dc-red) !important;
+  --tsv-error-light-color: var(--dc-red-light) !important;
+  --presence-online: var(--dc-green) !important;
+  --presence-away: var(--dc-yellow) !important;
+  --presence-dnd: var(--dc-red) !important;
+
+  --tsv-client-silent--gradient-start: var(--dc-bg-secondary) !important;
+  --tsv-client-silent--gradient-stop: var(--dc-bg-secondary) !important;
+  --tsv-client-silent--outline: transparent !important;
+  --tsv-client-talking--gradient-start: var(--dc-green-ring) !important;
+  --tsv-client-talking--gradient-stop: var(--dc-green-ring) !important;
+  --tsv-client-talking--outline: var(--dc-green-ring) !important;
+  --tsv-client-whisper-talking--outline: var(--dc-red) !important;
+  --tsv-client-commander-talking--outline: var(--dc-yellow) !important;
+
+  /* ── Radii ── */
+  --tsv-border-radius-small: 3px !important;
+  --tsv-border-radius: 4px !important;
+  --tsv-border-radius-large: 8px !important;
+  --tsv-border-radius-xlarge: 8px !important;
+  --tsv-border-radius-xxlarge: 8px !important;
+  --tsv-border-radius-xxxlarge: 8px !important;
+  --tsv-shade: var(--dc-border-faint) !important;
+  --tsv-shadow-color: rgba(0, 0, 0, 0.24) !important;
+  --graph-layer-bg: var(--dc-control) !important;
+  --tsv-favorite-fill: var(--dc-yellow) !important;
+  --tsv-favorite-stroke: var(--dc-bg-secondary-alt) !important;
+}

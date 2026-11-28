@@ -1,0 +1,41 @@
+{
+  "package": {
+    "name": "Discord Classic Dark",
+    "description": "1:1 Discord Desktop replica for TeamSpeak 6 in two palettes (classic Dark and pure Black) with moved bottom user dock, mic/deafen controls, 72px guild rail, flat chat, and monochrome Discord icons.",
+    "version": "3.0.0",
+    "identifier": "dev.custom.discord",
+    "engines": {
+      "teamspeak": 1
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/Roskud/teamspeak6-discord-theme"
+    },
+    "image": "preview.svg",
+    "license": "MIT",
+    "author": "Roskud",
+    "keywords": [
+      "discord",
+      "dark",
+      "black",
+      "amoled",
+      "flat",
+      "replica",
+      "theme"
+    ]
+  },
+  "themes": [
+    {
+      "name": "Discord Dark",
+      "source": "discord.css",
+      "palette": "dark",
+      "image": "preview.svg"
+    },
+    {
+      "name": "Discord Black",
+      "source": "discord-black.css",
+      "palette": "black",
+      "image": "preview-black.svg"
+    }
+  ]
+}

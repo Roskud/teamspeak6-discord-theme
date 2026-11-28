@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Window Bar (22px) & Top-Bar Controls
+   ========================================================================== */
+
+/* Top window bar (22px across the window) */
+.tsv-window {
+  background: var(--dc-bg-tertiary) !important;
+}
+
+.tsv-window-bar,
+.tsv-highlight.tsv-header {
+  background: var(--dc-bg-tertiary) !important;
+  border-bottom: none !important;
+}
+
+.tsv-window-bar {
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Keep window minimize / maximize / close compact inside 22px top bar */
+.tsv-window-controls {
+  height: 22px !important;
+  align-items: center !important;
+}
+.tsv-window-controls .tsv-bar-item {
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+}
+.tsv-window-controls .tsv-bar-item:hover {
+  background: var(--dc-overlay-40) !important;
+  --tsv-icon-base: var(--dc-header-primary) !important;
+}
+
+/* Collapse Column 2's top header to ONLY the 22px window drag strip & flatten Dashboard backdrop */
+.tsv-activity-main > .tsv-header:has(.tsv-window-bar):not(:has(.tsv-content-header-bar)) {
+  flex-basis: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  height: 22px !important;
+  background: var(--dc-bg-tertiary) !important;
+  border-bottom: none !important;
+}
+.tsv-activity-main > .tsv-header::before,
+.tsv-activity-main > .tsv-header .tsv-header-backdrop {
+  display: none !important;
+  background: var(--dc-bg-tertiary) !important;
+}
+.tsv-window-bar > .tsv-bar-item:first-child:has(> .tsv-icon:empty) {
+  display: none !important;
+}
+
+/* When NOT in server split view (Home/Settings/Slideover/Fullscreen) OR in split view: keep Away + top-bar controls cleanly inside the 22px top bar! */
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-central-toolbar {
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 0 6px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-buttons,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-buttons,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-buttons,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-buttons,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-buttons:not(.tsv-central-toolbar-buttons) {
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]),
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]),
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]),
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]),
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) {
+  width: 22px !important;
+  height: 20px !important;
+  min-width: 22px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button {
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  min-width: 22px !important;
+  padding: 0 3px !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button:hover,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button:hover,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button:hover,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button:hover,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]):hover {
+  background: var(--dc-overlay-45) !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button-icon-container,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button-icon-container,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button-icon-container,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button-icon-container,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-icon-container {
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button-icon-container::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button-icon-container::after,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button-icon-container::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button-icon-container::after,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-icon-container::after {
+  width: 14px !important;
+  height: 14px !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-context-menu-toggle,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-context-menu-toggle,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-context-menu-toggle,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-context-menu-toggle,
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar .tsv-tool-button:has(svg[name^="away"]) .tsv-tool-button-context-menu-toggle {
+  display: none !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle {
+  width: 10px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin-left: 1px !important;
+}
+/* Dashboard Popular Servers Search Input ("IP / домен / никнейм сервера") — prevent placeholder clipping */
+.tsv-dashboard-servers .server-search-input-wrapper,
+.tsv-dashboard-servers .server-search-input,
+.tsv-dashboard-servers #server-addr {
+  min-width: min(360px, 100%) !important;
+  width: min(360px, 100%) !important;
+  max-width: 100% !important;
+}
+.tsv-dashboard-servers #server-addr {
+  background: var(--dc-bg-tertiary) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 6px !important;
+}
+
+/* Give Dashboard Away button its crisp moon SVG even on Home/Settings top bar */
+.tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"]) {
+  position: relative !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"]) svg {
+  opacity: 0 !important;
+}
+.tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-image: url("icons/discord-away.svg");
+  mask-image: url("icons/discord-away.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-central-toolbar .tsv-tool-button.active .tsv-tool-button-icon-container:has(svg[name^="away"])::after {
+  background-color: var(--dc-yellow);
+}

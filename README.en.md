@@ -2,18 +2,18 @@
 
 # Discord Classic Dark — TeamSpeak 6
 
-**A faithful visual & layout adaptation of TeamSpeak 6 in classic Discord Desktop Dark style**  
-6 built-in theme presets · 32 monochrome vector icons · Toggleable channel banners · One-command installer
+**A faithful visual & layout adaptation of TeamSpeak 6 in Discord Desktop style**  
+2 themes — classic dark and pitch black · Custom vector icons · One-command installer
 
 [![Русский](https://img.shields.io/badge/Язык-Русский-2f3136?style=flat-square)](README.md)
 [![English](https://img.shields.io/badge/Language-English-5865F2?style=flat-square)](README.en.md)
 ![TeamSpeak 6](https://img.shields.io/badge/TeamSpeak-6-1f6feb?style=flat-square)
-![Version](https://img.shields.io/badge/version-2.0.0-43b581?style=flat-square)
+![Version](https://img.shields.io/badge/version-3.0.0-43b581?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4f545c?style=flat-square)](LICENSE)
 
 <br/>
 
-<img src="assets/preview-banners.png" alt="Discord Rail + Banners in TeamSpeak 6" width="920"/>
+<img src="assets/preview-dark.png" alt="Discord Dark in TeamSpeak 6" width="920"/>
 
 </div>
 
@@ -21,91 +21,87 @@
 
 ## Quick One-Command Install (Windows PowerShell)
 
-Open **PowerShell** and run the command below — the interactive installer downloads the latest theme package, lets you choose among all 6 presets (plus file sync `[7]` and uninstall `[8]`), configures `%APPDATA%\TeamSpeak` safely (creating a preserved pre-theme `settings.db.bak` backup), and optionally restarts TeamSpeak 6:
+Open **PowerShell** and run the command below — the interactive installer downloads the latest version, lets you pick a theme (`[1]` Discord Dark, `[2]` Discord Black, `[F]` copy files only, `[U]` uninstall), installs the extension into `%APPDATA%\TeamSpeak` (keeping a one-time `settings.db.bak` backup), and optionally restarts TeamSpeak 6:
 
 ```powershell
 irm https://raw.githubusercontent.com/Roskud/teamspeak6-discord-theme/main/install.ps1 | iex
 ```
 
 > [!TIP]
-> **Non-interactive install** (for example, recommended `Discord Rail + Banners` with auto-restart):
+> **Non-interactive install** (for example, the black theme with auto-restart):
 > ```powershell
 > $s = irm https://raw.githubusercontent.com/Roskud/teamspeak6-discord-theme/main/install.ps1
-> & ([ScriptBlock]::Create($s)) -Preset 4 -AutoRestart
+> & ([ScriptBlock]::Create($s)) -Theme Black -AutoRestart
 > ```
 
 ---
 
-## 6 Built-In Presets (All Installed Together)
+## Two Themes (Both Are Installed)
 
-Switch between any preset at any time directly inside TeamSpeak 6:  
-**Settings → Appearance → Theme**
+Switch at any time directly inside TeamSpeak 6: **Settings → Appearance → Theme**.
 
-| # | Preset | Sidebar Layout | Channel Banners | Best For |
-|---|---|---|---|---|
-| **1** | **Discord Dark** | Full `72px` rail | Flat channel rows | Keeping bookmarks, contacts, group chats, and servers visible |
-| **2** | **Discord Dark + Banners** | Full `72px` rail | With channel art | Full rail navigation plus channel banner artwork |
-| **3** | **Discord Rail** | Minimalist `72px` rail | Flat channel rows | Distraction-free Discord rail during voice calls |
-| **4** | **Discord Rail + Banners** *(Recommended)* | Minimalist `72px` rail | With channel art | **Best balance**: clean Discord guild rail + channel banners |
-| **5** | **Discord Wide** | Wide navigation pane | Flat channel rows | Readable text labels for servers, folders, and chats |
-| **6** | **Discord Wide + Banners** | Wide navigation pane | With channel art | Full labeled sidebar navigation with channel banners |
+| Theme | Palette | Best for |
+|---|---|---|
+| **Discord Dark** | Classic Discord dark gray: `#202225` / `#2f3136` / `#36393f` | The familiar Discord look, one to one |
+| **Discord Black** | Pitch black, "like in a cave": backgrounds from `#000000` to `#0d0d0f`, dimmed text | Dark rooms and OLED screens — as little light from the UI as possible |
+
+| Discord Dark | Discord Black |
+|---|---|
+| <img src="extension/preview.svg" alt="Discord Dark palette" width="440"/> | <img src="extension/preview-black.svg" alt="Discord Black palette" width="440"/> |
+
+<sub>The pictures above are schematic palette previews (the same ones TeamSpeak shows in its theme list). Real client screenshots are in the "Screenshots" section.</sub>
+
+Both themes are built from the same styles and differ only in palette, so layout, icons and behaviour are exactly the same.
 
 ---
 
 ## Features & UI Overhaul
 
-- **Authentic Discord Desktop Dark Palette** — `#202225` guild rail, `#2f3136` channel tree & sidebar, `#36393f` main view & chat canvas, `#292b2f` user dock, and `#40444b` message input composer.
-- **Discord-Style `72px` Guild Rail**:
-  - **Discord logo Home button** (`#36393f` idle → `#5865F2` on hover/active).
-  - Circular `48×48` server avatars (`border-radius: 50%`, smooth `16px` squircle transition on hover/selection, and classic white left **pill indicator**).
-  - Left-click hover **`[×]` disconnect badge** on connected servers for fast one-click server disconnect.
-  - Green **`+` Add Server** and **Compass (Explore Communities)** buttons — **`+` works reliably both on Home and while connected to a server**.
-  - Eliminates duplicate active-server icons in Bookmarks (`install.ps1` sets `keepActiveItemsInList = false`).
-- **Relocated `52px` Bottom User Dock**:
-  - In split server view, the user card (avatar, presence status dot, username, **Mic, Deafen, and Settings controls**) moves cleanly beneath the channel tree just like Discord.
-  - Automatically returns to the left rail on Home and in Settings without overlapping panels.
-- **Clean Channel Tree & Optional Channel Banners**:
-  - Centered `[cspacer]` and right-aligned `[rspacer]` section headers without cluttering fake arrows.
-  - Crisp `#43b581` green speaking outline on `24×24` circular member avatars.
-  - Choose between **with channel banner artwork (`+ Banners`)** and **clean flat rows**.
-- **Flat Channel Chat & Native Overlays**:
-  - Flat Discord-styled messages with `40×40` avatars, mention highlights, `#40444b` composer bar, and themed context menus, Quick Switcher, Settings panel, and fullscreen video layout.
-- **32 Custom Monochrome Vector Icons**:
-  - Replaces 3D TeamSpeak icons with clean Discord SVG icons (mic, deafen, gear, voice/locked channels, emoji, upload, send, etc.).
-  - Every SVG is embedded directly inside `.css` via `data:image/svg+xml` — zero external CDN calls or broken offline assets.
+- **Discord Desktop colour scheme** — in Discord Dark: `#202225` guild rail, `#2f3136` channel tree, `#36393f` main view & chat, `#292b2f` user dock, `#40444b` message box. In Discord Black the same roles are `#000000`, `#09090b`, `#0d0d0f`, `#050506` and `#1a1a1e`, with hairlines separating the panels.
+- **Discord-style `72px` guild rail**:
+  - **Discord logo Home / Quick Switcher button** (turns `#5865F2` on hover and when active).
+  - Circular `48×48` server avatars (smooth `16px` squircle on hover/selection and the classic white left **pill indicator**).
+  - **`[×]` disconnect badge** — appears on hover in the corner of the active server and disconnects with a single left click.
+  - Green **`+` Add Server** and **Compass (Discover Communities)** buttons — the **`+`** button keeps working while you are connected to a voice server.
+  - Bookmarks, contacts and chats stay at hand in the same rail.
+  - The active server is not duplicated in the bookmark list (the installer sets `keepActiveItemsInList = false`).
+- **Relocated bottom user dock (`52px`)**:
+  - While a server is open, the profile panel with avatar, status (`Online / Away / Do Not Disturb`), nickname and the **Mic, Headphones and Settings buttons** sits right under the channel column — just like Discord.
+  - On the Home screen and in Settings the dock returns to the left panel and never covers the interface.
+- **Clean channel tree**:
+  - Flat channel rows without banner art, tidy categories and spacers (`[cspacer]` centered, `[rspacer]` right-aligned).
+  - Green speaking ring (`#43b581`) around the round `24×24` participant avatar.
+- **Flat channel chat and pop-ups**:
+  - Discord-style messages with `40×40` avatars, mention highlights, a compact message box, restyled context menus, settings, video calls (including fullscreen) and the Quick Switcher.
+- **32 custom vector SVG icons**:
+  - TeamSpeak's 3D icons are replaced with monochrome Discord-style ones (mic, headphones, cog, voice/locked channels, emoji, attach, send and more).
+  - The icons are baked into the `.css` as `data:image/svg+xml` — the theme works offline, with no external CDN.
 
 ---
 
 ## Screenshots
 
-<details open>
-<summary><b>Theme Showcase Gallery</b></summary>
+The screenshots show the **Discord Dark** theme.
 
-| Home & Community Discovery | Connected Server with Channel Banners (`Discord Rail + Banners`) |
+| Server and channel tree | Home screen (server discovery) |
 |---|---|
-| ![Home](assets/preview-home.png) | ![Banners](assets/preview-banners.png) |
+| ![Dark](assets/preview-dark.png) | ![Home](assets/preview-home.png) |
 
-| Full `72px` Rail & Flat Channels (`Discord Dark`) | Wide Navigation + Channel Banners (`Discord Wide + Banners`) |
-|---|---|
-| ![Dark](assets/preview-dark.png) | ![Wide](assets/preview-wide.png) |
-
-| Channel Chat & Relocated Bottom Dock (`#40444b` / `#292b2f`) |
+| Voice channel chat and the bottom dock |
 |---|
 | ![Chat](assets/preview-chat.png) |
 
-</details>
-
 ---
 
-## Installation Methods
+## Installation (All Methods)
 
-### 1. One-Command PowerShell Install (Online)
+### 1. One command in PowerShell (online)
 
 ```powershell
 irm https://raw.githubusercontent.com/Roskud/teamspeak6-discord-theme/main/install.ps1 | iex
 ```
 
-### 2. From Cloned Repository
+### 2. Locally from the repository
 
 ```powershell
 git clone https://github.com/Roskud/teamspeak6-discord-theme.git
@@ -113,54 +109,92 @@ cd teamspeak6-discord-theme
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Supported `install.ps1` flags:
+`install.ps1` parameters:
 
-| Flag | Description |
+| Parameter | Description |
 |---|---|
-| `-Preset <1..8>` | Choose an option non-interactively (`1..6` presets, `7` copy files only, `8` uninstall) |
-| `-ProfileName "<Name>"` | Target a specific profile under `%APPDATA%\TeamSpeak` when multiple profiles exist |
-| `-AutoRestart` | Gracefully close TeamSpeak 6 (flushing SQLite WAL), apply theme/settings, and relaunch |
-| `-NoRestart` | Copy extension / update configuration without restarting TeamSpeak 6 |
-| `-Uninstall` | Remove `dev.custom.discord` and restore default TeamSpeak appearance settings |
-| `-RepoArchiveUrl "<URL>"` | Override the ZIP archive URL when running remotely |
+| `-Theme <Dark\|Black>` | Install and activate the chosen theme (no interactive menu) |
+| `-FilesOnly` | Only copy the extension files; keep the active theme |
+| `-Uninstall` | Remove the `dev.custom.discord` extension and restore the default TeamSpeak style |
+| `-ProfileName "<Name>"` | Pick a profile in `%APPDATA%\TeamSpeak` (when there are several) |
+| `-AutoRestart` | Close TeamSpeak 6 cleanly (flushing the SQLite WAL), install the theme and start it again |
+| `-NoRestart` | Neither close nor launch TeamSpeak 6 |
+| `-SourceDir "<Path>"` | Take the extension files from the given `extension` folder |
+| `-RepoArchiveUrl "<URL>"` | Use an alternative branch ZIP archive URL |
 
-### 3. Manual Installation
+> [!NOTE]
+> Commands written for version 2.0 keep working: `-Preset 1..6` installs **Discord Dark** (the six layout variants were merged into one theme), `-Preset 7` equals `-FilesOnly`, `-Preset 8` equals `-Uninstall`.
 
-1. Download the repository (**Code → Download ZIP**) and extract it (or `git clone`).
-2. Completely close **TeamSpeak 6** (including from the system tray).
-3. Copy the contents of `extension/` (`package.json`, `preview.svg`, `*.css`, and the `icons/` folder) into:
+What `install.ps1` does:
+1. Takes the `extension/` files from the local folder or downloads the current ones from GitHub.
+2. Closes TeamSpeak 6 gracefully (`CloseMainWindow` + SQLite WAL checkpoint) so no profile data is lost.
+3. Copies both themes into `%APPDATA%\TeamSpeak\<Profile>\extensions\dev.custom.discord`.
+4. Creates the `settings.db.bak` backup (once), activates the chosen theme and stops the active server from being duplicated in the bookmarks (`keepActiveItemsInList = false`). No other TeamSpeak setting is changed.
+
+### 3. Manual installation
+
+1. Download the repository: **Code → Download ZIP** and unpack it (or `git clone`).
+2. Close **TeamSpeak 6** completely (including the system tray icon).
+3. Copy the contents of the `extension/` folder (`package.json`, `discord.css`, `discord-black.css`, `preview.svg`, `preview-black.svg`) into the extensions folder of your profile. On Windows that is:
    ```text
    %APPDATA%\TeamSpeak\Default\extensions\dev.custom.discord
    ```
-   *(Verify that `...\dev.custom.discord\package.json` exists directly inside that folder.)*
-4. Launch **TeamSpeak 6**, go to **Settings → Appearance → Theme**, and choose any `Discord ...` variant (e.g. `Discord Rail + Banners`).
+   *(Full path: `C:\Users\<USERNAME>\AppData\Roaming\TeamSpeak\Default\extensions\dev.custom.discord\package.json`)*
+4. Start **TeamSpeak 6**.
+5. Open **Settings → Appearance → Theme** and pick `Discord Dark` or `Discord Black`.
+6. *(Recommended)* Turn off duplicating the active server in the bookmarks in the client settings.
+
+The `install.ps1` installer does not run on Linux and macOS, but the manual method is the same: create `extensions/dev.custom.discord` inside the TeamSpeak profile folder.
 
 ---
 
-## Building from Source
+## Upgrading from 2.0
 
-All 6 CSS themes and `extension/package.json` are generated by `scripts/build.py` (Python 3):
+- Instead of six variants (`Dark`, `Rail`, `Wide` and their `+ Banners` versions) there is now one standard layout, **Discord Dark**, plus the new black theme **Discord Black**.
+- If you were using `Discord Rail`, `Discord Wide` or a `+ Banners` variant, pick `Discord Dark` or `Discord Black` in **Settings → Appearance → Theme** after updating (or simply run the installer — it activates the theme for you).
+- The installer no longer touches the "show channel banners" setting.
+- The previous variants remain in the repository history (version 2.0.0).
+
+---
+
+## Rebuilding from Source (for Developers)
+
+The files in `extension/` are generated — edit the sources in `src/` and rebuild (Python 3 only, no dependencies):
 
 ```powershell
-python scripts/build.py
+python scripts/build.py          # build extension/
+python scripts/build.py --check  # verify that extension/ matches the sources
+pwsh tests/test_installer.ps1    # check the installer logic (no TeamSpeak needed; powershell 5.1 works too)
 ```
 
-The script inlines all SVGs from `extension/icons/*.svg` directly into the generated stylesheets and validates CSS brace/parenthesis balance.
+| Path | Contents |
+|---|---|
+| `src/css/*.css` | Styles, concatenated in file-name order |
+| `src/palettes/dark.css`, `black.css` | Palettes: the same set of `--dc-*` tokens with different values |
+| `src/icons/*.svg` | Icons, embedded into the CSS as `data:` URIs |
+| `src/preview.svg` | Template of the theme-list preview |
+| `src/manifest.json` | Extension metadata, version and the list of themes |
+
+The styles contain no bare colours, only `var(--dc-...)` tokens; the build substitutes the palette values, so the generated CSS does not depend on custom properties and has the same structure in both themes. The build also checks that the palettes define the same tokens, that no token or icon is unused, that braces are balanced and that the theme list in `install.ps1` matches `src/manifest.json`.
+
+To add a third palette, drop `src/palettes/<name>.css`, add the theme to `src/manifest.json` and to `install.ps1` (the `$Themes` table and the `-Theme` value list).
 
 ---
 
-## Uninstall
+## Uninstalling
 
-Run `.\install.ps1` and pick `[8] Uninstall`, or run:
+Run the installer and choose `[U] Uninstall`, or run in PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall -AutoRestart
 ```
 
-Only the `dev.custom.discord` extension directory is removed and TeamSpeak settings are cleanly restored (a `settings.db.bak` backup is also preserved).
+Only the `dev.custom.discord` folder is removed; in `settings.db` the theme selection is reset to the default (if one of this extension's themes was selected) and the normal bookmark behaviour is restored (`keepActiveItemsInList = true`). The `settings.db.bak` backup is kept.
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Distributed under the [MIT](LICENSE) license.
+
+This project is not affiliated with or endorsed by Discord Inc. or TeamSpeak Systems; the Discord and TeamSpeak names and logos belong to their respective owners.

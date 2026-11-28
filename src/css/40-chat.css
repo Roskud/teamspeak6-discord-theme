@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Column 3: Main Chat & Detail View — Flat Discord Messages
+   ========================================================================== */
+.tsv-activity-detail,
+.tsv-activity-detail .tsv-body,
+.tsv-activity-detail .tsv-body-background,
+.ts-chat,
+.ts-chat-view,
+.ts-chat-container {
+  background: var(--dc-bg-primary) !important;
+  --body-bg: var(--dc-bg-primary);
+  --body-bg-contrast: var(--dc-bg-secondary);
+}
+
+.tsv-activity-detail .tsv-header,
+.tsv-activity-detail .tsv-header::before,
+.tsv-activity-detail .tsv-header-backdrop {
+  background-color: var(--dc-bg-primary) !important;
+}
+.tsv-activity-detail .tsv-header {
+  border-bottom: none !important;
+}
+
+.tsv-activity-detail .tsv-content-header-bar {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  background: var(--dc-bg-primary) !important;
+  border-bottom: 1px solid var(--dc-divider-soft) !important;
+  box-shadow: 0 1px 0 var(--dc-shadow-stroke), 0 1.5px 0 var(--dc-shadow-stroke-soft) !important;
+  padding: 0 12px !important;
+}
+
+.tsv-content-header-item {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--dc-header-primary) !important;
+}
+
+.tsv-header-bar-below-tools .tsv-content-header-item,
+.tsv-header .tsv-tool-button {
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+}
+.tsv-header-bar-below-tools .tsv-content-header-item:hover,
+.tsv-header .tsv-tool-button:hover {
+  --tsv-icon-base: var(--dc-text-normal) !important;
+}
+
+/* Segmented control (Info / Chat toggle) -> crisp flat Discord pills */
+.tsv-content-header-bar .tsv-segmented-control {
+  background: var(--dc-bg-secondary-alt) !important;
+  border-radius: 4px !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+.tsv-content-header-bar .tsv-segmented-button {
+  padding: 0 8px !important;
+  min-height: 26px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: var(--dc-interactive-normal) !important;
+  border-radius: 3px !important;
+}
+.tsv-content-header-bar .tsv-segmented-button.active {
+  background: var(--dc-raised-3) !important;
+  color: var(--dc-header-primary) !important;
+  border-radius: 3px !important;
+}
+
+/* Flat Discord Messages (NO BUBBLES, aligned 40px round avatars!) */
+.ts-chat-room-event-detailed {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  --tsv-timestamp-width: 56px !important;
+  --tsv-chat-link-color: var(--dc-text-link) !important;
+  transition: background-color 0.05s ease !important;
+}
+
+.ts-chat-room-event-detailed.group-start {
+  margin-top: 14px !important;
+  padding-top: 4px !important;
+}
+
+.ts-chat-room-event-detailed:not(.is-system):hover {
+  background-color: var(--dc-message-hover) !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-room-event-bubble,
+.ts-chat-room-event-detailed.ownclient .ts-chat-room-event-bubble,
+.ts-chat-room-event-detailed:not(.ts-currently-referencing) .ts-chat-room-event-bubble {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-right: 0 !important;
+  color: var(--dc-text-normal) !important;
+}
+.ts-chat-room-event-detailed .ts-chat-room-event-bubble::before {
+  display: none !important;
+  content: none !important;
+}
+
+.ts-chat-room-event-detailed.isPending .ts-chat-room-event-bubble:not(.deleted) {
+  background: transparent !important;
+  color: var(--dc-channels-default) !important;
+}
+.ts-chat-room-event-detailed.isError .ts-chat-room-event-bubble:not(.deleted) {
+  background: transparent !important;
+  color: var(--dc-red) !important;
+}
+
+.ts-chat-room-event-detailed:has(.self-mention),
+.ts-chat-room-event-detailed.has-self-mention {
+  background-color: var(--dc-yellow-10) !important;
+  box-shadow: inset 2px 0 0 var(--dc-yellow) !important;
+}
+.ts-chat-room-event-detailed .ts-chat-room-event-bubble.self-mention {
+  background: transparent !important;
+}
+
+.ts-chat-room-event-detailed.ts-currently-referencing,
+.ts-chat-room-event-detailed.ts-chat-room-event-selected {
+  background-color: var(--dc-blurple-12) !important;
+  box-shadow: inset 2px 0 0 var(--dc-blurple) !important;
+}
+.ts-chat-room-event-detailed.ts-currently-referencing .ts-chat-room-event-bubble {
+  background: transparent !important;
+}
+
+/* 40px Circular Avatar (exclude small 16px .ts-reply inline quote avatars!) */
+.ts-chat-room-event-detailed > .ts-chat-room-event-sender-avatar-wrapper,
+.ts-chat-room-event-detailed .ts-chat-message-header > .ts-chat-room-event-sender-avatar-wrapper {
+  width: 40px !important;
+  height: 40px !important;
+  margin-right: 16px !important;
+  flex-shrink: 0 !important;
+}
+.ts-chat-room-event-detailed:not(:has(.ts-reply)) .ts-chat-room-event-sender-avatar,
+.ts-chat-room-event-detailed .ts-chat-message-header .ts-chat-room-event-sender-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 50% !important;
+  margin: 2px 0 0 0 !important;
+  overflow: hidden !important;
+  background: var(--dc-bg-primary) !important;
+  --tsv-icon-size: 40px !important;
+  --tsv-icon-size-large: 40px !important;
+  --tsv-icon-scale: 1 !important;
+}
+.ts-chat-room-event-detailed .ts-chat-message-header .ts-chat-room-event-sender-avatar .tsv-avatar,
+.ts-chat-room-event-detailed:not(:has(.ts-reply)) .ts-chat-room-event-sender-avatar .tsv-avatar {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.ts-chat-room-event-detailed:not(:has(.ts-reply)) .ts-chat-room-event-sender-avatar .ts-chat-message-avatar-image,
+.ts-chat-room-event-detailed:not(:has(.ts-reply)) .ts-chat-room-event-sender-avatar .tsv-avatar > img,
+.ts-chat-room-event-detailed .ts-chat-message-header .ts-chat-room-event-sender-avatar .ts-chat-message-avatar-image,
+.ts-chat-room-event-detailed .ts-chat-message-header .ts-chat-room-event-sender-avatar .tsv-avatar > img {
+  width: 40px !important;
+  height: 40px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.ts-rendered-message .ts-reply .ts-chat-room-event-sender-avatar {
+  overflow: hidden !important;
+  border-radius: 50% !important;
+}
+.ts-rendered-message .ts-reply .ts-chat-room-event-sender-avatar > img,
+.ts-rendered-message .ts-reply .ts-chat-room-event-sender-avatar .ts-chat-message-avatar-image {
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.ts-chat-room-event-detailed.group-start {
+  min-height: 48px !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-message-header {
+  height: 22px !important;
+  line-height: 22px !important;
+  margin-bottom: 2px !important;
+  margin-top: 0 !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-message-sender-name {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 22px !important;
+}
+.ts-chat-room-event-detailed .ts-chat-message-sender-name:hover {
+  text-decoration: underline !important;
+  opacity: 1 !important;
+}
+
+.ts-chat-room-event-detailed .ts-timestamp {
+  color: var(--dc-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  margin-left: 8px !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-room-event-body {
+  margin-top: 0 !important;
+  margin-bottom: 1px !important;
+  padding-left: 0 !important;
+}
+
+.ts-chat-room-event-detailed:not(.is-system):hover .ts-chat-room-event-timestamp {
+  background: transparent !important;
+  color: var(--dc-text-muted) !important;
+  font-size: 11px !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-message-content {
+  font-size: 15px !important;
+  line-height: 1.375rem !important;
+  color: var(--dc-text-normal) !important;
+}
+
+.ts-chat-room-event-detailed .ts-chat-room-event-bubble a {
+  color: var(--dc-text-link) !important;
+  text-decoration: none !important;
+}
+.ts-chat-room-event-detailed .ts-chat-room-event-bubble a:hover {
+  text-decoration: underline !important;
+}
+
+.ts-parsed-text-content .md-mention {
+  background: var(--dc-blurple-30) !important;
+  color: var(--dc-blurple-text) !important;
+  border-radius: 3px !important;
+  padding: 0 2px !important;
+  font-weight: 500 !important;
+}
+.ts-parsed-text-content .md-mention:hover {
+  background: var(--dc-blurple) !important;
+  color: var(--dc-white) !important;
+}
+
+.cm-editor,
+.offline-preview,
+.cm-editor.md-dark,
+.offline-preview.md-dark {
+  --_md-bg: var(--dc-bg-secondary) !important;
+  --_md-fg: var(--dc-text-normal) !important;
+  --_md-accent: var(--dc-blurple) !important;
+  --_md-muted: var(--dc-text-muted) !important;
+  --_md-surface: var(--dc-bg-secondary) !important;
+  --_md-border: var(--dc-divider) !important;
+  --_md-link: var(--dc-text-link) !important;
+  --_md-inline-code-bg: var(--dc-bg-secondary) !important;
+  --_md-inline-code-fg: var(--dc-text-normal) !important;
+  --_md-blockquote-fg: var(--dc-text-normal) !important;
+  --_md-blockquote-border: var(--dc-control) !important;
+  --_md-code-bg: var(--dc-bg-secondary) !important;
+  --_md-code-bg-alt: var(--dc-bg-secondary) !important;
+  --_md-code-fg: var(--dc-interactive-normal) !important;
+  --_md-code-border: var(--dc-divider) !important;
+  --_md-code-lineno: var(--dc-text-muted) !important;
+  --_md-table-border: var(--dc-divider) !important;
+  --_md-table-header-bg: var(--dc-bg-secondary-alt) !important;
+  --_md-table-hover-bg: var(--dc-bg-secondary-hover) !important;
+}
+
+.ts-parsed-text-content .md-codeblock,
+.ts-parsed-text-content pre {
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-divider) !important;
+  border-radius: 4px !important;
+}
+.ts-parsed-text-content .md-spoiler:not([visible]) {
+  background-color: var(--dc-bg-spoiler) !important;
+}
+
+/* System messages: horizontal flex row with timestamp neatly aligned */
+.ts-chat-room-event-detailed.is-system .ts-chat-message-system-body {
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 2px 0 !important;
+}
+.ts-chat-room-event-detailed.is-system .ts-chat-message-system-time {
+  color: var(--dc-text-muted) !important;
+  font-size: 11px !important;
+  margin: 0 !important;
+  order: 2 !important;
+  margin-left: auto !important;
+}
+.ts-chat-room-event-detailed.is-system .ts-chat-message-system-body-contents {
+  color: var(--dc-channels-default) !important;
+  font-size: 14px !important;
+  order: 1 !important;
+}
+.ts-chat-room-event-detailed.is-system .ts-chat-message-system-body-contents strong {
+  color: var(--dc-header-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* Authentic Discord Horizontal Date Divider (flex lines + centered muted date) */
+.ts-chat-day-start {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  color: var(--dc-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  border-top: none !important;
+  margin: 18px 16px 6px 16px !important;
+  padding: 0 !important;
+}
+.ts-chat-day-start::before,
+.ts-chat-day-start::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--dc-border);
+}
+
+/* Authentic Discord Red "NEW" Unread Divider & Blurple Jump-to-Unread Banner */
+.ts-chat-message-unread {
+  margin: 14px 16px 6px 16px !important;
+}
+.ts-chat-message-unread::before,
+.ts-chat-message-unread::after {
+  background: var(--dc-red) !important;
+  flex: 1 1 auto !important;
+  height: 1px !important;
+  width: auto !important;
+}
+.ts-chat-message-unread span {
+  color: var(--dc-red) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+}
+.ts-unread-events-left.as-addition {
+  background: var(--dc-blurple) !important;
+  color: var(--dc-white) !important;
+  border-radius: 0 0 8px 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Discord Reply Quote Accent & Clickable Reactions */
+.ts-reply {
+  --tsv-reply-border-color: var(--dc-control) !important;
+  opacity: 0.92 !important;
+  margin-bottom: 4px !important;
+}
+.ts-rendered-message .ts-reply .ts-reply-name {
+  color: var(--dc-header-primary) !important;
+  font-weight: 600 !important;
+}
+.ts-rendered-message .ts-reply .ts-reply-message {
+  color: var(--dc-interactive-normal) !important;
+}
+.ts-rendered-message .ts-reply > .ts-reply-inner:hover::after {
+  background-color: var(--dc-overlay-28) !important;
+}
+.ts-reaction,
+.tsv-activity-secondary .ts-reaction {
+  background-color: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 8px !important;
+  padding: 2px 6px !important;
+  color: var(--dc-interactive-normal) !important;
+  transition: background-color 0.1s ease, border-color 0.1s ease !important;
+}
+.ts-reaction:hover {
+  background-color: var(--dc-bg-primary) !important;
+  border-color: var(--dc-border-hover) !important;
+}
+.ts-reaction.ts-reaction-self {
+  background-color: var(--dc-blurple-18) !important;
+  border-color: var(--dc-blurple) !important;
+  color: var(--dc-blurple-text) !important;
+}
+
+.ts-chat-message-attachment:not(.system) .ts-chat-message-attachment-inner {
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-divider) !important;
+  border-left: 4px solid var(--dc-blurple) !important;
+  border-radius: 4px !important;
+}
+.ts-chat-message-attachment-myts-file {
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-divider) !important;
+  border-radius: 8px !important;
+}
+
+.ts-chat-quick-actions::before {
+  background-color: var(--dc-bg-primary) !important;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+  opacity: 1 !important;
+}

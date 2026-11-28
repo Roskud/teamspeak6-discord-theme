@@ -1,0 +1,53 @@
+/* Crisp Discord Font Rendering */
+html,
+body,
+#app {
+  font-family: var(--tsv-font-family) !important;
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -webkit-text-stroke: 0 !important;
+  background-color: var(--dc-bg-tertiary) !important;
+}
+
+/* Remove ALL TS6 hexagon masks so server icons & user avatars are clean circles */
+.tsv-avatar {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  border-radius: 50% !important;
+}
+
+/* Hide decorative hexes & promo clutter (keep interactive controls intact!) */
+.ts-start-community-banner,
+.ts-background-hexes-container,
+.ts-activities-placeholder,
+.ts-connection-selector,
+.tsv-activity-main .tsv-header > .tsv-window-bar::after,
+.tsv-header .tsv-central-toolbar-buttons::before,
+.tsv-central-toolbar-buttons .tsv-tool-button:not(:last-child)::after,
+.ts-server-informative-buttons::before,
+.ts-server-informative-buttons .tsv-tool-button:not(:last-child)::after {
+  display: none !important;
+}
+
+/* Contain & transform neutrality so anchored docking across columns works seamlessly (preserve slideover clipping!) */
+.tsv-window,
+.tsv-view.tsv-activity,
+.tsv-activity-main:not(.tsv-activity-slideover),
+.tsv-sidebar,
+.tsv-window-bar,
+.tsv-sidebar > .tsv-footer,
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-header {
+  contain: none !important;
+  transform: none !important;
+}
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-header,
+.tsv-window-bar {
+  overflow: visible !important;
+}
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-window-bar {
+  position: static !important;
+  z-index: auto !important;
+}
+.tsv-tool-buttons::before {
+  display: none !important;
+}

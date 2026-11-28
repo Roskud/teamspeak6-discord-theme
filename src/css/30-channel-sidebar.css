@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Column 2: Channel Sidebar + Voice Status Bar
+   ========================================================================== */
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover),
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-body,
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-body-background,
+.ts-server-tree-item-root,
+.ts-server-tree-wrapper {
+  background: var(--dc-bg-secondary) !important;
+}
+
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)) .tsv-activity-main:not(.tsv-activity-slideover) {
+  border-right: 1px solid var(--dc-divider) !important;
+}
+
+.ts-server-header {
+  background: var(--dc-bg-secondary) !important;
+  border-bottom: 1px solid var(--dc-divider-soft) !important;
+  box-shadow: 0 1px 0 var(--dc-shadow-stroke), 0 1.5px 0 var(--dc-shadow-stroke-soft), 0 2px 0 var(--dc-shadow-stroke-faint) !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+}
+
+.ts-server-header .tsv-view-banner {
+  --top-spacing: 0px !important;
+  --total-banner-height: 47px !important;
+  min-height: 47px !important;
+  max-height: 47px !important;
+  height: 47px !important;
+  margin: 0 !important;
+  padding: 0 14px 0 16px !important;
+  border-radius: 0 !important;
+  background: var(--dc-bg-secondary) !important;
+  cursor: pointer !important;
+  position: relative !important;
+}
+.ts-server-header .tsv-view-banner:hover {
+  background: var(--dc-overlay-24) !important;
+}
+
+/* Discord Server Name down-chevron at rest; show TS Bookmark / Chat icons smoothly on hover! */
+.ts-server-header .tsv-view-banner::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  background-color: var(--dc-text-normal);
+  -webkit-mask-image: url("icons/discord-chevron.svg");
+  mask-image: url("icons/discord-chevron.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.ts-server-header:hover .tsv-view-banner::after,
+.ts-server-header:focus-within .tsv-view-banner::after,
+.ts-server-header .tsv-view-banner:has(.tsv-view-accessory .tsv-badge-count)::after,
+.ts-server-header .tsv-view-banner:has(.tsv-view-accessory .active)::after {
+  opacity: 0;
+}
+.ts-server-header .tsv-view-banner .tsv-view-accessory {
+  opacity: 0 !important;
+  transition: opacity 0.12s ease !important;
+}
+.ts-server-header:hover .tsv-view-banner .tsv-view-accessory,
+.ts-server-header:focus-within .tsv-view-banner .tsv-view-accessory,
+.ts-server-header .tsv-view-banner .tsv-view-accessory:has(.tsv-badge-count),
+.ts-server-header .tsv-view-banner .tsv-view-accessory:has(.active) {
+  opacity: 1 !important;
+}
+
+/* Hide blurry banner image & bulky hex server avatar in channel header so "SKOOOOOOOOO" fits cleanly! */
+.ts-server-header .tsv-view-banner .tsv-view-background,
+.ts-server-header .tsv-view-banner .tsv-view-image {
+  display: none !important;
+}
+
+.ts-server-header .tsv-view-banner .tsv-view-content,
+.ts-server-header .tsv-view-banner .tsv-view-accessory {
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+
+.ts-server-header .tsv-view-banner .tsv-view-content {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--dc-header-primary) !important;
+  line-height: 20px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.ts-server-header .tsv-view-banner .tsv-view-content .tsv-text-truncate {
+  display: block !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.ts-server-header .tsv-view-banner .tsv-view-accessory {
+  flex-shrink: 0 !important;
+}
+
+/* Channel header accessory icons ([Bookmark] [Server Chat]) -> crisp Discord subtle icons */
+.ts-server-header .tsv-view-accessory .tsv-tool-button {
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+  opacity: 0.85 !important;
+}
+.ts-server-header .tsv-view-accessory .tsv-tool-button:hover {
+  --tsv-icon-base: var(--dc-header-primary) !important;
+  opacity: 1 !important;
+}
+
+/* Server tree scrolling */
+.ts-server-tree-wrapper .scroller {
+  padding-left: 2px !important;
+  padding-right: 4px !important;
+}
+
+/* Category Headers / Spacers — Clean Discord Category Typography (respects TS [cspacer] centering without fake chevrons) */
+.ts-server-tree-item-leaf.spacer {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  min-height: 28px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+.ts-server-tree-item-leaf.spacer .tsv-item-highlight,
+.ts-server-tree-item-leaf.spacer .tsv-item-highlight-extra,
+.ts-server-tree-item-leaf.spacer .ts-server-tree-item-background-no-image,
+.ts-server-tree-item-leaf.spacer .ts-server-tree-item-background-image {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+}
+.ts-server-tree-item-leaf.spacer .ts-server-tree-item-node-content {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  justify-content: center !important;
+}
+.ts-server-tree-item-leaf.spacer > .ts-server-tree-item-node .ts-server-tree-item-text {
+  color: var(--dc-channels-default) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  font-style: normal !important;
+  text-align: left !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  position: relative !important;
+  display: block !important;
+  line-height: 16px !important;
+}
+.ts-server-tree-item-leaf.spacer > .ts-server-tree-item-node .ts-server-tree-item-text.centered {
+  text-align: center !important;
+}
+.ts-server-tree-item-leaf.spacer > .ts-server-tree-item-node .ts-server-tree-item-text.right {
+  text-align: right !important;
+}
+.ts-server-tree-item-leaf.spacer > .ts-server-tree-item-node .ts-server-tree-item-text::before {
+  display: none !important;
+  content: none !important;
+}
+.ts-server-tree-item-leaf.spacer:hover > .ts-server-tree-item-node .ts-server-tree-item-text {
+  color: var(--dc-text-normal) !important;
+}
+
+/* Channels: Flat Discord Rows */
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-item-highlight,
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-item-highlight-extra,
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-no-image {
+  border-radius: 4px !important;
+  top: 1px !important;
+  bottom: 1px !important;
+  left: 6px !important;
+  right: 6px !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  transition: background-color 0.08s ease !important;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .tsv-item-highlight,
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .tsv-item-highlight-extra,
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .ts-server-tree-item-background-no-image {
+  background: var(--dc-overlay-32) !important;
+  opacity: 1 !important;
+  top: 1px !important;
+  bottom: 1px !important;
+  left: 6px !important;
+  right: 6px !important;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .tsv-item-highlight,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .tsv-item-highlight,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .tsv-item-highlight-extra,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .tsv-item-highlight-extra,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .ts-server-tree-item-background-no-image,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .ts-server-tree-item-background-no-image {
+  background: var(--dc-overlay-60) !important;
+  opacity: 1 !important;
+  top: 1px !important;
+  bottom: 1px !important;
+  left: 6px !important;
+  right: 6px !important;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-text {
+  color: var(--dc-channels-default) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .ts-server-tree-item-text {
+  color: var(--dc-text-normal) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .ts-server-tree-item-text,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .ts-server-tree-item-text {
+  color: var(--dc-header-primary) !important;
+  font-weight: 600 !important;
+}
+
+.ts-server-tree-channel-info {
+  color: var(--dc-text-muted) !important;
+  font-size: 12px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+/* No photo banners: rows stay flat even when the server has channel art and the client shows it */
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image,
+.ts-server-tree-item-leaf.channel:not(.spacer) .ts-server-tree-item-background-image-full,
+.ts-server-tree-item-has-banner .tsv-item-accessory::before {
+  display: none !important;
+}
+.channel__user-preview__avatar {
+  --border-color: var(--dc-bg-secondary) !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-item-accessory {
+  color: var(--dc-text-muted) !important;
+  --tsv-icon-base: var(--dc-text-muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .tsv-item-accessory {
+  color: var(--dc-interactive-normal) !important;
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+}
+.ts-server-tree-item-node-content.channel .ts-expander,
+.ts-server-tree-item-node-content.channel .ts-expander-spacing,
+.ts-server-tree-item-node-content.channel .ts-tag-spacing {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ts-server-tree-item-node-content.channel .ts-expander-chevron {
+  position: static !important;
+  margin: 0 !important;
+}
+
+/* Voice Channel Participants: circular avatars + solid green speaking ring + aligned badges */
+.ts-server-tree-item-leaf.client .tsv-item-highlight {
+  border-radius: 4px !important;
+  top: 1px !important;
+  bottom: 1px !important;
+  left: 16px !important;
+  right: 6px !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-mask-box-image-source: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.ts-server-tree-item-leaf.client:hover .tsv-item-highlight {
+  background: var(--dc-overlay-28) !important;
+  opacity: 1 !important;
+}
+.ts-server-tree-item-leaf.client.tsv-selected .tsv-item-highlight,
+.ts-server-tree-item-leaf.client.tsv-active .tsv-item-highlight {
+  background: var(--dc-overlay-50) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.ts-server-tree-item-leaf.client .ts-server-tree-item-text {
+  color: var(--dc-channels-default) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+.ts-server-tree-item-leaf.client:hover .ts-server-tree-item-text,
+.ts-server-tree-item-leaf.client.self .ts-server-tree-item-text {
+  color: var(--dc-text-normal) !important;
+}
+.ts-server-tree-item-node-content.channel {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.ts-server-tree-item-node-content.client {
+  padding-left: 26px !important;
+  padding-right: 10px !important;
+}
+.ts-server-tree-item-node-content.client .ts-server-tree-client-info:not(:has(input)) {
+  display: contents !important;
+}
+.ts-server-tree-item-node-content.client .ts-server-tree-client-info__name-row {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 6px 0 0 !important;
+}
+.ts-server-tree-item-node-content.client .ts-server-tree-client-info__name {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.ts-server-tree-item-node-content.client .ts-server-tree-client-status-wrapper {
+  order: 4 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+.ts-server-tree-item-node-content.client .mute-indicator + .ts-server-tree-client-info .ts-server-tree-client-status-wrapper:has(.ts-server-tree-active-status:not(:empty)),
+.ts-server-tree-item-node-content.client .mute-indicator + .ts-server-tree-client-info .ts-server-tree-client-status-wrapper:has(.ts-server-tree-inactive-status:not(:empty)) {
+  margin-left: 6px !important;
+}
+.ts-server-tree-active-status,
+.ts-server-tree-inactive-status {
+  background: var(--dc-scrim) !important;
+  border-radius: 4px !important;
+  height: 20px !important;
+  padding: 0 4px !important;
+  align-items: center !important;
+}
+
+.ts-server-tree-item-leaf.client:has(.talking) .ts-server-tree-item-text {
+  color: var(--dc-header-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Server Status Bar -> Discord Voice Controls Bar directly above 52px User Dock */
+.tsv-activity-main .tsv-footer:has(.ts-server-status-bar) {
+  background: var(--dc-bg-secondary-alt) !important;
+  border-top: 1px solid var(--dc-border) !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  flex-basis: 44px !important;
+}
+.tsv-activity-main .tsv-footer::before {
+  display: none !important;
+}
+.ts-server-status-bar {
+  background: var(--dc-bg-secondary-alt) !important;
+  padding: 0 8px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+}
+.ts-server-status-bar .tsv-tool-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+}
+.ts-server-status-bar .tsv-flex-grow {
+  min-width: 2px !important;
+}
+.ts-server-status-bar .tsv-tool-button {
+  background: var(--dc-raised-2) !important;
+  border-radius: 4px !important;
+  height: 28px !important;
+  min-width: 26px !important;
+  padding: 0 5px !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--dc-text-normal) !important;
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+  --tsv-icon-tint: var(--dc-interactive-normal) !important;
+}
+.ts-server-status-bar .tsv-tool-button:hover {
+  background: var(--dc-raised-3) !important;
+  color: var(--dc-header-primary) !important;
+  --tsv-icon-base: var(--dc-header-primary) !important;
+  --tsv-icon-tint: var(--dc-header-primary) !important;
+}
+/* Keep informative buttons flush-right cleanly inside Voice strip */
+.tsv-view.tsv-activity:has(.tsv-activity-detail):not(:has(.tsv-settings)) .ts-server-informative-buttons {
+  margin-right: 0 !important;
+}
+/* Discord green tint for screenshare / constructive button */
+.ts-server-status-constructive-buttons .tsv-tool-button.tsv-font-attention {
+  --tsv-icon-base: var(--dc-green) !important;
+  --tsv-icon-tint: var(--dc-green) !important;
+  color: var(--dc-text-normal) !important;
+}
+.ts-server-status-constructive-buttons .tsv-tool-button.tinted.filled {
+  background: var(--dc-raised-2) !important;
+  --tsv-icon-base: var(--dc-text-normal) !important;
+  --tsv-icon-tint2: var(--dc-text-normal) !important;
+  color: var(--dc-text-normal) !important;
+}

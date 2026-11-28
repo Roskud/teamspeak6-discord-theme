@@ -1,7 +1,7 @@
 {
   "name": "Discord Classic Dark",
-  "description": "1:1 Discord Desktop Dark replica for TeamSpeak 6 with moved bottom user dock, mic/deafen controls, 72px guild rail, flat chat, and monochrome Discord icons.",
-  "version": "2.0.0",
+  "description": "1:1 Discord Desktop replica for TeamSpeak 6 in two palettes (classic Dark and pure Black) with moved bottom user dock, mic/deafen controls, 72px guild rail, flat chat, and monochrome Discord icons.",
+  "version": "3.0.0",
   "identifier": "dev.custom.discord",
   "engines": {
     "teamspeak": 1
@@ -16,6 +16,8 @@
   "keywords": [
     "discord",
     "dark",
+    "black",
+    "amoled",
     "flat",
     "replica",
     "theme"
@@ -29,34 +31,10 @@
         "image": "preview.svg"
       },
       {
-        "name": "Discord Dark + Banners",
-        "source": "discord-banners.css",
+        "name": "Discord Black",
+        "source": "discord-black.css",
         "apiVersion": 1,
-        "image": "preview.svg"
-      },
-      {
-        "name": "Discord Rail",
-        "source": "discord-rail.css",
-        "apiVersion": 1,
-        "image": "preview.svg"
-      },
-      {
-        "name": "Discord Rail + Banners",
-        "source": "discord-rail-banners.css",
-        "apiVersion": 1,
-        "image": "preview.svg"
-      },
-      {
-        "name": "Discord Wide",
-        "source": "discord-wide.css",
-        "apiVersion": 1,
-        "image": "preview.svg"
-      },
-      {
-        "name": "Discord Wide + Banners",
-        "source": "discord-wide-banners.css",
-        "apiVersion": 1,
-        "image": "preview.svg"
+        "image": "preview-black.svg"
       }
     ]
   }

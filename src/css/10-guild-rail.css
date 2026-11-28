@@ -1,0 +1,1481 @@
+/* ==========================================================================
+   72px Discord Guild Rail (Zero Z.< / (+) / (slash) Artifacts!)
+   ========================================================================== */
+.sidebar-pane-layout,
+.tsv-sidebar {
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  background: var(--dc-bg-tertiary) !important;
+  border-right: none !important;
+}
+
+.tsv-sidebar .tsv-body-background,
+.tsv-sidebar .tsv-sidebar-content {
+  background: var(--dc-bg-tertiary) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+.tsv-sidebar .tsv-sidebar-content::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Header: crisp 22px "DISCORD" strip + 48x48 Discord Clyde Home/Search button + divider pill */
+.tsv-sidebar-header {
+  background: var(--dc-bg-tertiary) !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+  position: relative !important;
+}
+
+.tsv-sidebar-header .tsv-title-bar {
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 22px 0 8px !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  position: relative !important;
+}
+
+/* Notifications bell button top-right of 22px DISCORD header — always accessible, clean subtle Discord icon */
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"] {
+  position: absolute !important;
+  right: 5px !important;
+  top: 3px !important;
+  opacity: 0.72 !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  padding: 0 !important;
+  z-index: 4 !important;
+  cursor: pointer !important;
+}
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"]:hover {
+  opacity: 1 !important;
+}
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"] .tsv-magnify {
+  position: relative !important;
+  width: 14px !important;
+  height: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"] svg {
+  opacity: 0 !important;
+}
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"] .tsv-magnify::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background-color: var(--dc-channels-default);
+  -webkit-mask-image: url("icons/discord-bell.svg");
+  mask-image: url("icons/discord-bell.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-sidebar-header .tsv-title-bar .tsv-action[data-v-step="3"]:hover .tsv-magnify::after {
+  background-color: var(--dc-header-primary);
+}
+
+.tsv-sidebar .ts-title-logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.tsv-sidebar .ts-title-logo > * {
+  display: none !important;
+}
+.tsv-sidebar .ts-title-logo::after {
+  content: "DISCORD";
+  font-family: var(--tsv-font-family);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--dc-text-muted);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Search row -> Discord Clyde 48x48 circular Home / Quick Switcher button */
+.tsv-sidebar-header > .tsv-bar:not(.tsv-title-bar) {
+  min-height: 56px !important;
+  padding: 4px 0 8px 0 !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+/* Iconic 32px x 2px Discord divider line below Home icon */
+.tsv-sidebar-header > .tsv-bar:not(.tsv-title-bar)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 2px;
+  background: var(--dc-raised-1);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.tsv-sidebar .tsv-search-bar {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  min-height: 48px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-2) !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: border-radius 0.15s ease, background-color 0.15s ease !important;
+}
+
+.tsv-sidebar .tsv-search-bar:hover,
+.tsv-sidebar .tsv-search-bar.tsv-active {
+  border-radius: 16px !important;
+  background: var(--dc-blurple) !important;
+}
+
+/* Hide any built-in children visually EXCEPT keep clickable search input & collapsed menu toggle functional! */
+.tsv-sidebar:not(.tsv-sidebar-collapsed) .tsv-search-bar > *:not(.tsv-search-input) {
+  display: none !important;
+}
+.tsv-sidebar .tsv-search-bar .tsv-search-input {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 48px !important;
+  height: 48px !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  z-index: 5 !important;
+}
+
+.tsv-sidebar .tsv-search-bar::after {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background-color: var(--dc-text-normal);
+  -webkit-mask-image: url("icons/discord-logo.svg");
+  mask-image: url("icons/discord-logo.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  transition: background-color 0.15s ease !important;
+}
+.tsv-sidebar .tsv-search-bar:hover::after,
+.tsv-sidebar .tsv-search-bar.tsv-active::after {
+  background-color: var(--dc-white);
+}
+
+/* Hide ONLY text-clutter ("З.<", "К.<", "Г...", empty "Нет чатов" placeholder, promo text) — NEVER hide clickable controls! */
+.tsv-sidebar .tsv-search-bar:focus-within .tsv-search-input,
+.tsv-sidebar .tsv-search-bar.tsv-active .tsv-search-input,
+.tsv-sidebar .tsv-search-bar .tsv-search-input:focus {
+  position: fixed !important;
+  inset: auto !important;
+  left: 78px !important;
+  top: 26px !important;
+  width: 310px !important;
+  height: 36px !important;
+  opacity: 1 !important;
+  background: var(--dc-bg-tertiary) !important;
+  border: 1px solid var(--dc-blurple) !important;
+  border-radius: 6px !important;
+  padding: 0 12px !important;
+  color: var(--dc-header-primary) !important;
+  font-size: 13px !important;
+  cursor: text !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  z-index: 1001 !important;
+}
+
+/* Keep Quick-Switcher / Location Navigator dropdown full readable width when opened! */
+.tsv-sidebar .tsv-location-navigator {
+  position: fixed !important;
+  left: 78px !important;
+  top: 68px !important;
+  width: 310px !important;
+  max-height: 70vh !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  padding: 6px !important;
+  z-index: 999 !important;
+}
+.tsv-sidebar .tsv-location-response {
+  position: fixed !important;
+  left: 78px !important;
+  top: 68px !important;
+  width: 310px !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  z-index: 999 !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-item-text {
+  display: block !important;
+  font-size: 13px !important;
+  color: var(--dc-text-normal) !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item {
+  width: 100% !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 8px !important;
+  margin: 1px 0 !important;
+  justify-content: flex-start !important;
+  border-radius: 4px !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item:hover {
+  background: var(--dc-raised-3) !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-action-primary,
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item-container,
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item-content {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 1 1 auto !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item .tsv-icon-primary,
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item .tsv-avatar {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+.tsv-sidebar .tsv-location-navigator .tsv-activities .tsv-item::after {
+  display: none !important;
+}
+
+.tsv-sidebar .tsv-sidebar-tab-header,
+.tsv-sidebar .tsv-sidebar-tab-header-title,
+.tsv-sidebar .tsv-tabs-slim .tsv-tab-item,
+.tsv-sidebar .tsv-tabs-slim .tsv-flex-grow,
+.tsv-sidebar .tsv-tabs-slim .tsv-bar-item-title-container,
+.tsv-sidebar .tsv-tabs-slim .ts-expander,
+.tsv-sidebar .ts-resources-group-drop-indicator,
+.tsv-sidebar .resources-section-container .ts-matrix-status,
+.tsv-sidebar .resources-section-container .ts-room-join-cell-loading,
+.tsv-sidebar .resources-section-container li:has(svg[name="empty"]),
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="empty"]),
+.tsv-sidebar .ts-join-community__text,
+.tsv-sidebar .ts-bookmarks-hidden,
+.tsv-sidebar .tsv-item-card,
+.tsv-sidebar .tsv-item-active-indicator,
+.tsv-sidebar .ts-resize-handle,
+.tsv-sidebar .tsv-resize-area-container .tsv-resize-handle,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)) .tsv-item-text {
+  display: none !important;
+}
+.tsv-sidebar .tsv-tabs-slim .tsv-extended-expander-click-area {
+  display: flex !important;
+  justify-content: center !important;
+  width: 72px !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: default !important;
+}
+
+/* Make the whole 72px Guild Rail scroll smoothly as one unified column */
+.tsv-sidebar .ts-resources-group-fixed-size,
+.tsv-sidebar .ts-resources-group-fixed-size .tsv-resize-area-container,
+.tsv-sidebar .resources-section-container {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+
+/* Hover close/disconnect badge on connected server circles — compact accessory box (matches native TS6 flow) + opacity toggle so left-click ALWAYS hits TSButton! */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory {
+  position: absolute !important;
+  right: 8px !important;
+  top: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 2px !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  z-index: 50 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-button:has(svg[name="item-close"]),
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]) {
+  display: inline-flex !important;
+  opacity: 0 !important;
+  position: relative !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-bg-floating) !important;
+  border: 2px solid var(--dc-bg-tertiary) !important;
+  color: var(--dc-interactive-normal) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  -webkit-app-region: no-drag !important;
+  z-index: 51 !important;
+  transition: opacity 0.1s ease, background-color 0.1s ease !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:hover .tsv-item-accessory .tsv-button:has(svg[name="item-close"]),
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:hover .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]),
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:focus-within .tsv-item-accessory .tsv-button:has(svg[name="item-close"]),
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:focus-within .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]) {
+  opacity: 1 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-button:has(svg[name="item-close"]):hover,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]):hover {
+  opacity: 1 !important;
+  background: var(--dc-red) !important;
+  color: var(--dc-white) !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-button:has(svg[name="item-close"]) *,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]) * {
+  pointer-events: none !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-button:has(svg[name="item-close"]) svg,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"]) svg {
+  opacity: 0 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-button:has(svg[name="item-close"])::after,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-action-subtle:has(svg[name="item-close"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  background-color: currentColor;
+  -webkit-mask-image: url("icons/discord-close.svg");
+  mask-image: url("icons/discord-close.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none !important;
+}
+/* Multi-server local mute, recording & status buttons inside .tsv-item-accessory (keep clickable & non-overlapping with [x]) */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-tool-buttons {
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory :where(.tsv-tool-button, .tsv-button):not(:has(svg[name="item-close"])) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-bg-floating) !important;
+  border: 2px solid var(--dc-bg-tertiary) !important;
+  color: var(--dc-interactive-normal) !important;
+  box-sizing: border-box !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 50 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .tsv-tool-button:not(:has(svg[name="item-close"])) .tsv-tool-button-icon-container {
+  width: 11px !important;
+  height: 11px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory :where(.tsv-tool-button, .tsv-button):not(:has(svg[name="item-close"])) svg {
+  width: 11px !important;
+  height: 11px !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory :where(.local-mute-action.active, .local-mute-action.hardware-muted, .ts-recording-indicator:not(.is-paused)) {
+  background: var(--dc-red) !important;
+  color: var(--dc-white) !important;
+  --tsv-icon-base: var(--dc-white) !important;
+  --tsv-icon-tint: var(--dc-white) !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item .tsv-item-accessory .ts-recording-indicator.is-paused {
+  background: var(--dc-yellow) !important;
+  color: var(--dc-ink-on-warning) !important;
+  --tsv-icon-base: var(--dc-ink-on-warning) !important;
+  --tsv-icon-tint: var(--dc-ink-on-warning) !important;
+}
+
+/* Hide external myTS paid-community web shortcut (.ts-join-community -> opens browser myteamspeak.com plans) in 72px Guild Rail */
+.tsv-sidebar .ts-join-community {
+  display: none !important;
+}
+
+/* Strip .tsv-tabs-slim chrome so Bookmarks/Rooms header action buttons sit cleanly in 72px rail */
+.tsv-sidebar .tsv-tabs-slim::before,
+.tsv-sidebar .ts-resources-group-fixed-size::before {
+  display: none !important;
+}
+.tsv-sidebar .tsv-tabs-slim .tsv-bar-item:first-of-type,
+.tsv-sidebar .resources-section-container ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 72px !important;
+}
+.tsv-sidebar .tsv-tabs-slim {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+.tsv-sidebar .tsv-tabs-slim .tsv-sidebar-header-accessories {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 4px 12px !important;
+  margin: 0 !important;
+  width: 72px !important;
+  box-sizing: border-box !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories > div {
+  display: flex !important;
+  justify-content: center !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) > div:has(svg[name="add"]) {
+  width: 72px !important;
+  order: -3 !important;
+  margin-bottom: 4px !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transform: none !important;
+  transition: border-radius 0.15s ease, background-color 0.15s ease !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory:hover {
+  transform: none !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory svg {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  transition: background-color 0.15s ease;
+}
+
+/* Bookmarks "+ New Server / Bookmark" & "Discover Community Servers" -> DISCORD GREEN (+) and GREEN COMPASS 48x48 CIRCLES! */
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) > div:has(svg[name="search-hexagon"]) {
+  width: 72px !important;
+  order: -2 !important;
+  margin-bottom: 4px !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"]) {
+  width: 48px !important;
+  height: 48px !important;
+  background: var(--dc-raised-2) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"])::after {
+  width: 22px;
+  height: 22px;
+  background-color: var(--dc-green);
+  -webkit-mask-image: url("icons/discord-plus.svg");
+  mask-image: url("icons/discord-plus.svg");
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"]):hover {
+  border-radius: 16px !important;
+  background: var(--dc-green) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"]):hover::after {
+  background-color: var(--dc-white);
+}
+
+/* Bookmarks Server Discovery ("search-hexagon" inside Bookmarks) -> 48x48 Green Discord Compass (opens Community Servers!) */
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"]) {
+  width: 48px !important;
+  height: 48px !important;
+  background: var(--dc-raised-2) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"])::after {
+  width: 24px;
+  height: 24px;
+  background-color: var(--dc-green);
+  -webkit-mask-image: url("icons/discord-compass.svg");
+  mask-image: url("icons/discord-compass.svg");
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"]):hover {
+  border-radius: 16px !important;
+  background: var(--dc-green) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:has(svg[name="folder-action"]) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"]):hover::after {
+  background-color: var(--dc-white);
+}
+
+/* Chat Discovery ("search-hexagon" without folder-action sibling) -> Sleek Search Circle */
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"])::after {
+  -webkit-mask-image: url("icons/discord-search.svg");
+  mask-image: url("icons/discord-search.svg");
+  background-color: var(--dc-interactive-normal);
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"]):hover {
+  border-radius: 14px !important;
+  background: var(--dc-green) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="search-hexagon"]):hover::after {
+  background-color: var(--dc-white);
+}
+
+/* Bookmark New Folder ("folder-action") */
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory:has(svg[name="folder-action"])::after {
+  -webkit-mask-image: url("icons/discord-folder-add.svg");
+  mask-image: url("icons/discord-folder-add.svg");
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory:has(svg[name="folder-action"]):hover {
+  border-radius: 12px !important;
+  background: var(--dc-blurple) !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel-accessory:has(svg[name="folder-action"]):hover::after {
+  background-color: var(--dc-white);
+}
+
+/* Group Chats Create ("add" without folder-action sibling) -> Distinct Chat Bubble icon */
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"])::after {
+  -webkit-mask-image: url("icons/discord-chat.svg");
+  mask-image: url("icons/discord-chat.svg");
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"]):hover {
+  border-radius: 12px !important;
+  background: var(--dc-blurple) !important;
+}
+.tsv-sidebar .tsv-sidebar-header-accessories:not(:has(svg[name="folder-action"])) .ts-sidebar-tab-sub-panel-accessory:has(svg[name="add"]):hover::after {
+  background-color: var(--dc-white);
+}
+
+/* Contacts Add & Join Group Chat cells -> Sleek 40x40 centered Discord circular icon buttons (never override input editor!) */
+.tsv-sidebar .resources-section-container ul:has(svg[name="chat-contact-add"]),
+.tsv-sidebar .resources-section-container ul:has(svg[name="contact-add"]) {
+  width: 72px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)),
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 3px 0 !important;
+  margin: 0 !important;
+  width: 72px !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-action-primary,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) .tsv-action-primary {
+  width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  flex-grow: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-item-container,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) .tsv-item-container {
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  flex: 0 0 40px !important;
+  flex-grow: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-item-content,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) .tsv-item-content {
+  width: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  height: 40px !important;
+  flex: 0 0 40px !important;
+  flex-grow: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-2) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: border-radius 0.15s ease, background-color 0.15s ease !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) svg,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) svg,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-icon,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) .tsv-icon {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-item-content::after {
+  content: "";
+  position: absolute;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 17px;
+  height: 17px;
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-image: url("icons/discord-chat-add.svg");
+  mask-image: url("icons/discord-chat-add.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-sidebar .resources-section-container .tsv-resources-group:has(svg[name="contacts"]):not(:has(svg[name="groups"])) .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)) .tsv-item-content::after,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)) .tsv-item-content::after {
+  content: "";
+  position: absolute;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 17px;
+  height: 17px;
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-image: url("icons/discord-user-add.svg");
+  mask-image: url("icons/discord-user-add.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)):hover .tsv-item-content,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)):hover .tsv-item-content {
+  border-radius: 12px !important;
+  background: var(--dc-blurple) !important;
+}
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="chat-contact-add"]):not(:has(input)):hover .tsv-item-content::after,
+.tsv-sidebar .resources-section-container .tsv-item:has(svg[name="contact-add"]):not(:has(input)):hover .tsv-item-content::after {
+  background-color: var(--dc-white);
+}
+
+/* Inline Create Bookmark / Folder / Join Chat input popout outside 72px rail (never match User Dock or Edit Drawer!) */
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *),
+.tsv-sidebar .resources-section-container .ts-bookmark-entry:has(input):not(.ts-sidebar-tab-sub-panel *),
+.tsv-sidebar .resources-section-container .ts-bookmark-folder-box:has(input):not(.ts-sidebar-tab-sub-panel *) {
+  position: fixed !important;
+  left: 78px !important;
+  width: 268px !important;
+  min-width: 268px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-blurple) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  padding: 4px 10px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  z-index: 1002 !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-action-primary,
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-item-container,
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-item-content {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-icon-primary,
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-icon:not(.ts-text-input-box .tsv-icon),
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-avatar {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  margin: 0 4px 0 2px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  position: static !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  flex: 0 0 18px !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) svg:not(.ts-text-input-box svg) {
+  width: 18px !important;
+  height: 18px !important;
+  opacity: 1 !important;
+  position: static !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-item-content::after {
+  display: none !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .ts-text-input-box {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .ts-text-input-box .ts-input:not(.ts-input-preview) {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 28px !important;
+  padding: 0 24px 0 4px !important;
+  color: var(--dc-header-primary) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.tsv-sidebar .resources-section-container ul .tsv-item:has(input):not(.ts-sidebar-tab-sub-panel *) .tsv-item-text {
+  display: block !important;
+}
+.tsv-sidebar .resources-section-container .ts-sidebar-tab-sub-panel,
+.tsv-sidebar .ts-sidebar-tab-sub-panel {
+  position: fixed !important;
+  left: 78px !important;
+  top: 54px !important;
+  bottom: auto !important;
+  width: 320px !important;
+  min-width: 320px !important;
+  max-width: 360px !important;
+  height: auto !important;
+  max-height: calc(100vh - 80px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  contain: none !important;
+  transform: none !important;
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  padding: 12px !important;
+  margin: 0 !important;
+  z-index: 1002 !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel > ul:first-child {
+  width: 100% !important;
+  margin: 0 0 8px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel > ul:first-child .tsv-item {
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel > ul:first-child .tsv-item:hover {
+  background: var(--dc-overlay-35) !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .tsv-item-content {
+  gap: 8px !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .tsv-item-text {
+  display: block !important;
+  color: var(--dc-header-primary) !important;
+  font-weight: 600 !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-edit-bookmark-popout,
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-edit-server-popout {
+  width: 100% !important;
+  padding: 0 !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-card {
+  background: var(--dc-bg-secondary-alt) !important;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 6px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 8px !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-option-row {
+  gap: 8px !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-text-input-box .ts-input,
+.tsv-sidebar .ts-sidebar-tab-sub-panel .multiselect__tags {
+  background: var(--dc-bg-tertiary) !important;
+  color: var(--dc-text-normal) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 4px !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .ts-text-input-box .ts-input:focus {
+  border-color: var(--dc-blurple) !important;
+}
+.tsv-sidebar .ts-sidebar-tab-sub-panel .tsv-button {
+  width: 100% !important;
+  justify-content: center !important;
+}
+/* Pop out active voice server-tree overlay cleanly outside the 72px rail when on Home/Settings */
+.tsv-sidebar .ts-servertree-sidebar-overlay {
+  position: fixed !important;
+  left: 78px !important;
+  bottom: 12px !important;
+  top: auto !important;
+  width: 244px !important;
+  margin: 0 !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  z-index: 998 !important;
+}
+
+/* Remove extra box backgrounds in ResourcesGroup */
+.tsv-sidebar .tsv-activities .tsv-item-group::before,
+.tsv-sidebar .tsv-activities .tsv-item .tsv-item-highlight {
+  display: none !important;
+}
+
+/* Guild Icons (.tsv-activities .tsv-item ONLY — never random items or Quick Switcher!) */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) {
+  padding-top: 6px !important;
+}
+
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)) {
+  width: 72px !important;
+  min-height: 54px !important;
+  height: 54px !important;
+  padding: 0 !important;
+  margin: 2px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)) :where(.tsv-action-primary, .tsv-item-container, .tsv-item-content) {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 48px !important;
+  flex-grow: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Neutralize TS6 .tsv-sidebar-detailed negative icon-primary offset (-6px) across the 72px rail */
+.tsv-sidebar :where(.tsv-activities:not(.tsv-location-navigator .tsv-activities), .resources-section-container) :where(.tsv-icon-primary, .tsv-icon-stack, .tsv-avatar) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Give .tsv-icon-primary a raised backdrop while keeping .tsv-avatar transparent so underlying displayIcons layers (talking/incoming/status) remain visible */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)) .tsv-icon-primary {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-2) !important;
+  overflow: hidden !important;
+  transition: border-radius 0.15s ease, background-color 0.15s ease !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)) .tsv-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  transition: border-radius 0.15s ease !important;
+}
+
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)):hover .tsv-icon-primary,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)):hover .tsv-avatar,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-selected .tsv-icon-primary,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-selected .tsv-avatar,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-active .tsv-icon-primary,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-active .tsv-avatar {
+  border-radius: 16px !important;
+}
+
+/* White pill indicator ONLY on actual guild items (.tsv-activities .tsv-item) */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)):hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: var(--dc-header-primary);
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-selected::after,
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:not(:has(.call-activity-cell)).tsv-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 40px;
+  background: var(--dc-header-primary);
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Inbound & active DM / Matrix calls (.call-activity-cell): float incoming call Accept/Reject card outside 72px rail, keep active calls clean */
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell__inbound-actions) {
+  position: fixed !important;
+  left: 78px !important;
+  bottom: 68px !important;
+  width: 236px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 10px 12px !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-green) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+  z-index: 1003 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell__inbound-actions) .call-activity-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell__inbound-actions) .call-activity-cell__inbound-actions {
+  display: flex !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell__inbound-actions) .call-activity-cell__inbound-actions .tsv-button {
+  flex: 1 1 0 !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell):not(:has(.call-activity-cell__inbound-actions)) {
+  width: 72px !important;
+  min-height: 54px !important;
+  padding: 4px 8px !important;
+  margin: 2px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell):not(:has(.call-activity-cell__inbound-actions)) .call-activity-cell {
+  width: 48px !important;
+  min-height: 48px !important;
+  border-radius: 16px !important;
+  background: var(--dc-bg-secondary-alt) !important;
+  border: 2px solid var(--dc-green) !important;
+  padding: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+.tsv-sidebar .tsv-activities:not(.tsv-location-navigator .tsv-activities) .tsv-item:has(.call-activity-cell):not(:has(.call-activity-cell__inbound-actions)) .tsv-item-text {
+  display: none !important;
+}
+
+/* Bookmark entries, folders & real contacts/chats -> crisp 48x48 centered guild / DM circles in 72px rail (exclude Edit Drawer!) */
+.tsv-sidebar .resources-section-container .tsv-item-text:not(.ts-sidebar-tab-sub-panel *),
+.tsv-sidebar .resources-section-container .tsv-item-accessory:not(.ts-sidebar-tab-sub-panel *) {
+  display: none !important;
+}
+.tsv-sidebar .resources-section-container {
+  padding-top: 2px !important;
+  border-top: none !important;
+  width: 72px !important;
+  position: relative !important;
+}
+.tsv-sidebar .resources-section-container::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--dc-raised-1);
+  border-radius: 1px;
+  margin: 0 auto 6px auto;
+}
+.tsv-sidebar .resources-section-container ul.bookmarks,
+.tsv-sidebar .resources-section-container .ts-bookmarks-root > div:not(.ts-sidebar-tab-sub-panel) {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 72px !important;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="empty"])):not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) {
+  width: 72px !important;
+  min-height: 54px !important;
+  padding: 0 !important;
+  margin: 2px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="empty"])):not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) :where(.tsv-action-primary, .tsv-item-container, .tsv-item-content) {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 48px !important;
+  flex-grow: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-sidebar .ts-bookmark-entry .tsv-item-highlight,
+.tsv-sidebar .ts-bookmark-folder-box .tsv-item-highlight,
+.tsv-sidebar .resources-section-container .tsv-item .tsv-item-highlight {
+  display: none !important;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) .tsv-icon-primary {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-2) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transition: border-radius 0.15s ease !important;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) .tsv-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transition: border-radius 0.15s ease !important;
+}
+.tsv-sidebar .ts-bookmark-folder-box:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) .tsv-item-content {
+  position: relative !important;
+}
+.tsv-sidebar .ts-bookmark-folder-box:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) svg {
+  opacity: 0 !important;
+}
+.tsv-sidebar .ts-bookmark-folder-box:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) .tsv-item-content::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-image: url("icons/discord-folder.svg");
+  mask-image: url("icons/discord-folder.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(.ts-sidebar-tab-sub-panel *):hover :where(.tsv-icon-primary, .tsv-avatar) {
+  border-radius: 16px !important;
+}
+.tsv-sidebar :where(.ts-bookmark-entry, .ts-bookmark-folder-box, .resources-section-container .tsv-item:not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"]))):not(:has(input)):not(.ts-sidebar-tab-sub-panel *):hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  background: var(--dc-header-primary);
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+}
+
+/* Contacts & Group Chats AnchoredVirtualList (.vl-root / .vl-row / .tsv-virtual-list-item) & TSCollapsibleExpander ("Офлайн-контакты") inside 72px Guild Rail:
+   TS6 AnchoredVirtualList uses static-height=true with cellSize (~26-36px), so 48px/54px items overflow & stack on top of each other. */
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-container) {
+  width: 72px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+.tsv-sidebar .resources-section-container :where(.vl-row, .tsv-virtual-list-item, .vl-content) {
+  width: 72px !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.tsv-sidebar .resources-section-container .ts-expander.ts-collapsible-expander {
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  margin: 4px auto !important;
+  padding: 0 !important;
+  border-radius: 11px !important;
+  background: var(--dc-raised-1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+}
+.tsv-sidebar .resources-section-container .ts-expander.ts-collapsible-expander:hover {
+  background: var(--dc-raised-2) !important;
+}
+.tsv-sidebar .resources-section-container .ts-expander.ts-collapsible-expander > .label {
+  display: none !important;
+}
+.tsv-sidebar .resources-section-container .ts-expander.ts-collapsible-expander .ts-expander-chevron {
+  position: static !important;
+  margin: 0 !important;
+  --tsv-icon-size: 14px;
+  --tsv-icon-base: var(--dc-interactive-normal) !important;
+}
+.tsv-sidebar .resources-section-container .ts-expander.ts-collapsible-expander:hover .ts-expander-chevron {
+  --tsv-icon-base: var(--dc-header-primary) !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(svg[name="empty"])):not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"])):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) {
+  width: 72px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(svg[name="empty"])):not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"])):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) :where(.tsv-action-primary, .tsv-item-container, .tsv-item-content) {
+  width: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  flex: 0 0 26px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(svg[name="empty"])):not(:has(svg[name="chat-contact-add"])):not(:has(svg[name="contact-add"])):not(:has(input)):not(.ts-sidebar-tab-sub-panel *) :where(.tsv-icon-primary, .tsv-item-icon-stack, .tsv-avatar) {
+  --tsv-icon-size: 24px !important;
+  --tsv-icon-size-large: 24px !important;
+  --tsv-icon-scale: 1 !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) :where(.tsv-item-icon-stack, .tsv-avatar) {
+  background: transparent !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) .tsv-avatar > * {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(input)):not(.ts-sidebar-tab-sub-panel *) :where(.tsv-icon-primary, .tsv-item-icon-stack, .tsv-avatar) svg {
+  --tsv-icon-size: 14px !important;
+  --tsv-icon-size-large: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(input)):not(.ts-sidebar-tab-sub-panel *):hover :where(.tsv-icon-primary, .tsv-item-icon-stack, .tsv-avatar) {
+  border-radius: 8px !important;
+}
+.tsv-sidebar .resources-section-container :where(.ts-contact-list, .ts-room-list, .vl-root, .tsv-virtual-list-item, .tsv-virtual-list-container) .tsv-item:not(:has(input)):not(.ts-sidebar-tab-sub-panel *):hover::after {
+  height: 16px !important;
+}
+
+/* Fallback if .tsv-sidebar > .tsv-footer is NOT teleported (Home / Settings / Slideover / Fullscreen Screenshare; flat non-nested :has()!) */
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer {
+  background: var(--dc-bg-tertiary) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex-basis: auto !important;
+  padding: 8px 0 10px 0 !important;
+  border-top: 1px solid var(--dc-border) !important;
+  align-items: center !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer::before,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer::before,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer::before,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer::before {
+  display: none !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-bar,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-bar,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-bar,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-bar {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-bar-item,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-container,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-content,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-bar-item,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-container,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-content,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-bar-item,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-container,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-content,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-bar-item,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-container,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-content {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-icon-primary,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-avatar,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-icon-primary,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-avatar,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-icon-primary,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-avatar,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-icon-primary,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-avatar {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"],
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"],
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"],
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"] {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: var(--dc-raised-1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-text,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-text,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-text,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-text,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-reveal-on-hover,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-reveal-on-hover,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-reveal-on-hover,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-reveal-on-hover,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-accessory,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-accessory,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-accessory,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-accessory {
+  display: none !important;
+}
+/* Status text editor popout cleanly outside the 72px rail (never crushed inside 36px circle!) */
+.tsv-sidebar > .tsv-footer .tsv-item:has(input) .tsv-item-container.tsv-editor {
+  contain: none !important;
+  transform: none !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item:has(input) .tsv-item-container.tsv-editor .ts-text-input-box {
+  position: fixed !important;
+  left: 78px !important;
+  bottom: 54px !important;
+  top: auto !important;
+  right: auto !important;
+  width: 256px !important;
+  min-width: 256px !important;
+  height: 40px !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-blurple) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  padding: 4px 10px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  z-index: 1002 !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item:has(input) .tsv-item-container.tsv-editor .ts-text-input-box .ts-text-input-box-inner {
+  width: 100% !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item:has(input) .tsv-item-container.tsv-editor .ts-text-input-box .ts-input:not(.ts-input-preview) {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 28px !important;
+  padding: 0 24px 0 6px !important;
+  color: var(--dc-header-primary) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Add Server (+), Discover, Bookmarks & Chats stay accessible in the 72px rail. */

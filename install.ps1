@@ -1,28 +1,34 @@
 <#
 .SYNOPSIS
-    Discord Classic Dark theme installer for TeamSpeak 6 (v2.0).
+    Discord Classic Dark theme installer for TeamSpeak 6 (v3.0).
 
 .DESCRIPTION
-    Installs the dev.custom.discord theme extension into TeamSpeak 6 with all
-    6 visual presets (72px full rail / minimalist rail / wide navigation, with
-    and without channel banners) and optionally configures settings.db.
+    Installs the dev.custom.discord theme extension into TeamSpeak 6 and
+    optionally activates one of its two themes in settings.db:
+      Discord Dark   - classic Discord dark gray
+      Discord Black  - the same layout on a pitch-black background
+    Without -Theme, -FilesOnly, -Uninstall or -Preset an interactive menu is shown.
 
 .PARAMETER Preset
-    Preset selection:
-      1 = Discord Dark (72px + bookmarks/chats, no banners)
-      2 = Discord Dark + Banners (72px + bookmarks/chats + channel banners)
-      3 = Discord Rail (minimalist 72px rail, no banners)
-      4 = Discord Rail + Banners (Recommended: 72px rail + channel banners)
-      5 = Discord Wide (wide left navigation, no banners)
-      6 = Discord Wide + Banners (wide left navigation + channel banners)
-      7 = Copy extension files only (keep current active theme)
-      8 = Uninstall theme (remove extension and restore default TS6 style)
+    Deprecated. Accepted so that commands written for v2.0 keep working:
+      1..6 = Discord Dark (the six v2.0 variants were merged into it)
+      7    = same as -FilesOnly
+      8    = same as -Uninstall
+
+.PARAMETER Theme
+    Theme to activate: Dark or Black.
+
+.PARAMETER FilesOnly
+    Copy the extension files only and keep the currently active theme.
+
+.PARAMETER Uninstall
+    Remove the installed extension and restore the default TeamSpeak style.
 
 .PARAMETER ProfileName
     TeamSpeak profile folder name inside %APPDATA%\TeamSpeak (default: Default).
 
 .PARAMETER SourceDir
-    Local path to extension\ folder (auto-detected when run from cloned repo).
+    Local path to the extension\ folder (auto-detected when run from a cloned repo).
 
 .PARAMETER RepoArchiveUrl
     GitHub repository branch ZIP archive URL used by remote irm | iex installs.
@@ -33,12 +39,9 @@
 .PARAMETER NoRestart
     Do not close or relaunch a running TeamSpeak 6 process.
 
-.PARAMETER Uninstall
-    Remove the installed extension and restore default TeamSpeak settings.
-
 .EXAMPLE
     .\install.ps1
-    .\install.ps1 -Preset 4 -AutoRestart
+    .\install.ps1 -Theme Black -AutoRestart
     .\install.ps1 -Uninstall -AutoRestart
 #>
 
@@ -46,27 +49,26 @@
 param(
     [ValidateRange(0, 8)]
     [int]$Preset = 0,
+    [ValidateSet("Dark", "Black")]
+    [string]$Theme,
+    [switch]$FilesOnly,
+    [switch]$Uninstall,
     [string]$ProfileName = "",
     [string]$SourceDir = "",
     [string]$RepoArchiveUrl = "",
     [switch]$AutoRestart,
-    [switch]$NoRestart,
-    [switch]$Uninstall
+    [switch]$NoRestart
 )
 
 # GitHub repository used for remote installation (irm ... | iex):
 $DefaultRepoSlug = "Roskud/teamspeak6-discord-theme"
 $ExtId = "dev.custom.discord"
+$ThemeVersion = "3.0.0"
 
-$Presets = [ordered]@{
-    "1" = @{ Name = "Discord Dark";            File = "discord.css";              Tag = "Full 72px rail + bookmarks/chats (flat channels)" }
-    "2" = @{ Name = "Discord Dark + Banners";  File = "discord-banners.css";      Tag = "Full 72px rail + bookmarks/chats + channel banners" }
-    "3" = @{ Name = "Discord Rail";            File = "discord-rail.css";         Tag = "Minimalist 72px rail in calls (flat channels)" }
-    "4" = @{ Name = "Discord Rail + Banners";  File = "discord-rail-banners.css"; Tag = "Recommended: minimalist 72px rail + channel banners" }
-    "5" = @{ Name = "Discord Wide";            File = "discord-wide.css";         Tag = "Wide labeled sidebar (flat channels)" }
-    "6" = @{ Name = "Discord Wide + Banners";  File = "discord-wide-banners.css"; Tag = "Wide labeled sidebar + channel banners" }
-    "7" = @{ Name = "Install files only";      File = "";                         Tag = "Copy all 6 styles without modifying settings.db" }
-    "8" = @{ Name = "Uninstall theme";         File = "";                         Tag = "Remove dev.custom.discord and restore default style" }
+# Keep in sync with src/manifest.json ("python scripts/build.py --check" verifies it).
+$Themes = [ordered]@{
+    "Dark"  = @{ Name = "Discord Dark";  File = "discord.css";       Tag = "Classic Discord dark gray" }
+    "Black" = @{ Name = "Discord Black"; File = "discord-black.css"; Tag = "Pitch black and low glare, like in a cave" }
 }
 
 function Write-Color {
@@ -81,8 +83,83 @@ function Write-Color {
 function Show-Banner {
     try { Clear-Host } catch {}
     Write-Color "====================================================================`n" "Cyan"
-    Write-Color "   Discord Classic Dark for TeamSpeak 6 - Theme Installer (v2.0)`n" "White"
+    Write-Color "   Discord Classic Dark for TeamSpeak 6 - Theme Installer (v$ThemeVersion)`n" "White"
     Write-Color "====================================================================`n`n" "Cyan"
+}
+
+function Assert-Windows {
+    if ([string]::IsNullOrWhiteSpace($env:APPDATA)) {
+        throw "This installer supports Windows only (APPDATA is not set). On other systems copy the 'extension' folder into your TeamSpeak profile by hand - see the README."
+    }
+}
+
+function Get-RequestedAction {
+    # Result: @{ Action = "Menu" | "Install" | "FilesOnly" | "Uninstall"; ThemeKey = <key of $Themes> }
+    $requested = @()
+    if ($Uninstall) { $requested += "Uninstall" }
+    if ($FilesOnly) { $requested += "FilesOnly" }
+    if (-not [string]::IsNullOrEmpty($Theme)) { $requested += "Install" }
+    if ($requested.Count -gt 1) {
+        throw "Use only one of -Theme, -FilesOnly and -Uninstall."
+    }
+    if ($requested.Count -eq 1) {
+        if ($Preset -ne 0) {
+            Write-Color "[i] -Preset is deprecated and ignored when -Theme, -FilesOnly or -Uninstall is given.`n" "Yellow"
+        }
+        return @{ Action = $requested[0]; ThemeKey = $Theme }
+    }
+
+    # Numbering of the v2.0 installer.
+    if ($Preset -eq 0) { return @{ Action = "Menu"; ThemeKey = "" } }
+    if ($Preset -eq 7) { return @{ Action = "FilesOnly"; ThemeKey = "" } }
+    if ($Preset -eq 8) { return @{ Action = "Uninstall"; ThemeKey = "" } }
+    if ($Preset -ne 1) {
+        Write-Color "[i] -Preset ${Preset}: the layout variants of v2.0 were merged into 'Discord Dark'. Use -Theme Dark or -Theme Black.`n" "Yellow"
+    }
+    return @{ Action = "Install"; ThemeKey = "Dark" }
+}
+
+function Read-MenuChoice {
+    param([string]$TargetProfile)
+
+    Show-Banner
+    Write-Color "TeamSpeak Profile: " "DarkGray" -NoNewline
+    Write-Color "$TargetProfile`n`n" "White"
+    Write-Color "Choose what to do:`n`n" "White"
+
+    $keys = @($Themes.Keys)
+    for ($i = 0; $i -lt $keys.Count; $i++) {
+        $entry = $Themes[$keys[$i]]
+        $numColor = if ($i -eq 0) { "Green" } else { "Cyan" }
+        Write-Color ("  [{0}] " -f ($i + 1)) $numColor -NoNewline
+        Write-Color ("{0,-14}" -f $entry.Name) "White" -NoNewline
+        Write-Color " - $($entry.Tag)`n" "DarkGray"
+    }
+    Write-Color "  [F] " "Cyan" -NoNewline
+    Write-Color ("{0,-14}" -f "Files only") "White" -NoNewline
+    Write-Color " - Copy the extension without changing the active theme`n" "DarkGray"
+    Write-Color "  [U] " "Red" -NoNewline
+    Write-Color ("{0,-14}" -f "Uninstall") "White" -NoNewline
+    Write-Color " - Remove $ExtId and restore the default style`n" "DarkGray"
+    Write-Color "`n  [Q] " "DarkGray" -NoNewline
+    Write-Color "Quit`n`n" "DarkGray"
+
+    $defaultName = $Themes[$keys[0]].Name
+    while ($true) {
+        $choice = Read-Host "Enter option [1-$($keys.Count), F, U or Q] (Enter = 1: $defaultName)"
+        if ([string]::IsNullOrWhiteSpace($choice)) {
+            return @{ Action = "Install"; ThemeKey = $keys[0] }
+        }
+        $choice = $choice.Trim().ToUpperInvariant()
+        if ($choice -eq "Q") { return $null }
+        if ($choice -eq "F") { return @{ Action = "FilesOnly"; ThemeKey = "" } }
+        if ($choice -eq "U") { return @{ Action = "Uninstall"; ThemeKey = "" } }
+        $parsed = 0
+        if ([int]::TryParse($choice, [ref]$parsed) -and $parsed -ge 1 -and $parsed -le $keys.Count) {
+            return @{ Action = "Install"; ThemeKey = $keys[$parsed - 1] }
+        }
+        Write-Color "Invalid selection. Enter a number between 1 and $($keys.Count), F, U or Q.`n" "Red"
+    }
 }
 
 function Find-TeamSpeakProfiles {
@@ -125,27 +202,31 @@ function Select-TargetProfile {
         return $Profiles[0]
     }
 
-    $def = $Profiles | Where-Object { (Split-Path $_ -Leaf) -ieq "Default" } | Select-Object -First 1
-    if ($AllowInteractive) {
-        Write-Color "Multiple TeamSpeak profiles detected:`n" "White"
-        for ($i = 0; $i -lt $Profiles.Count; $i++) {
-            $leaf = Split-Path $Profiles[$i] -Leaf
-            Write-Color ("  [{0}] " -f ($i + 1)) "Cyan" -NoNewline
-            Write-Color "$leaf " "White" -NoNewline
-            Write-Color "($($Profiles[$i]))`n" "DarkGray"
-        }
-        $ans = Read-Host "Select profile [1-$($Profiles.Count)] (Enter = 1)"
-        if ([string]::IsNullOrWhiteSpace($ans)) {
-            return $(if ($def) { $def } else { $Profiles[0] })
-        }
-        $idx = 0
-        if ([int]::TryParse($ans.Trim(), [ref]$idx) -and $idx -ge 1 -and $idx -le $Profiles.Count) {
-            return $Profiles[$idx - 1]
-        }
-        throw "Invalid profile selection: $ans"
+    # Several profiles: prefer "Default", otherwise the first one.
+    $defaultIndex = 0
+    for ($i = 0; $i -lt $Profiles.Count; $i++) {
+        if ((Split-Path $Profiles[$i] -Leaf) -ieq "Default") { $defaultIndex = $i; break }
+    }
+    if (-not $AllowInteractive) {
+        return $Profiles[$defaultIndex]
     }
 
-    return $(if ($def) { $def } else { $Profiles[0] })
+    Write-Color "Multiple TeamSpeak profiles detected:`n" "White"
+    for ($i = 0; $i -lt $Profiles.Count; $i++) {
+        $leaf = Split-Path $Profiles[$i] -Leaf
+        Write-Color ("  [{0}] " -f ($i + 1)) "Cyan" -NoNewline
+        Write-Color "$leaf " "White" -NoNewline
+        Write-Color "($($Profiles[$i]))`n" "DarkGray"
+    }
+    $ans = Read-Host "Select profile [1-$($Profiles.Count)] (Enter = $($defaultIndex + 1))"
+    if ([string]::IsNullOrWhiteSpace($ans)) {
+        return $Profiles[$defaultIndex]
+    }
+    $idx = 0
+    if ([int]::TryParse($ans.Trim(), [ref]$idx) -and $idx -ge 1 -and $idx -le $Profiles.Count) {
+        return $Profiles[$idx - 1]
+    }
+    throw "Invalid profile selection: $ans"
 }
 
 function Find-TeamSpeakExe {
@@ -159,12 +240,15 @@ function Find-TeamSpeakExe {
         } catch {}
     }
 
-    $candidates += @(
-        (Join-Path $env:LOCALAPPDATA "Programs\TeamSpeak\TeamSpeak.exe"),
-        (Join-Path $env:ProgramFiles "TeamSpeak\TeamSpeak.exe")
+    $installRoots = @(
+        @{ Root = $env:LOCALAPPDATA;        Child = "Programs\TeamSpeak\TeamSpeak.exe" },
+        @{ Root = $env:ProgramFiles;        Child = "TeamSpeak\TeamSpeak.exe" },
+        @{ Root = ${env:ProgramFiles(x86)}; Child = "TeamSpeak\TeamSpeak.exe" }
     )
-    if (-not [string]::IsNullOrWhiteSpace(${env:ProgramFiles(x86)})) {
-        $candidates += (Join-Path ${env:ProgramFiles(x86)} "TeamSpeak\TeamSpeak.exe")
+    foreach ($entry in $installRoots) {
+        if (-not [string]::IsNullOrWhiteSpace($entry.Root)) {
+            $candidates += (Join-Path $entry.Root $entry.Child)
+        }
     }
 
     $appPaths = @(
@@ -184,8 +268,9 @@ function Find-TeamSpeakExe {
     return $null
 }
 
-function Ensure-WinSqliteType {
+function Initialize-WinSqlite {
     if ("TSWinSqlite" -as [type]) { return $true }
+    if ([string]::IsNullOrWhiteSpace($env:SystemRoot)) { return $false }
     $winsqlite = Join-Path $env:SystemRoot "System32\winsqlite3.dll"
     if (-not (Test-Path $winsqlite)) { return $false }
 
@@ -194,41 +279,42 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
+// winsqlite3.dll exports are __stdcall; the calling convention only matters in 32-bit PowerShell.
 public static class TSWinSqlite {
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     private static extern int sqlite3_open_v2(byte[] filename, out IntPtr ppDb, int flags, IntPtr zVfs);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_close_v2(IntPtr db);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     private static extern int sqlite3_exec(IntPtr db, byte[] sql, IntPtr cb, IntPtr arg, out IntPtr errMsg);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern void sqlite3_free(IntPtr ptr);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     private static extern int sqlite3_prepare_v2(IntPtr db, byte[] zSql, int nByte, out IntPtr ppStmt, out IntPtr pzTail);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_bind_text(IntPtr pStmt, int idx, byte[] val, int n, IntPtr freeFn);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_step(IntPtr pStmt);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_finalize(IntPtr pStmt);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_changes(IntPtr db);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern IntPtr sqlite3_column_text(IntPtr pStmt, int iCol);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern int sqlite3_column_bytes(IntPtr pStmt, int iCol);
 
-    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.Cdecl)]
+    [DllImport("winsqlite3.dll", CallingConvention = CallingConvention.StdCall)]
     public static extern IntPtr sqlite3_errmsg(IntPtr db);
 
     private static byte[] ToUtf8Z(string s) {
@@ -340,10 +426,15 @@ function Set-JsonProp {
         [string]$Name,
         $Value
     )
-    $Target | Add-Member -MemberType NoteProperty -Name $Name -Value $Value -Force
+    $prop = $Target.PSObject.Properties[$Name]
+    if ($prop) {
+        $prop.Value = $Value        # keeps the property where it is in the document
+    } else {
+        $Target | Add-Member -MemberType NoteProperty -Name $Name -Value $Value
+    }
 }
 
-function Ensure-JsonSubObject {
+function Get-JsonSubObject {
     param(
         [psobject]$Parent,
         [string]$Name
@@ -357,45 +448,95 @@ function Ensure-JsonSubObject {
     return $prop.Value
 }
 
+function ConvertTo-PlainJsonEscapes {
+    # Windows PowerShell writes < > & ' as \u003c \u003e \u0026 \u0027. Turn them back into plain
+    # characters, but leave alone a "\u003c" that is itself preceded by an escaped backslash.
+    param([string]$Json)
+    $evaluator = [System.Text.RegularExpressions.MatchEvaluator] {
+        param($match)
+        $match.Groups[1].Value + [string][char][Convert]::ToInt32($match.Groups[2].Value, 16)
+    }
+    return [regex]::Replace($Json, '(?<!\\)((?:\\\\)*)\\u00(3c|3e|26|27)', $evaluator, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+}
+
+function Get-UpdatedSettingsJson {
+    # Returns the general_settings document with the theme switched to $StyleId.
+    # An empty $StyleId undoes what the installer changed (uninstall).
+    param(
+        [string]$Json,
+        [string]$StyleId
+    )
+    $ownStylePrefix = "$ExtId//"
+
+    if ("System.Text.Json.Nodes.JsonNode" -as [type]) {
+        # PowerShell 7+: edit the document tree directly. ConvertFrom-Json would rewrite date
+        # strings and large numbers that have nothing to do with the theme.
+        $node = [System.Text.Json.Nodes.JsonNode]::Parse($Json)
+        if ($node -isnot [System.Text.Json.Nodes.JsonObject]) {
+            throw "general_settings is not a JSON object."
+        }
+        foreach ($section in @("appearance", "workflow")) {
+            if ($node[$section] -isnot [System.Text.Json.Nodes.JsonObject]) {
+                $node[$section] = [System.Text.Json.Nodes.JsonObject]::new()
+            }
+        }
+        if ([string]::IsNullOrEmpty($StyleId)) {
+            $current = $node["appearance"]["user_style"]
+            if ($null -ne $current -and "$current".StartsWith($ownStylePrefix)) {
+                [void]$node["appearance"].Remove("user_style")
+            }
+            $node["workflow"]["keepActiveItemsInList"] = $true
+        } else {
+            $node["appearance"]["user_style"] = $StyleId
+            # Keep the connected server from showing up twice (rail + bookmarks).
+            $node["workflow"]["keepActiveItemsInList"] = $false
+        }
+        $options = [System.Text.Json.JsonSerializerOptions]::new()
+        $options.Encoder = [System.Text.Encodings.Web.JavaScriptEncoder]::UnsafeRelaxedJsonEscaping
+        return $node.ToJsonString($options)
+    }
+
+    # Windows PowerShell 5.1
+    $obj = $Json | ConvertFrom-Json
+    if ($obj -isnot [pscustomobject]) {
+        throw "general_settings is not a JSON object."
+    }
+    $appearance = Get-JsonSubObject -Parent $obj -Name "appearance"
+    $workflow = Get-JsonSubObject -Parent $obj -Name "workflow"
+    if ([string]::IsNullOrEmpty($StyleId)) {
+        $style = $appearance.PSObject.Properties['user_style']
+        if ($style -and ($style.Value -is [string]) -and $style.Value.StartsWith($ownStylePrefix)) {
+            $appearance.PSObject.Properties.Remove('user_style')
+        }
+        Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $true
+    } else {
+        Set-JsonProp -Target $appearance -Name "user_style" -Value $StyleId
+        # Keep the connected server from showing up twice (rail + bookmarks).
+        Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $false
+    }
+    $text = $obj | ConvertTo-Json -Depth 100 -Compress
+    return (ConvertTo-PlainJsonEscapes -Json $text)
+}
+
 function Update-SettingsDb {
     param(
         [string]$SettingsDbPath,
-        [string]$StyleName
+        [string]$StyleId
     )
     if (-not (Test-Path $SettingsDbPath)) { return $false }
-    if (-not (Ensure-WinSqliteType)) { return $false }
+    if (-not (Initialize-WinSqlite)) { return $false }
 
     [TSWinSqlite]::CheckpointTruncate($SettingsDbPath)
     $raw = [TSWinSqlite]::ReadGeneralSettings($SettingsDbPath)
     if ([string]::IsNullOrWhiteSpace($raw)) { return $false }
 
-    $obj = $raw | ConvertFrom-Json
-    $appearance = Ensure-JsonSubObject -Parent $obj -Name "appearance"
-    $workflow = Ensure-JsonSubObject -Parent $obj -Name "workflow"
-
-    if ([string]::IsNullOrEmpty($StyleName)) {
-        if ($appearance.PSObject.Properties['user_style']) {
-            $appearance.PSObject.Properties.Remove('user_style')
-        }
-        if ($appearance.PSObject.Properties['show_servertree_channel_banners']) {
-            $appearance.PSObject.Properties.Remove('show_servertree_channel_banners')
-        }
-        Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $true
-    } else {
-        # Expose channel banner metadata so all 6 theme presets work without reinstalling
-        Set-JsonProp -Target $appearance -Name "user_style" -Value $StyleName
-        Set-JsonProp -Target $appearance -Name "show_servertree_channel_banners" -Value $true
-        # Prevent active connected server from duplicating in Bookmarks while keeping other saved servers clickable
-        Set-JsonProp -Target $workflow -Name "keepActiveItemsInList" -Value $false
-    }
+    $newJson = Get-UpdatedSettingsJson -Json $raw -StyleId $StyleId
 
     $bakPath = "$SettingsDbPath.bak"
     if (-not (Test-Path $bakPath)) {
         Copy-Item -Path $SettingsDbPath -Destination $bakPath
     }
 
-    $newJson = $obj | ConvertTo-Json -Depth 32 -Compress
-    $newJson = $newJson -replace '\\u003c', '<' -replace '\\u003e', '>' -replace '\\u0026', '&' -replace '\\u0027', "'"
     [TSWinSqlite]::WriteGeneralSettings($SettingsDbPath, $newJson)
     return $true
 }
@@ -407,7 +548,10 @@ function Resolve-ExtensionSource {
         [string]$TempRoot
     )
 
-    if ($ExplicitSource -and (Test-Path (Join-Path $ExplicitSource "package.json"))) {
+    if (-not [string]::IsNullOrWhiteSpace($ExplicitSource)) {
+        if (-not (Test-Path (Join-Path $ExplicitSource "package.json"))) {
+            throw "-SourceDir '$ExplicitSource' does not contain package.json. Point it at the 'extension' folder of the theme."
+        }
         return $ExplicitSource
     }
 
@@ -419,9 +563,6 @@ function Resolve-ExtensionSource {
     }
 
     if (-not $ArchiveUrl) {
-        if ($DefaultRepoSlug -match '<USER>|<REPO>') {
-            throw "Local 'extension' folder not found and GitHub repository slug is not configured."
-        }
         $ArchiveUrl = "https://github.com/$DefaultRepoSlug/archive/refs/heads/main.zip"
     }
 
@@ -434,12 +575,19 @@ function Resolve-ExtensionSource {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     } catch {}
 
-    if ($PSVersionTable.PSVersion.Major -lt 6) {
-        Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zipPath -UseBasicParsing
-    } else {
-        Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zipPath
+    # The progress bar makes Invoke-WebRequest many times slower in Windows PowerShell.
+    $previousProgress = $ProgressPreference
+    $ProgressPreference = "SilentlyContinue"
+    try {
+        if ($PSVersionTable.PSVersion.Major -lt 6) {
+            Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zipPath -UseBasicParsing
+        } else {
+            Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zipPath
+        }
+        Expand-Archive -Path $zipPath -DestinationPath $extractPath -Force
+    } finally {
+        $ProgressPreference = $previousProgress
     }
-    Expand-Archive -Path $zipPath -DestinationPath $extractPath -Force
 
     $pkg = Get-ChildItem -Path $extractPath -Filter "package.json" -Recurse | Where-Object {
         $_.DirectoryName -match 'extension$'
@@ -481,67 +629,46 @@ function Stop-TeamSpeakSafely {
 }
 
 function Invoke-InstallerMain {
-    $activePreset = $Preset
-    if ($Uninstall) {
-        if ($Preset -ne 0 -and $Preset -ne 8) {
-            Write-Color "[i] -Uninstall overrides -Preset $Preset.`n" "Yellow"
-        }
-        $activePreset = 8
-    }
+    Assert-Windows
+    $request = Get-RequestedAction
+    $interactiveMode = ($request.Action -eq "Menu")
 
     $profiles = Find-TeamSpeakProfiles
-    $interactiveMode = ($activePreset -eq 0)
     $targetProfile = Select-TargetProfile -Profiles $profiles -RequestedName $ProfileName -AllowInteractive:$interactiveMode
     $extTargetDir = Join-Path $targetProfile "extensions\$ExtId"
     $settingsDb = Join-Path $targetProfile "settings.db"
 
     if ($interactiveMode) {
-        Show-Banner
-        Write-Color "TeamSpeak Profile: " "DarkGray" -NoNewline
-        Write-Color "$targetProfile`n`n" "White"
-        Write-Color "Choose a Discord Classic Dark preset:`n`n" "White"
-
-        foreach ($k in $Presets.Keys) {
-            $p = $Presets[$k]
-            $numColor = if ($k -eq "4") { "Green" } elseif ($k -eq "8") { "Red" } else { "Cyan" }
-            Write-Color ("  [{0}] " -f $k) $numColor -NoNewline
-            Write-Color ("{0,-24}" -f $p.Name) "White" -NoNewline
-            Write-Color " - $($p.Tag)`n" "DarkGray"
-        }
-        Write-Color "`n  [Q] " "DarkGray" -NoNewline
-        Write-Color "Quit`n`n" "DarkGray"
-
-        while ($true) {
-            $choice = Read-Host "Enter option [1-8] (Enter = 4: Discord Rail + Banners)"
-            if ([string]::IsNullOrWhiteSpace($choice)) {
-                $activePreset = 4
-                break
-            }
-            if ($choice.Trim().ToUpper() -eq "Q") {
-                Write-Color "`nCancelled by user.`n" "Yellow"
-                return
-            }
-            $parsed = 0
-            if ([int]::TryParse($choice.Trim(), [ref]$parsed) -and $Presets.Contains("$parsed")) {
-                $activePreset = $parsed
-                break
-            }
-            Write-Color "Invalid selection. Enter a number between 1 and 8, or Q.`n" "Red"
+        $request = Read-MenuChoice -TargetProfile $targetProfile
+        if (-not $request) {
+            Write-Color "`nCancelled by user.`n" "Yellow"
+            return
         }
         Write-Host ""
     }
 
-    $selected = $Presets["$activePreset"]
-    Write-Color "Selected preset: " "White" -NoNewline
-    Write-Color "$($selected.Name)`n" "Cyan"
+    $action = $request.Action
+    $selected = $null
+    $label = "Uninstall theme"
+    if ($action -eq "Install") {
+        $selected = $Themes[$request.ThemeKey]
+        $label = $selected.Name
+    } elseif ($action -eq "FilesOnly") {
+        $label = "Install files only"
+    }
+    Write-Color "Selected: " "White" -NoNewline
+    Write-Color "$label`n" "Cyan"
 
     $tsExePath = Find-TeamSpeakExe
-    $tempRoot = Join-Path $env:TEMP ("ts6-discord-install-" + [guid]::NewGuid().ToString("N"))
+    $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("ts6-discord-install-" + [guid]::NewGuid().ToString("N"))
 
     try {
         $srcDir = $null
-        if ($activePreset -ne 8) {
+        if ($action -ne "Uninstall") {
             $srcDir = Resolve-ExtensionSource -ExplicitSource $SourceDir -ArchiveUrl $RepoArchiveUrl -TempRoot $tempRoot
+            if ($selected -and -not (Test-Path (Join-Path $srcDir $selected.File))) {
+                throw "The theme package in '$srcDir' does not contain $($selected.File)."
+            }
         }
 
         $tsRunning = @(Get-Process -Name "TeamSpeak" -ErrorAction SilentlyContinue)
@@ -560,11 +687,11 @@ function Invoke-InstallerMain {
         if ($shouldRestart) {
             Write-Color "-> Closing TeamSpeak 6 cleanly...`n" "DarkGray"
             Stop-TeamSpeakSafely
-        } elseif ($tsRunning.Count -gt 0 -and $activePreset -ne 7) {
+        } elseif ($tsRunning.Count -gt 0 -and $action -ne "FilesOnly") {
             Write-Color "   [!] TeamSpeak 6 is still running - restart it manually (or pass -AutoRestart) after updating settings.db.`n" "Yellow"
         }
 
-        if ($activePreset -eq 8) {
+        if ($action -eq "Uninstall") {
             if (Test-Path $extTargetDir) {
                 Remove-Item -Path $extTargetDir -Recurse -Force
                 Write-Color "[OK] Removed extension directory: $extTargetDir`n" "Green"
@@ -573,7 +700,7 @@ function Invoke-InstallerMain {
             }
             if (Test-Path $settingsDb) {
                 try {
-                    if (Update-SettingsDb -SettingsDbPath $settingsDb -StyleName "") {
+                    if (Update-SettingsDb -SettingsDbPath $settingsDb -StyleId "") {
                         Write-Color "[OK] Restored default theme settings in settings.db`n" "Green"
                     }
                 } catch {
@@ -586,19 +713,19 @@ function Invoke-InstallerMain {
                 Remove-Item -Path $extTargetDir -Recurse -Force
             }
             Copy-Item -Path $srcDir -Destination $extTargetDir -Recurse -Force
-            Write-Color "[OK] Installed all 6 theme presets to: $extTargetDir`n" "Green"
+            Write-Color "[OK] Installed the theme files to: $extTargetDir`n" "Green"
 
-            if ($activePreset -ge 1 -and $activePreset -le 6) {
+            if ($action -eq "Install") {
                 $styleName = $selected.Name
                 $styleId = "$ExtId//$styleName"
                 $dbOk = $false
                 try {
-                    $dbOk = Update-SettingsDb -SettingsDbPath $settingsDb -StyleName $styleId
+                    $dbOk = Update-SettingsDb -SettingsDbPath $settingsDb -StyleId $styleId
                 } catch {
                     Write-Color "   [!] Could not update settings.db automatically: $($_.Exception.Message)`n" "Yellow"
                 }
                 if ($dbOk) {
-                    Write-Color "[OK] Activated '$styleName' and configured banners/rail in settings.db (backup: settings.db.bak)`n" "Green"
+                    Write-Color "[OK] Activated '$styleName' in settings.db (backup: settings.db.bak)`n" "Green"
                 } else {
                     Write-Color "[i] Open TeamSpeak 6 -> Settings -> Appearance -> Theme and select '$styleName'`n" "Yellow"
                 }
@@ -630,10 +757,11 @@ function Invoke-InstallerMain {
         }
 
         Write-Color "`nDone! " "Green"
-        if ($activePreset -eq 8) {
+        if ($action -eq "Uninstall") {
             Write-Color "Discord Classic Dark theme has been uninstalled.`n" "Gray"
         } else {
-            Write-Color "You can switch all 6 variants anytime in TeamSpeak 6: Settings -> Appearance -> Theme.`n" "Gray"
+            $names = ($Themes.Values | ForEach-Object { $_.Name }) -join " and "
+            Write-Color "Switch between $names anytime in TeamSpeak 6: Settings -> Appearance -> Theme.`n" "Gray"
         }
     } finally {
         if (Test-Path $tempRoot) {

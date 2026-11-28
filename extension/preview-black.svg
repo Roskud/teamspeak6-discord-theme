@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Window / Titlebar -->
+  <rect width="1024" height="768" fill="#000000"/>
+  <rect x="0" y="0" width="1024" height="24" fill="#000000"/>
+  <text x="12" y="16" fill="#7c8087" font-size="11" font-weight="800" letter-spacing="0.8">DISCORD</text>
+  <rect x="944" y="11" width="10" height="2" fill="#979ba1"/>
+  <rect x="968" y="6" width="10" height="10" fill="none" stroke="#979ba1" stroke-width="1.5"/>
+  <path d="M992 6 L1002 16 M1002 6 L992 16" stroke="#979ba1" stroke-width="1.5"/>
+
+  <!-- Far Left Guild Rail -->
+  <rect x="0" y="24" width="72" height="744" fill="#000000"/>
+  <rect x="12" y="34" width="48" height="48" rx="16" fill="#5865f2"/>
+  <path transform="translate(22 44) scale(1.1667)" fill="#ffffff" d="M19.73 4.87a18.2 18.2 0 0 0-4.6-1.44c-.21.4-.4.8-.58 1.21-1.69-.25-3.4-.25-5.1 0-.18-.41-.37-.82-.59-1.2-1.6.27-3.14.75-4.6 1.43A19.04 19.04 0 0 0 .96 17.7a18.43 18.43 0 0 0 5.63 2.87c.46-.62.86-1.28 1.2-1.98-.65-.25-1.29-.55-1.9-.92.17-.12.32-.24.47-.37 3.58 1.7 7.7 1.7 11.28 0l.46.37c-.6.36-1.25.67-1.9.92.35.7.75 1.35 1.2 1.98 2.03-.63 3.94-1.6 5.64-2.87.47-4.87-.78-9.09-3.3-12.83ZM8.3 15.12c-1.1 0-2-1.02-2-2.27 0-1.24.88-2.26 2-2.26s2.02 1.02 2 2.26c0 1.25-.89 2.27-2 2.27Zm7.4 0c-1.1 0-2-1.02-2-2.27 0-1.24.88-2.26 2-2.26s2.02 1.02 2 2.26c0 1.25-.88 2.27-2 2.27Z"/>
+  <rect x="20" y="92" width="32" height="2" rx="1" fill="#1e1e22"/>
+  <rect x="0" y="108" width="4" height="40" rx="2" fill="#e4e6e9"/>
+  <rect x="12" y="104" width="48" height="48" rx="16" fill="#1e1e22"/>
+  <circle cx="36" cy="128" r="14" fill="#3ba55c"/>
+  <circle cx="36" cy="184" r="24" fill="#16161a"/>
+  <circle cx="36" cy="242" r="24" fill="#16161a"/>
+  <circle cx="36" cy="300" r="24" fill="#16161a"/>
+
+  <!-- Channel Sidebar -->
+  <rect x="72" y="24" width="240" height="744" fill="#09090b"/>
+  <rect x="72" y="24" width="240" height="48" fill="#09090b"/>
+  <line x1="72" y1="72" x2="312" y2="72" stroke="#202024" stroke-width="1"/>
+  <text x="88" y="54" fill="#e4e6e9" font-size="15" font-weight="700">Server</text>
+
+  <!-- Category & Channels -->
+  <text x="86" y="96" fill="#7c8087" font-size="11" font-weight="700">GENERAL</text>
+  <rect x="80" y="106" width="224" height="32" rx="4" fill="#1a1a1e"/>
+  <text x="94" y="127" fill="#e4e6e9" font-size="14" font-weight="600"># general</text>
+  <text x="94" y="160" fill="#7c8087" font-size="14"># media</text>
+  <text x="86" y="196" fill="#7c8087" font-size="11" font-weight="700">VOICE CHANNELS</text>
+  <text x="94" y="222" fill="#b6b9be" font-size="14">Voice #1</text>
+
+  <!-- Voice Users with green ring -->
+  <circle cx="112" cy="252" r="12" fill="#5865f2" stroke="#43b581" stroke-width="2"/>
+  <text x="132" y="256" fill="#e4e6e9" font-size="13" font-weight="500">Roskud</text>
+  <circle cx="112" cy="284" r="12" fill="#747f8d"/>
+  <text x="132" y="288" fill="#7c8087" font-size="13">Player</text>
+
+  <!-- User Dock -->
+  <rect x="72" y="716" width="240" height="52" fill="#050506"/>
+  <circle cx="96" cy="742" r="16" fill="#5865f2"/>
+  <circle cx="107" cy="753" r="5" fill="#3ba55c" stroke="#050506" stroke-width="2"/>
+  <text x="120" y="739" fill="#e4e6e9" font-size="13" font-weight="700">Roskud</text>
+  <text x="120" y="754" fill="#979ba1" font-size="11">Online</text>
+  <path transform="translate(216 732) scale(0.8333)" fill="#979ba1" d="M12 2a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4Z M17 12a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.07A7 7 0 0 1 5 12a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z"/>
+  <path transform="translate(248 732) scale(0.8333)" fill="#979ba1" d="M12 2.003a9 9 0 0 0-9 9v7c0 1.654 1.346 3 3 3h2a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 0 1 14 0v2h-3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2c1.654 0 3-1.346 3-3v-7a9 9 0 0 0-9-9Z"/>
+  <path transform="translate(280 732) scale(0.8333)" fill="#979ba1" fill-rule="evenodd" d="M19.738 10H22V14H19.739C19.498 14.931 19.1 15.798 18.565 16.564L20 18L18 20L16.565 18.564C15.797 19.099 14.932 19.498 14 19.738V22H10V19.738C9.069 19.498 8.203 19.099 7.436 18.564L6 20L4 18L5.436 16.564C4.901 15.799 4.502 14.932 4.262 14H2V10H4.262C4.502 9.068 4.9 8.202 5.436 7.436L4 6L6 4L7.436 5.436C8.202 4.9 9.068 4.502 10 4.262V2H14V4.261C14.932 4.502 15.797 4.9 16.565 5.435L18 3.999L20 5.999L18.564 7.436C19.099 8.202 19.498 9.069 19.738 10ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"/>
+
+  <!-- Main Chat Area -->
+  <rect x="312" y="24" width="712" height="744" fill="#0d0d0f"/>
+  <rect x="312" y="24" width="712" height="48" fill="#0d0d0f"/>
+  <line x1="312" y1="72" x2="1024" y2="72" stroke="#1c1c20" stroke-width="1"/>
+  <text x="332" y="54" fill="#e4e6e9" font-size="16" font-weight="700"># general</text>
+
+  <!-- Flat Discord Chat Messages (no bubbles) -->
+  <circle cx="348" cy="112" r="20" fill="#5865f2"/>
+  <text x="380" y="106" fill="#e4e6e9" font-size="14" font-weight="600">Roskud</text>
+  <text x="438" y="106" fill="#676b72" font-size="11">Today at 22:30</text>
+  <text x="380" y="126" fill="#b6b9be" font-size="14">Discord Classic Dark theme for TeamSpeak 6</text>
+
+  <circle cx="348" cy="176" r="20" fill="#3ba55c"/>
+  <text x="380" y="170" fill="#e4e6e9" font-size="14" font-weight="600">Friend</text>
+  <text x="432" y="170" fill="#676b72" font-size="11">Today at 22:31</text>
+  <text x="380" y="190" fill="#b6b9be" font-size="14">Looks 1:1 like Discord!</text>
+
+  <!-- Chat Input -->
+  <rect x="328" y="704" width="680" height="44" rx="8" fill="#1a1a1e"/>
+  <path transform="translate(340 714) scale(1.0)" fill="#979ba1" d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM17 13H13V17H11V13H7V11H11V7H13V11H17V13Z"/>
+  <path transform="translate(972 714) scale(1.0)" fill="#979ba1" d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM15.5 8C16.33 8 17 8.67 17 9.5C17 10.33 16.33 11 15.5 11C14.67 11 14 10.33 14 9.5C14 8.67 14.67 8 15.5 8ZM8.5 8C9.33 8 10 8.67 10 9.5C10 10.33 9.33 11 8.5 11C7.67 11 7 10.33 7 9.5C7 8.67 7.67 8 8.5 8ZM12 17.5C9.67 17.5 7.69 16.04 6.89 14H17.11C16.31 16.04 14.33 17.5 12 17.5Z"/>
+  <text x="374" y="731" fill="#676b72" font-size="14">Message #general</text>
+</svg>

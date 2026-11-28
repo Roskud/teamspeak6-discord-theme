@@ -1,0 +1,525 @@
+/* ==========================================================================
+   Voice / Video Grid (Discord Stage) & Context Menus, Modals, Badges
+   ========================================================================== */
+.video-stream:not(.is-fullscreen) {
+  background-color: var(--dc-bg-stage) !important;
+  border: 2px solid transparent !important;
+  border-radius: 8px !important;
+  outline: none !important;
+}
+.video-stream:not(.is-fullscreen).show-outline,
+.video-stream:not(.is-fullscreen):not(.setup-stream__preview).active {
+  border-color: var(--dc-green-ring) !important;
+  box-shadow: inset 0 0 0 1px var(--dc-green-ring) !important;
+}
+.video-stream:not(.is-fullscreen):not(.setup-stream__preview):hover {
+  border-color: var(--dc-control) !important;
+}
+
+.tsv-badge-count {
+  background: var(--dc-red) !important;
+  color: var(--dc-white) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  padding: 0 4px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+  text-align: center !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+.ts-server-tree-wrapper ::-webkit-scrollbar {
+  width: 4px !important;
+}
+.ts-server-tree-wrapper ::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+::-webkit-scrollbar-track {
+  background: var(--dc-scrollbar-track) !important;
+  border-radius: 4px !important;
+}
+::-webkit-scrollbar-thumb,
+.ts-chunk-scroll-track__thumb {
+  background: var(--dc-scrollbar-thumb) !important;
+  border-radius: 4px !important;
+}
+
+.tsv-context-menu,
+.ts-context-menu,
+.ts-false-context-menu,
+.ts-presence-menu {
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28) !important;
+}
+.ts-presence-menu {
+  min-width: 240px !important;
+  width: max(240px, 100%) !important;
+  padding: 4px !important;
+}
+.ts-context-menu::before,
+.ts-false-context-menu::before {
+  display: none !important;
+}
+.ts-context-menu-sub::after {
+  border-color: var(--dc-interactive-normal) !important;
+}
+.ts-context-menu .tsv-item:hover .ts-context-menu-sub::after,
+.ts-false-context-menu .tsv-item:hover .ts-context-menu-sub::after {
+  border-color: var(--dc-white) !important;
+}
+.tsv-context-menu .tsv-item:hover .tsv-item-highlight,
+.tsv-context-menu .tsv-item.tsv-selected .tsv-item-highlight,
+.tsv-context-menu .tsv-item.focused .tsv-item-highlight,
+.ts-context-menu .tsv-item:hover .tsv-item-highlight,
+.ts-context-menu .tsv-item.tsv-selected .tsv-item-highlight,
+.ts-context-menu .tsv-item.focused .tsv-item-highlight,
+.ts-false-context-menu .tsv-item:hover .tsv-item-highlight,
+.ts-false-context-menu .tsv-item.tsv-selected .tsv-item-highlight,
+.ts-false-context-menu .tsv-item.focused .tsv-item-highlight,
+.ts-presence-menu .tsv-item:hover .tsv-item-highlight,
+.ts-presence-menu .tsv-item.tsv-selected .tsv-item-highlight,
+.ts-presence-menu .tsv-item.focused .tsv-item-highlight {
+  background: var(--dc-blurple) !important;
+  border-radius: 2px !important;
+}
+.ts-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover .tsv-item-highlight,
+.ts-false-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover .tsv-item-highlight {
+  background: var(--dc-red) !important;
+}
+.ts-context-menu .ts-context-menu-action:hover,
+.ts-false-context-menu .ts-context-menu-action:hover {
+  background: var(--dc-blurple) !important;
+  color: var(--dc-white) !important;
+}
+.tsv-context-menu .tsv-item:hover .tsv-item-text,
+.tsv-context-menu .tsv-item.tsv-selected .tsv-item-text,
+.tsv-context-menu .tsv-item.focused .tsv-item-text,
+.ts-context-menu .tsv-item:hover .tsv-item-text,
+.ts-context-menu .tsv-item.tsv-selected .tsv-item-text,
+.ts-context-menu .tsv-item.focused .tsv-item-text,
+.ts-false-context-menu .tsv-item:hover .tsv-item-text,
+.ts-false-context-menu .tsv-item.tsv-selected .tsv-item-text,
+.ts-false-context-menu .tsv-item.focused .tsv-item-text,
+.ts-presence-menu .tsv-item:hover .tsv-item-text,
+.ts-presence-menu .tsv-item.tsv-selected .tsv-item-text,
+.ts-presence-menu .tsv-item.focused .tsv-item-text,
+.ts-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover,
+.ts-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover .tsv-item-text,
+.ts-false-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover,
+.ts-false-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover .tsv-item-text {
+  color: var(--dc-white) !important;
+}
+.tsv-context-menu .tsv-item:hover,
+.tsv-context-menu .tsv-item.tsv-selected,
+.tsv-context-menu .tsv-item.focused,
+.ts-context-menu .tsv-item:hover,
+.ts-context-menu .tsv-item.tsv-selected,
+.ts-context-menu .tsv-item.focused,
+.ts-false-context-menu .tsv-item:hover,
+.ts-false-context-menu .tsv-item.tsv-selected,
+.ts-false-context-menu .tsv-item.focused,
+.ts-presence-menu .tsv-item:hover,
+.ts-presence-menu .tsv-item.tsv-selected,
+.ts-presence-menu .tsv-item.focused,
+.ts-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover,
+.ts-false-context-menu .tsv-item.tsv-is-destructive:not(.tsv-is-disabled):hover {
+  --tsv-icon-base: var(--dc-white) !important;
+  --tsv-icon-tint: var(--dc-white) !important;
+}
+
+/* Tooltips, Popovers, Connection Status Popup */
+.v-popper__popper .v-popper__inner,
+.tooltip .tooltip-inner {
+  background: var(--dc-bg-floating) !important;
+  color: var(--dc-text-normal) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+.v-popper__popper .v-popper__arrow-outer,
+.tooltip .tooltip-arrow {
+  border-color: var(--dc-bg-floating) !important;
+}
+.ts-connection-info-property {
+  background: var(--dc-bg-tertiary) !important;
+  border-color: var(--dc-border) !important;
+}
+
+/* Emoji & GIF Picker Popup: strip harsh blurple outer highlight box -> clean Discord floating card */
+.ts-chat-input-emoji-picker,
+.ts-chat-input-container.focus .ts-chat-input-emoji-picker,
+.ts-chat-input-container:hover .ts-chat-input-emoji-picker,
+.ts-chat-input-container.ignoreHover .ts-chat-input-emoji-picker {
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-divider) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  bottom: calc(100% + 8px) !important;
+  right: 0 !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-tabs {
+  background: var(--dc-bg-tertiary) !important;
+  border-bottom: 1px solid var(--dc-border) !important;
+  padding: 4px 8px !important;
+  gap: 4px !important;
+  align-items: center !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-tabs .ts-chat-input-tab {
+  background: transparent !important;
+  color: var(--dc-channels-default) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  height: 28px !important;
+  min-width: 34px !important;
+  width: auto !important;
+  padding: 0 8px !important;
+  cursor: pointer !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-tabs .ts-chat-input-tab.active {
+  background: var(--dc-raised-2) !important;
+  color: var(--dc-header-primary) !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-top-bar,
+.ts-chat-input-top-bar .ts-text-input-box,
+.ts-chat-input-top-bar .ts-text-input-box-inner,
+.ts-chat-input-top-bar .ts-input-wrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-top-bar .ts-text-input-box-inner .ts-input,
+.ts-chat-input-emoji-picker .ts-chat-input-top-bar .ts-text-input-box-inner .ts-input:not([disabled]):hover,
+.ts-chat-input-top-bar .ts-text-input-box-inner .ts-input,
+.ts-chat-input-top-bar .ts-text-input-box-inner .ts-input:not([disabled]):hover {
+  background: var(--dc-bg-tertiary) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 6px !important;
+  color: var(--dc-text-normal) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.ts-chat-input-emoji-picker .ts-chat-input-top-bar .ts-text-input-box-inner .ts-input:not([disabled]):focus,
+.ts-chat-input-top-bar .ts-text-input-box-inner .ts-input:not([disabled]):focus {
+  border-color: var(--dc-blurple-75) !important;
+  outline: none !important;
+}
+.ts-giphy-item-grid .ts-giphy-item {
+  background: var(--dc-bg-tertiary) !important;
+  border-radius: 6px !important;
+}
+.ts-emoji-picker .ts-emoji-picker-anchors .ts-emoji-picker-anchor {
+  color: var(--dc-channels-default) !important;
+}
+.ts-emoji-picker .ts-emoji-picker-anchors .ts-emoji-picker-anchor:hover,
+.ts-emoji-picker .ts-emoji-picker-anchors .ts-emoji-picker-anchor.ts-emoji-picker-anchor-selected {
+  border-bottom-color: var(--dc-blurple) !important;
+  color: var(--dc-header-primary) !important;
+}
+.ts-emoji-picker .ts-emoji-picker-sticky-header {
+  background: var(--dc-bg-tertiary) !important;
+  color: var(--dc-channels-default) !important;
+}
+.ts-emoji-picker .ts-emoji-picker-emoji.ts-emoji-active::before {
+  border-color: var(--dc-blurple) !important;
+  background-color: var(--dc-bg-secondary) !important;
+}
+
+/* Right-Pane User / Client Profile Card: Large 84px Discord Circular Avatar & Taller Banner */
+.tsv-activity-detail .tsv-view-banner:has(.tsv-detail-info-topic),
+.tsv-activity-detail .tsv-view-banner:has(.tsv-detail-info-avatar-banner),
+.tsv-activity-detail .tsv-client-banner,
+.tsv-activity-detail .tsv-user-details-card,
+.tsv-activity-detail .tsv-user-details-card .tsv-view-banner {
+  --tsv-icon-size-xlarge: 84px !important;
+  --tsv-icon-scale: 1 !important;
+  min-height: 124px !important;
+  height: auto !important;
+  padding: 18px 20px !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.tsv-activity-detail .tsv-client-banner .tsv-client-avatar-banner,
+.tsv-activity-detail .tsv-client-banner .tsv-server-info-default-banner,
+.tsv-activity-detail .tsv-detail-info-avatar-banner {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 124px !important;
+  z-index: 0 !important;
+}
+.tsv-activity-detail .tsv-client-banner .tsv-detail-info-topic,
+.tsv-activity-detail .tsv-user-details-card .tsv-detail-info-topic,
+.tsv-activity-detail .tsv-detail-info-topic:has(.tsv-avatar-container) {
+  --tsv-icon-size-xlarge: 84px !important;
+  --tsv-icon-scale: 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1 !important;
+  padding: 0 !important;
+  gap: 16px !important;
+  width: 100% !important;
+  max-height: none !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+.tsv-activity-detail :where(.tsv-client-banner, .tsv-user-details-card) .tsv-detail-info-topic .tsv-detail-info-topic-image.tsv-icon-xlarge {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  flex: 0 0 84px !important;
+  border-radius: 50% !important;
+  margin-right: 0 !important;
+  box-shadow: 0 0 0 4px var(--dc-bg-tertiary), 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container.tsv-detail-info-topic-image {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  flex: 0 0 84px !important;
+  border-radius: 50% !important;
+  margin-right: 0 !important;
+  position: relative !important;
+}
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container .tsv-icon-stack.tsv-icon-xlarge {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  flex: 0 0 84px !important;
+  border-radius: 50% !important;
+  margin-right: 0 !important;
+  box-shadow: 0 0 0 4px var(--dc-bg-tertiary), 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+.tsv-activity-detail :where(.tsv-client-banner, .tsv-user-details-card) .tsv-detail-info-topic .tsv-icon-stack.tsv-icon-xlarge .tsv-item-icon-stack,
+.tsv-activity-detail :where(.tsv-client-banner, .tsv-user-details-card) .tsv-detail-info-topic .tsv-icon-stack.tsv-icon-xlarge .tsv-avatar,
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container .tsv-icon-stack.tsv-icon-xlarge .tsv-item-icon-stack,
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container .tsv-icon-stack.tsv-icon-xlarge .tsv-avatar {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  position: relative !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  background: var(--dc-raised-2) !important;
+}
+.tsv-activity-detail :where(.tsv-client-banner, .tsv-user-details-card) .tsv-detail-info-topic .tsv-icon-stack.tsv-icon-xlarge .tsv-avatar > *,
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container .tsv-icon-stack.tsv-icon-xlarge .tsv-avatar > * {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  max-width: 84px !important;
+  max-height: 84px !important;
+  margin: auto !important;
+  padding: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.tsv-activity-detail :where(.tsv-client-banner, .tsv-user-details-card) .tsv-detail-info-topic .tsv-icon-stack.tsv-icon-xlarge:has(.tsv-avatar) .tsv-item-icon-stack > :not(.tsv-avatar),
+.tsv-activity-detail .tsv-detail-info-topic .tsv-avatar-container .tsv-icon-stack.tsv-icon-xlarge:has(.tsv-avatar) .tsv-item-icon-stack > :not(.tsv-avatar),
+.tsv-activity-detail .tsv-detail-info-topic svg.tsv-icon-client-detailed,
+.tsv-activity-detail .tsv-detail-info-topic svg.tsv-icon-client-detailed-talking {
+  display: none !important;
+}
+.tsv-activity-detail .tsv-detail-info-topic .tsv-server-info-topic-banner {
+  background: var(--dc-scrim) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+}
+
+.tsv-button-filled,
+.tsv-button-hero,
+.server-hosting-action {
+  background: var(--dc-blurple) !important;
+  border-radius: 3px !important;
+  border: none !important;
+  color: var(--dc-white) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.tsv-button-filled:hover,
+.tsv-button-hero:hover,
+.server-hosting-action:hover {
+  background: var(--dc-blurple-hover) !important;
+}
+.tsv-button-filled.tsv-is-destructive {
+  background: var(--dc-red) !important;
+}
+.tsv-button-filled.tsv-is-destructive:hover {
+  background: var(--dc-red-hover) !important;
+}
+
+.ts-checkbox .ts-checkbox-background {
+  background: var(--dc-bg-tertiary) !important;
+  border: 1px solid var(--dc-control-border) !important;
+  border-radius: 4px !important;
+}
+.ts-checkbox .ts-checkbox-background.checked {
+  background: var(--dc-blurple) !important;
+  border-color: var(--dc-blurple) !important;
+}
+.ts-toggle {
+  border-radius: 14px !important;
+  border: none !important;
+}
+.ts-toggle:not(.checked) {
+  background: var(--dc-toggle-off) !important;
+}
+.ts-toggle.checked {
+  background: var(--dc-green) !important;
+  border-color: var(--dc-green) !important;
+}
+.ts-toggle-inner {
+  background: transparent !important;
+}
+.ts-toggle-inner::after,
+.ts-toggle-inner.checked::after {
+  background: var(--dc-white) !important;
+}
+
+/* Settings Categories, About Icon & Update Progress Bar */
+.tsv-modal-overlay .tsv-modal-container {
+  background: var(--dc-bg-primary) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 0 0 1px var(--dc-modal-ring), 0 2px 10px 0 rgba(0, 0, 0, 0.2) !important;
+}
+.tsv-settings-categories.not-in-sidebar {
+  background: var(--dc-bg-secondary) !important;
+}
+.tsv-settings-categories.not-in-sidebar .tsv-item.tsv-selected {
+  background: transparent !important;
+  color: var(--dc-header-primary) !important;
+  --tsv-icon-base: var(--dc-header-primary) !important;
+  --tsv-icon-fill: var(--dc-header-primary) !important;
+  --tsv-icon-stroke: var(--dc-header-primary) !important;
+  --tsv-icon-tint: var(--dc-header-primary) !important;
+}
+.tsv-settings-categories.not-in-sidebar .tsv-item.tsv-selected > .tsv-item-highlight {
+  background: var(--dc-overlay-60) !important;
+  border-radius: 4px !important;
+}
+.tsv-settings-categories.not-in-sidebar .tsv-item.tsv-selected > .tsv-item-highlight::after {
+  display: none !important;
+}
+.ts-notification-progress-container .ts-notification-progress-bar {
+  background: var(--dc-blurple) !important;
+}
+.ts-about-settings-header-icon-container::before {
+  background: var(--dc-bg-tertiary) !important;
+  border-radius: 16px !important;
+}
+.tsv-activity-detail .tsv-search-input::placeholder {
+  color: var(--dc-text-muted) !important;
+  font-size: 14px !important;
+}
+.tsv-activity-detail .ts-card {
+  background: var(--dc-bg-secondary-alt) !important;
+  border: 1px solid var(--dc-border) !important;
+}
+
+/* Home / Discovery Cards: strip TS hex backgrounds & heavy neon bottom borders -> crisp Discord cards */
+.ts-discovery-card {
+  background: var(--dc-bg-secondary-alt) !important;
+  border-radius: 8px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+.ts-discovery-card:hover {
+  background: var(--dc-bg-card-hover) !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3) !important;
+}
+.ts-discovery-card .ts-discovery-header.ts-default-background {
+  background: linear-gradient(135deg, var(--dc-bg-tertiary) 0%, var(--dc-bg-secondary) 100%) !important;
+}
+.ts-discovery-card .ts-discovery-header.ts-default-background::before {
+  display: none !important;
+}
+.ts-discovery-card-border::after {
+  border: 1px solid var(--dc-border-strong) !important;
+  border-radius: 8px !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+.ts-discovery-card-border.already-joined::after {
+  border-color: var(--dc-green) !important;
+}
+.ts-discovery-card.ts-discovery-card--sticky {
+  background: var(--dc-bg-secondary-alt) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+}
+
+/* Discord Keycap Hotkeys & Tactile Outlined Buttons */
+.ts-keybinds-hotkeys-key {
+  background: var(--dc-keycap) !important;
+  border: 1px solid var(--dc-keycap-edge) !important;
+  box-shadow: inset 0 -2px 0 var(--dc-keycap-edge) !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-family: var(--tsv-font-family-monospace) !important;
+  font-size: 12px !important;
+  color: var(--dc-text-normal) !important;
+}
+.tsv-button-outlined {
+  border-radius: 3px !important;
+  border: 1px solid var(--dc-control) !important;
+  color: var(--dc-text-normal) !important;
+  background: transparent !important;
+}
+.tsv-button-outlined:hover:not(.disabled) {
+  background: var(--dc-overlay-25) !important;
+  border-color: var(--dc-control-border) !important;
+  color: var(--dc-header-primary) !important;
+  --tsv-icon-base: var(--dc-header-primary) !important;
+  --tsv-icon-tint: var(--dc-header-primary) !important;
+}
+
+/* Floating Multiselect Dropdowns, Pinned Messages Bar & Slider Track */
+.multiselect__content-wrapper {
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-border-strong) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+.tsv-pinned-message-overlay .ts-notification {
+  background: var(--dc-bg-secondary) !important;
+  border: 1px solid var(--dc-divider) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+.tsv-pinned-message-title {
+  color: var(--dc-header-primary) !important;
+}
+.ts-slider .ts-slider-track-fill {
+  background: var(--dc-control) !important;
+}
+
+/* Scoped keyboard focus indicators without harsh cyan rings around inputs or toggles */
+:where(button, .tsv-button, .tsv-tool-button, a, [role="button"]):focus-visible {
+  outline: 2px solid var(--dc-blurple) !important;
+  outline-offset: 1px !important;
+}
+:where(.ts-input, input, textarea, .cm-editor, .cm-content, .ts-toggle, .v-popper__popper, .ts-server-tree-item-leaf, .tsv-footer .tsv-item):focus-visible {
+  outline: none !important;
+}

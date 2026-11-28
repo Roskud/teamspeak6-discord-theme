@@ -1,0 +1,855 @@
+/* ==========================================================================
+   Discord Custom Monochrome Vector Icons (replaces 3D TS cubes & audio icons)
+   ========================================================================== */
+
+/* Channel tree icons: swap default 3D TS cubes for Discord Speaker / Lock (outer stack only; channelMask creates an empty .tsv-avatar!) */
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel {
+  --tsv-icon-size: 20px !important;
+  --tsv-icon-scale: 1 !important;
+  position: relative !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  flex: 0 0 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  margin: 0 6px 0 0 !important;
+  padding: 0 !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel .tsv-item-icon-stack,
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel .tsv-item-icon-stack > .tsv-avatar {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: hidden !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel .tsv-item-icon-stack > .tsv-avatar > *,
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel .tsv-item-icon-stack > .tsv-avatar img {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  margin: auto !important;
+  padding: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  object-fit: contain !important;
+  border-radius: 4px !important;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *)) svg {
+  opacity: 0 !important;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 17px;
+  height: 17px;
+  background-color: var(--dc-channels-default);
+  -webkit-mask-image: url("icons/discord-voice.svg");
+  mask-image: url("icons/discord-voice.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer).has-password .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *))::after {
+  -webkit-mask-image: url("icons/discord-voice-locked.svg");
+  mask-image: url("icons/discord-voice-locked.svg");
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer):hover .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *))::after {
+  background-color: var(--dc-text-normal);
+}
+
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-selected .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *))::after,
+.ts-server-tree-item-leaf.channel:not(.spacer).tsv-active .tsv-icon-stack.tsv-server-tree-icon.channel:not(:has(.tsv-avatar > *))::after {
+  background-color: var(--dc-header-primary);
+}
+
+/* Custom server channel icons: hide the 3D silver cube behind custom CS2/Dota icons and surface crisp lock badge if passworded */
+.ts-server-tree-item-leaf.channel:not(.spacer) .tsv-icon-stack.tsv-server-tree-icon.channel:has(.tsv-avatar > *) svg[name^="channel-"] {
+  opacity: 0 !important;
+}
+.ts-server-tree-item-leaf.channel:not(.spacer).has-password .tsv-icon-stack.tsv-server-tree-icon.channel:has(.tsv-avatar > *)::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 11px;
+  height: 11px;
+  background-color: var(--dc-yellow);
+  filter: drop-shadow(0 0 1.5px var(--dc-bg-tertiary)) drop-shadow(0 0 1.5px var(--dc-bg-tertiary));
+  -webkit-mask-image: url("icons/discord-lock.svg");
+  mask-image: url("icons/discord-lock.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Right chat header channel icon -> Discord # hashtag SVG (and crisp 20x20 custom channel avatars) */
+.tsv-activity-detail .tsv-content-header-bar .tsv-content-header-item .tsv-icon-stack {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  margin-right: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-activity-detail .tsv-content-header-bar .tsv-content-header-item .tsv-icon-stack .tsv-avatar {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+
+/* Hide 3D TS cube inside chat/detail header icon-stack when channel icon is present;
+   show # hashtag ONLY on channel headers without a custom loaded avatar image (preserve Server/Client/DM/Group icons!) */
+.tsv-activity-detail .tsv-content-header-bar .tsv-content-header-item .tsv-icon-stack:has(svg[name^="channel"]) svg {
+  opacity: 0 !important;
+}
+.tsv-activity-detail .tsv-content-header-bar .tsv-content-header-item .tsv-icon-stack:has(svg[name^="channel"]):not(:has(.tsv-avatar > *)) {
+  position: relative !important;
+}
+.tsv-activity-detail .tsv-content-header-bar .tsv-content-header-item .tsv-icon-stack:has(svg[name^="channel"]):not(:has(.tsv-avatar > *))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--dc-channels-default);
+  -webkit-mask-image: url("icons/discord-hash.svg");
+  mask-image: url("icons/discord-hash.svg");
+  -webkit-mask-size: 22px 22px;
+  mask-size: 22px 22px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}
+
+/* Mic & Headphones (Speaker) & Settings Discord SVG icons */
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name^="microphone"]),
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name^="speaker"]),
+.tsv-footer .tsv-action-subtle[data-v-step="2"]:has(svg[name="settings"]) {
+  position: relative !important;
+}
+
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name^="microphone"]) svg,
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name^="speaker"]) svg,
+.tsv-footer .tsv-action-subtle[data-v-step="2"]:has(svg[name="settings"]) svg {
+  opacity: 0 !important;
+}
+
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="microphone"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="microphone-slash"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="speaker"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="speaker-slash"])::after,
+.tsv-footer .tsv-action-subtle[data-v-step="2"]:has(svg[name="settings"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="microphone"])::after {
+  -webkit-mask-image: url("icons/discord-mic.svg");
+  mask-image: url("icons/discord-mic.svg");
+}
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="microphone-slash"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button.active .tsv-tool-button-icon-container:has(svg[name^="microphone"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button.hardware-muted .tsv-tool-button-icon-container:has(svg[name^="microphone"])::after {
+  -webkit-mask-image: url("icons/discord-mic-muted.svg");
+  mask-image: url("icons/discord-mic-muted.svg");
+  background-color: var(--dc-red) !important;
+}
+
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="speaker"])::after {
+  -webkit-mask-image: url("icons/discord-deafen.svg");
+  mask-image: url("icons/discord-deafen.svg");
+}
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="speaker-slash"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button.active .tsv-tool-button-icon-container:has(svg[name^="speaker"])::after,
+.tsv-central-toolbar-buttons .tsv-tool-button.hardware-muted .tsv-tool-button-icon-container:has(svg[name^="speaker"])::after {
+  -webkit-mask-image: url("icons/discord-deafen-muted.svg");
+  mask-image: url("icons/discord-deafen-muted.svg");
+  background-color: var(--dc-red) !important;
+}
+
+.tsv-footer .tsv-action-subtle[data-v-step="2"]:has(svg[name="settings"])::after {
+  -webkit-mask-image: url("icons/discord-settings.svg");
+  mask-image: url("icons/discord-settings.svg");
+  width: 19px;
+  height: 19px;
+}
+
+.tsv-central-toolbar-buttons .tsv-tool-button:hover .tsv-tool-button-icon-container::after,
+.tsv-footer .tsv-action-subtle[data-v-step="2"]:hover::after {
+  background-color: var(--dc-text-normal);
+}
+
+/* Outbound Screenshare ("демка") live & paused toolbar icon + clean single badge */
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]) {
+  position: relative !important;
+  width: 20px !important;
+  height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]) svg {
+  opacity: 0 !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-green);
+  -webkit-mask-image: url("icons/discord-screen.svg");
+  mask-image: url("icons/discord-screen.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button:hover .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after {
+  background-color: var(--dc-green-ring);
+}
+.tsv-central-toolbar-buttons .tsv-tool-button.tsv-is-disabled .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after {
+  opacity: 0.55;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]),
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]),
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]),
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"]) {
+  width: 16px !important;
+  height: 16px !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="mode-streaming"])::after {
+  width: 14px !important;
+  height: 14px !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="pause"]) svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--dc-interactive-normal) !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button:hover .tsv-tool-button-icon-container:has(svg[name="pause"]) svg {
+  color: var(--dc-header-primary) !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="pause"]) svg,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="pause"]) svg,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="pause"]) svg,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button-icon-container:has(svg[name="pause"]) svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count {
+  top: 1px !important;
+  right: 1px !important;
+  bottom: auto !important;
+  left: auto !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  line-height: 12px !important;
+  font-size: 9px !important;
+  padding: 0 3px !important;
+  transform: none !important;
+  border: 1px solid var(--dc-bg-secondary-alt) !important;
+  box-sizing: border-box !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+.tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count::after,
+.ts-stream-view-settings .tsv-badge-count::after {
+  display: none !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count,
+.tsv-window:has(.tsv-settings) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-window-bar .tsv-central-toolbar-buttons .tsv-tool-button .tsv-badge-count {
+  top: -1px !important;
+  right: -2px !important;
+  min-width: 11px !important;
+  height: 11px !important;
+  line-height: 11px !important;
+  font-size: 8px !important;
+  padding: 0 2px !important;
+  border: none !important;
+}
+
+/* Status Bar & Away Discord Monochrome SVG replacements */
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="channel-create"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="video-screen"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-status"]),
+.ts-server-status-bar .ts-connection-info-button,
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"]) {
+  position: relative !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="channel-create"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="video-screen"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-status"]) svg,
+.ts-server-status-bar .ts-connection-info-button svg,
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"]) svg {
+  opacity: 0 !important;
+}
+
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="channel-create"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="video-screen"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-status"])::after,
+.ts-server-status-bar .ts-connection-info-button::after,
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="channel-create"])::after {
+  -webkit-mask-image: url("icons/discord-plus.svg");
+  mask-image: url("icons/discord-plus.svg");
+  background-color: var(--dc-text-normal);
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="video-screen"])::after {
+  -webkit-mask-image: url("icons/discord-screen.svg");
+  mask-image: url("icons/discord-screen.svg");
+  background-color: var(--dc-green);
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-status"])::after,
+.ts-server-status-bar .ts-connection-info-button::after {
+  -webkit-mask-image: url("icons/discord-signal.svg");
+  mask-image: url("icons/discord-signal.svg");
+  background-color: var(--dc-green-ring);
+}
+/* TS6 quality enum: 1=Great (<100ms), 2=Good (<150ms), 3=Bad (<200ms), 4=Terrible (>=200ms), 0=Unavailable */
+.ts-server-status-bar .ts-connection-info-button.bar1-quality1::after,
+.ts-server-status-bar .ts-connection-info-button.bar2-quality1::after,
+.ts-server-status-bar .ts-connection-info-button.bar1-quality2::after,
+.ts-server-status-bar .ts-connection-info-button.bar2-quality2::after {
+  background-color: var(--dc-green-ring);
+}
+.ts-server-status-bar .ts-connection-info-button.bar1-quality3::after,
+.ts-server-status-bar .ts-connection-info-button.bar2-quality3::after {
+  background-color: var(--dc-yellow);
+}
+.ts-server-status-bar .ts-connection-info-button.bar1-quality4::after,
+.ts-server-status-bar .ts-connection-info-button.bar2-quality4::after {
+  background-color: var(--dc-red);
+}
+.ts-server-status-bar .ts-connection-info-button.bar1-quality0.bar2-quality0::after,
+.ts-server-status-bar .tsv-tool-button.tsv-is-disabled .ts-connection-info-button::after {
+  background-color: var(--dc-text-muted);
+}
+.ts-server-status-bar .tsv-tool-button.tsv-is-disabled .tsv-tool-button-icon-container::after {
+  background-color: var(--tsv-disabled-color) !important;
+  opacity: 0.55;
+}
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button-icon-container:has(svg[name^="away"])::after {
+  -webkit-mask-image: url("icons/discord-away.svg");
+  mask-image: url("icons/discord-away.svg");
+  background-color: var(--dc-interactive-normal);
+}
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button.active .tsv-tool-button-icon-container:has(svg[name^="away"])::after {
+  background-color: var(--dc-yellow);
+}
+.ts-server-status-bar .tsv-tool-button:hover .tsv-tool-button-icon-container::after,
+.ts-server-status-bar .tsv-tool-button:hover .ts-connection-info-button::after,
+.tsv-activity-main .tsv-central-toolbar .tsv-tool-button:hover .tsv-tool-button-icon-container::after {
+  filter: brightness(1.18);
+}
+
+/* Additional Status Bar icons (Events, Talk Power Requests, Whispers, Recording) */
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-events"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-moderation-events"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-whispers"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="whisper"]),
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="status-recording"]) {
+  position: relative !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-events"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-moderation-events"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-whispers"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="whisper"]) svg,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="status-recording"]) svg {
+  opacity: 0 !important;
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-events"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-moderation-events"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-whispers"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="whisper"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="status-recording"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-events"])::after {
+  -webkit-mask-image: url("icons/discord-events.svg");
+  mask-image: url("icons/discord-events.svg");
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-moderation-events"])::after {
+  -webkit-mask-image: url("icons/discord-users.svg");
+  mask-image: url("icons/discord-users.svg");
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="connection-whispers"])::after,
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="whisper"])::after {
+  -webkit-mask-image: url("icons/discord-mic.svg");
+  mask-image: url("icons/discord-mic.svg");
+}
+.ts-server-status-bar .tsv-tool-button-icon-container:has(svg[name="status-recording"])::after {
+  -webkit-mask-image: url("icons/discord-record.svg");
+  mask-image: url("icons/discord-record.svg");
+  background-color: var(--dc-red);
+}
+
+/* Server Header & Right Chat Header Monochrome Discord Icons */
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark"]),
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark-home"]),
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="channel-show-chat"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="info"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-info"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="notifications"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="folder"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-files"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse-left"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="server-info-users"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="search"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-events"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-chat"]),
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="item-leave"]) {
+  position: relative !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="info"]):not(:has(.tsv-segmented-button-label)),
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-info"]):not(:has(.tsv-segmented-button-label)),
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-chat"]):not(:has(.tsv-segmented-button-label)),
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-files"]):not(:has(.tsv-segmented-button-label)),
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-events"]):not(:has(.tsv-segmented-button-label)) {
+  position: relative !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark"]) svg,
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark-home"]) svg,
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="channel-show-chat"]) svg,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="info"]) svg,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-info"]) svg,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-chat"]) svg,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-files"]) svg,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-events"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="info"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-info"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="notifications"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="folder"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-files"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse-left"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="server-info-users"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="search"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-events"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-chat"]) svg,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="item-leave"]) svg {
+  opacity: 0 !important;
+}
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark"])::after,
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark-home"])::after,
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="channel-show-chat"])::after,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="info"])::before,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-info"])::before,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-chat"])::before,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-files"])::before,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-events"])::before,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="info"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-info"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="notifications"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="folder"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-files"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse-left"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="server-info-users"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="search"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-events"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-chat"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="item-leave"])::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  transition: background-color 0.1s ease;
+}
+.ts-server-header .tsv-tool-button:hover .tsv-tool-button-icon-container::after,
+.tsv-content-header-bar .tsv-tool-button:hover .tsv-tool-button-icon-container::after,
+.tsv-content-header-bar .tsv-tool-button.active .tsv-tool-button-icon-container::after,
+.tsv-content-header-bar .tsv-segmented-button:hover::before,
+.tsv-content-header-bar .tsv-segmented-button.active::before {
+  background-color: var(--dc-header-primary);
+}
+.ts-server-header .tsv-tool-button.active .tsv-tool-button-icon-container:has(svg[name^="bookmark"])::after {
+  background-color: var(--dc-blurple);
+}
+.tsv-content-header-bar .tsv-tool-button.tsv-is-disabled .tsv-tool-button-icon-container::after {
+  background-color: var(--tsv-disabled-color) !important;
+  opacity: 0.55;
+}
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark"])::after,
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="bookmark-home"])::after {
+  -webkit-mask-image: url("icons/discord-bookmark.svg");
+  mask-image: url("icons/discord-bookmark.svg");
+}
+.ts-server-header .tsv-tool-button-icon-container:has(svg[name="channel-show-chat"])::after,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-chat"])::before,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-chat"])::after {
+  -webkit-mask-image: url("icons/discord-chat.svg");
+  mask-image: url("icons/discord-chat.svg");
+}
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="info"])::before,
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-info"])::before,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="info"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-info"])::after {
+  -webkit-mask-image: url("icons/discord-info.svg");
+  mask-image: url("icons/discord-info.svg");
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="notifications"])::after {
+  -webkit-mask-image: url("icons/discord-bell.svg");
+  mask-image: url("icons/discord-bell.svg");
+}
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-files"])::before,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="folder"])::after,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-files"])::after {
+  -webkit-mask-image: url("icons/discord-folder.svg");
+  mask-image: url("icons/discord-folder.svg");
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse"])::after {
+  -webkit-mask-image: url("icons/discord-chevron.svg");
+  mask-image: url("icons/discord-chevron.svg");
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="window-collapse-left"])::after {
+  -webkit-mask-image: url("icons/discord-chevron.svg");
+  mask-image: url("icons/discord-chevron.svg");
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="server-info-users"])::after {
+  -webkit-mask-image: url("icons/discord-users.svg");
+  mask-image: url("icons/discord-users.svg");
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="search"])::after {
+  -webkit-mask-image: url("icons/discord-search.svg");
+  mask-image: url("icons/discord-search.svg");
+}
+.tsv-content-header-bar .tsv-segmented-button:has(svg[name="mode-events"])::before,
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="mode-events"])::after {
+  -webkit-mask-image: url("icons/discord-events.svg");
+  mask-image: url("icons/discord-events.svg");
+}
+.tsv-content-header-bar .tsv-tool-button-icon-container:has(svg[name="item-leave"])::after {
+  -webkit-mask-image: url("icons/discord-close.svg");
+  mask-image: url("icons/discord-close.svg");
+}
+
+/* Chat Input Actions (Emoji, Upload +/Attach, Send) -> Discord Vector Icons */
+.ts-chat-input-container-actions .ts-chat-emoji-button,
+.ts-chat-input-container-actions .ts-chat-image-button,
+.ts-chat-input-container-actions .ts-chat-send-button {
+  position: relative !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border-radius: 4px !important;
+  padding: 0 !important;
+}
+.ts-chat-input-container-actions .ts-chat-emoji-button svg,
+.ts-chat-input-container-actions .ts-chat-image-button svg,
+.ts-chat-input-container-actions .ts-chat-send-button svg {
+  opacity: 0 !important;
+}
+.ts-chat-input-container-actions .ts-chat-emoji-button::after,
+.ts-chat-input-container-actions .ts-chat-image-button::after,
+.ts-chat-input-container-actions .ts-chat-send-button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background-color: var(--dc-interactive-normal);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+  transition: background-color 0.1s ease;
+}
+.ts-chat-input-container-actions .ts-chat-emoji-button::after {
+  -webkit-mask-image: url("icons/discord-emoji.svg");
+  mask-image: url("icons/discord-emoji.svg");
+}
+.ts-chat-input-container-actions .ts-chat-image-button::after {
+  -webkit-mask-image: url("icons/discord-attach.svg");
+  mask-image: url("icons/discord-attach.svg");
+}
+.ts-chat-input-container-actions .ts-chat-send-button::after {
+  -webkit-mask-image: url("icons/discord-send.svg");
+  mask-image: url("icons/discord-send.svg");
+  width: 18px;
+  height: 18px;
+}
+.ts-chat-input-container-actions .ts-chat-emoji-button:hover::after,
+.ts-chat-input-container-actions .ts-chat-image-button:hover::after {
+  background-color: var(--dc-text-normal);
+}
+.ts-chat-input-container-actions .ts-chat-send-button:not(.disabled):hover::after {
+  background-color: var(--dc-blurple);
+}
+
+/* Server Tree Voice Participant Avatars, Mute/Deafen/Away & Badges (pixel-aligned single row) */
+.ts-server-tree-item-node-content.client {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.ts-server-tree-item-node-content.client .tsv-server-tree-icon.client.tsv-icon-stack,
+.ts-server-tree-item-node-content.client .ts-server-tree-icon.client.tsv-icon-stack {
+  --tsv-icon-size: 24px !important;
+  --tsv-icon-size-large: 24px !important;
+  --tsv-icon-scale: 1 !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  flex: 0 0 24px !important;
+  order: 1 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  margin: 0 8px 0 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+.ts-server-tree-item-node-content.client .tsv-icon-stack .tsv-item-icon-stack {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.ts-server-tree-item-node-content.client .tsv-icon-stack .tsv-item-icon-stack > .tsv-avatar {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: hidden !important;
+  background: var(--dc-raised-2) !important;
+}
+.ts-server-tree-item-node-content.client .tsv-icon-stack .tsv-item-icon-stack > .tsv-avatar > *,
+.ts-server-tree-item-node-content.client .tsv-icon-stack .tsv-item-icon-stack > .tsv-avatar img {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  margin: auto !important;
+  padding: 0 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.ts-server-tree-item-node-content.client .tsv-icon-stack.detailed .tsv-item-icon-stack > :not(.tsv-avatar),
+.ts-server-tree-item-node-content.client svg.tsv-icon-client-detailed-talking,
+.ts-server-tree-item-node-content.client svg.tsv-icon-client-talking,
+.ts-server-tree-item-node-content.client .ts-server-tree-client-talking {
+  display: none !important;
+}
+.ts-server-tree-item-node-content.client .tsv-server-tree-icon.client.tsv-icon-stack.talking,
+.ts-server-tree-item-node-content.client .ts-server-tree-icon.client.tsv-icon-stack.talking {
+  box-shadow: 0 0 0 2px var(--dc-green-ring) !important;
+  border-radius: 50% !important;
+}
+.ts-server-tree-item-node-content.client .mute-indicator {
+  position: relative !important;
+  order: 3 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 16px !important;
+}
+.ts-server-tree-item-node-content .mute-indicator svg {
+  opacity: 0 !important;
+}
+.ts-server-tree-item-node-content .mute-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background-color: var(--dc-channels-default);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
+}
+.ts-server-tree-item-node-content .mute-indicator.input-muted::after {
+  -webkit-mask-image: url("icons/discord-mic-muted.svg");
+  mask-image: url("icons/discord-mic-muted.svg");
+  background-color: var(--dc-channels-default);
+}
+.ts-server-tree-item-node-content .mute-indicator.output-muted::after {
+  -webkit-mask-image: url("icons/discord-deafen-muted.svg");
+  mask-image: url("icons/discord-deafen-muted.svg");
+  background-color: var(--dc-channels-default);
+}
+.ts-server-tree-item-node-content .mute-indicator.away::after {
+  -webkit-mask-image: url("icons/discord-away.svg");
+  mask-image: url("icons/discord-away.svg");
+  background-color: var(--dc-yellow);
+}
+.ts-server-tree-item-node-content .mute-indicator:has(svg[name="input-muted-local"])::after {
+  -webkit-mask-image: url("icons/discord-mic-muted.svg");
+  mask-image: url("icons/discord-mic-muted.svg");
+  background-color: var(--dc-red);
+}

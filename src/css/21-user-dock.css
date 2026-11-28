@@ -1,0 +1,479 @@
+/* ==========================================================================
+   MOVE BUTTONS TO EXACT DISCORD POSITIONS (CSS Anchor Positioning in Chrome 146)
+   Targets split view: Column 2 (Server Tree) + Column 3 (Chat / Server Info)
+   ========================================================================== */
+
+/* Define --dc-rail-edge BEFORE .tsv-sidebar > .tsv-footer in DOM so Anchor Positioning resolves in Chrome 146! */
+.tsv-sidebar-header {
+  anchor-name: --dc-rail-edge;
+}
+
+/* Lock Column 2 to authentic Discord 256px Channel Sidebar width in split view & anchor it (exclude slideover & fullscreen screenshare!) */
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-activity-main:not(.tsv-activity-slideover) {
+  anchor-name: --dc-channel-col;
+  flex: 0 0 256px !important;
+  width: 256px !important;
+  min-width: 240px !important;
+  max-width: 256px !important;
+}
+
+/* Reserve exact 52px bottom space inside Column 2 so Voice Status bar sits right above User Dock */
+.tsv-window:has(.tsv-activity-detail):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-activity-main:not(.tsv-activity-slideover) > .tsv-body {
+  padding-bottom: 52px !important;
+}
+
+/* Move NotificationsOverlay ("Insufficient talk power") cleanly above Voice + User Dock & keep bottom tree rows clickable */
+.tsv-activity-main .ts-server-tree-wrapper .ts-server-tree-content-spacer-top,
+.tsv-activity-main .ts-server-tree-wrapper .ts-server-tree-content-spacer-top.has-notifications {
+  height: 0 !important;
+  padding-top: 0 !important;
+  margin: 0 !important;
+}
+.tsv-activity-main:not(.tsv-activity-slideover):has(.ts-server-status-bar) .ts-notifications-overlay {
+  top: auto !important;
+  bottom: 98px !important;
+  padding: 0 6px !important;
+  z-index: 30 !important;
+}
+.tsv-activity-main.tsv-activity-slideover:has(.ts-server-status-bar) .ts-notifications-overlay {
+  top: auto !important;
+  bottom: 50px !important;
+  padding: 0 6px !important;
+  z-index: 30 !important;
+}
+.tsv-activity-main:not(:has(.ts-server-status-bar)) .ts-notifications-overlay {
+  top: auto !important;
+  bottom: 8px !important;
+  padding: 0 6px !important;
+  z-index: 30 !important;
+}
+.tsv-activity-main:has(.ts-notifications-overlay .ts-notification) .ts-server-tree-wrapper .scroller {
+  padding-bottom: 48px !important;
+}
+.tsv-activity-main .ts-notification {
+  background: var(--dc-bg-toast) !important;
+  border-left: 2px solid var(--dc-yellow) !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  min-height: 28px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 1) Teleport Column 1 Footer (TSPresenceV Avatar/Name + Settings Gear) -> Bottom of Column 2 (52px) */
+/* Anchored to --dc-rail-edge (prior sibling!) so Chrome 146 resolves left: anchor(right) cleanly in DOM order! */
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer {
+  position: fixed !important;
+  position-anchor: --dc-rail-edge !important;
+  left: anchor(right) !important;
+  right: auto !important;
+  bottom: 0 !important;
+  top: auto !important;
+  width: 255px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  background: var(--dc-bg-secondary-alt) !important;
+  border-top: 1px solid var(--dc-border) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 45 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer::before {
+  display: none !important;
+}
+
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer > .tsv-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 8px !important;
+  gap: 0 !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Profile item on the left side of the 52px dock (leave exact room on right for Mic + Headphones + [Screenshare] + Settings) */
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer > .tsv-bar > .tsv-loading-no-delay {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: calc(100% - 106px) !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)):has(.tsv-central-toolbar-buttons .tsv-tool-button:nth-child(3)) .tsv-sidebar > .tsv-footer > .tsv-bar > .tsv-loading-no-delay {
+  max-width: calc(100% - 140px) !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)):has(.tsv-central-toolbar-buttons .tsv-tool-button:nth-child(4)) .tsv-sidebar > .tsv-footer > .tsv-bar > .tsv-loading-no-delay {
+  max-width: calc(100% - 174px) !important;
+}
+
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item {
+  width: 100% !important;
+  min-height: 38px !important;
+  padding: 3px 6px 3px 4px !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+  justify-content: flex-start !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item:hover {
+  background: var(--dc-overlay-35) !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item .tsv-item-container {
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item .tsv-item-content {
+  gap: 8px !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item .tsv-item-content {
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item .tsv-item-text {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item .tsv-icon-primary,
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item .tsv-avatar {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+/* Crisp Discord 10px status badge dot on bottom dock avatar (suppress TS6 native ::before to avoid double dots!) */
+.tsv-sidebar > .tsv-footer .tsv-icon-primary,
+.tsv-sidebar > .tsv-footer .tsv-icon-stack {
+  overflow: visible !important;
+  position: relative !important;
+}
+.tsv-sidebar > .tsv-footer .has-presence .tsv-icon-primary::before,
+.tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence::before,
+.tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence::after {
+  display: none !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .has-presence {
+  --presence-width: 10px !important;
+  --presence-border-width: 2px !important;
+  --presence-outline-color: var(--dc-bg-secondary-alt) !important;
+}
+.tsv-sidebar > .tsv-footer .has-presence.available {
+  --presence-color: var(--dc-green) !important;
+}
+.tsv-sidebar > .tsv-footer .has-presence.away {
+  --presence-color: var(--dc-yellow) !important;
+}
+.tsv-sidebar > .tsv-footer .has-presence.dnd {
+  --presence-color: var(--dc-red) !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.available) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.available::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-green);
+  border: 2px solid var(--dc-bg-secondary-alt);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.away) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.away::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-yellow);
+  border: 2px solid var(--dc-bg-secondary-alt);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.dnd) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.dnd::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-red);
+  border: 2px solid var(--dc-bg-secondary-alt);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+/* Fallback presence dot in the rail on Home / Settings / Slideover / Fullscreen */
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .has-presence,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .has-presence,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .has-presence,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .has-presence {
+  --presence-width: 10px !important;
+  --presence-border-width: 2px !important;
+  --presence-outline-color: var(--dc-bg-tertiary) !important;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.available) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.available) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.available) .tsv-icon-primary::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.available) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.available::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.available::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.available::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.available::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-green);
+  border: 2px solid var(--dc-bg-tertiary);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.away) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.away) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.away) .tsv-icon-primary::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.away) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.away::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.away::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.away::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.away::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-yellow);
+  border: 2px solid var(--dc-bg-tertiary);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.dnd) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.dnd) .tsv-icon-primary::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.dnd) .tsv-icon-primary::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-item-content:has(.dnd) .tsv-icon-primary::after,
+.tsv-window:not(:has(.tsv-activity-detail)) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.dnd::after,
+.tsv-window:not(:has(.tsv-activity-main:not(.tsv-activity-slideover))) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.dnd::after,
+.tsv-window:has(.tsv-settings) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.dnd::after,
+.tsv-window:has(.screenshare-fullscreen-host.is-active) .tsv-sidebar > .tsv-footer .tsv-icon-stack.has-presence.dnd::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dc-red);
+  border: 2px solid var(--dc-bg-tertiary);
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 8;
+}
+.tsv-sidebar > .tsv-footer .tsv-item-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--dc-header-primary) !important;
+  line-height: 16px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-item-subtitle {
+  font-size: 11px !important;
+  color: var(--dc-interactive-normal) !important;
+  line-height: 13px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.tsv-sidebar > .tsv-footer .ts-has-server-presence,
+.tsv-sidebar > .tsv-footer .ts-server-presence-loading,
+.ts-has-server-presence,
+.ts-server-presence-loading,
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-reveal-on-hover {
+  display: none !important;
+}
+/* Clean status editor overlay in split dock so editing custom status never collides with Mic/Deafen */
+.tsv-sidebar > .tsv-footer .tsv-item,
+.tsv-sidebar > .tsv-footer .tsv-item-container {
+  contain: none !important;
+  transform: none !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item:has(input) .ts-text-input-box {
+  position: fixed !important;
+  position-anchor: --dc-rail-edge !important;
+  left: calc(anchor(right) + 6px) !important;
+  bottom: 8px !important;
+  top: auto !important;
+  right: auto !important;
+  width: 242px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  background: var(--dc-bg-floating) !important;
+  border: 1px solid var(--dc-blurple) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+  z-index: 1002 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-item:has(input) .ts-text-input-box .ts-input:not(.ts-input-preview) {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 28px !important;
+  padding: 0 24px 0 6px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--dc-header-primary) !important;
+}
+
+/* Settings Gear pinned far-right of 52px dock */
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+  flex: 0 0 32px !important;
+  cursor: pointer !important;
+}
+.tsv-sidebar > .tsv-footer .tsv-action-subtle[data-v-step="2"]:hover {
+  background: var(--dc-overlay-40) !important;
+}
+
+/* 2) Teleport Mic, Headphones & optional Screenshare (.tsv-central-toolbar-buttons) -> Right beside Settings in 52px dock! */
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons {
+  position: fixed !important;
+  position-anchor: --dc-channel-col !important;
+  left: calc(anchor(right) - 109px) !important;
+  bottom: calc(anchor(bottom) + 10px) !important;
+  top: auto !important;
+  right: auto !important;
+  width: 66px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 60 !important;
+  pointer-events: auto !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons:has(.tsv-tool-button:nth-child(3)) {
+  left: calc(anchor(right) - 143px) !important;
+  width: 100px !important;
+}
+.tsv-window:has(.tsv-activity-detail):has(.tsv-activity-main:not(.tsv-activity-slideover)):not(:has(.tsv-settings)):not(:has(.screenshare-fullscreen-host.is-active)) .tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons:has(.tsv-tool-button:nth-child(4)) {
+  left: calc(anchor(right) - 177px) !important;
+  width: 134px !important;
+}
+
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  box-shadow: none !important;
+}
+
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button:hover {
+  background: var(--dc-overlay-40) !important;
+}
+
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button-icon-container {
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+/* Show audio-device selector chevron discretely only on button hover so 32x32 spacing never shifts */
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle {
+  --tsv-icon-size: 10px !important;
+  --tsv-icon-size-small: 10px !important;
+  --tsv-icon-scale: 1 !important;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 10px !important;
+  height: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.12s ease !important;
+}
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button-context-menu-toggle svg {
+  position: static !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar-buttons .tsv-tool-button:hover .tsv-tool-button-context-menu-toggle {
+  opacity: 0.9 !important;
+  pointer-events: auto !important;
+}
+
+/* Away button duplicate definition removed — positioned cleanly above right edge */
+.tsv-activity-main:not(.tsv-activity-slideover) .tsv-central-toolbar > .tsv-tool-buttons:not(.tsv-central-toolbar-buttons) .tsv-tool-button-context-menu-toggle {
+  display: none !important;
+}
+
+/* Settings View Bottom Clearance when open (never cut off bottom items) */
+.tsv-window:has(.tsv-settings) .tsv-settings {
+  padding-bottom: 8px !important;
+}
