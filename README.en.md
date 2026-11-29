@@ -156,6 +156,15 @@ The `install.ps1` installer does not run on Linux and macOS, but the manual meth
 
 ---
 
+## Discord-like Noise Suppression
+
+The theme only changes the look: it is CSS and pictures and does not touch the audio, so a Krisp equivalent cannot be built into it. You can get the same result this way:
+
+1. **TeamSpeak's own processing** — turn on noise suppression and echo cancellation in **Settings → Audio → Audio Processing**.
+2. **A virtual microphone with AI noise suppression** — if the built-in one is not enough. Such a program cleans the sound system-wide and adds a separate microphone; pick it as the input device in TeamSpeak. For example [Krisp](https://krisp.ai) (the technology Discord uses), [NVIDIA Broadcast](https://www.nvidia.com/broadcast) (RTX cards), AMD Noise Suppression (in the AMD Software driver) or [SteelSeries Sonar](https://steelseries.com/gg/sonar).
+
+---
+
 ## Upgrading from 2.0
 
 - The `Rail` and `Wide` layouts were merged into the standard one: **Discord Dark** and **Discord Dark + Banners** remain.

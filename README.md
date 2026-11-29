@@ -156,6 +156,15 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 ---
 
+## Шумоподавление как в Discord
+
+Тема меняет только внешний вид: это CSS и картинки, на звук она не влияет, поэтому встроить в неё аналог Krisp нельзя. Получить тот же результат можно так:
+
+1. **Встроенная обработка TeamSpeak** — включите шумоподавление и эхоподавление в **Settings → Audio → Audio Processing**.
+2. **Виртуальный микрофон с ИИ-шумоподавлением** — если встроенного мало. Программа очищает звук на уровне системы и создаёт отдельный микрофон; выберите его в TeamSpeak как устройство ввода. Подойдут, например, [Krisp](https://krisp.ai) (та же технология, что в Discord), [NVIDIA Broadcast](https://www.nvidia.com/broadcast) (для видеокарт RTX), AMD Noise Suppression (в драйвере AMD Software) или [SteelSeries Sonar](https://steelseries.com/gg/sonar).
+
+---
+
 ## Обновление с версии 2.0
 
 - Раскладки `Rail` и `Wide` объединены со стандартной: остались **Discord Dark** и **Discord Dark + Banners**.
